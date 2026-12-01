@@ -4,7 +4,8 @@
     "chrome",
     "moli",
     "lightpanda",
-    "obscura"
+    "obscura",
+    "diting"
   ],
   "driver_ids": [
     "playwright",
@@ -41,6 +42,11 @@
       "ref_id": "browser.obscura",
       "source": "runner.run.ENGINE_DEFS",
       "key": "obscura"
+    },
+    {
+      "ref_id": "browser.diting",
+      "source": "runner.run.ENGINE_DEFS",
+      "key": "diting"
     },
     {
       "ref_id": "driver.playwright",
@@ -971,15 +977,15 @@
             "condition": "when_present"
           }
         ],
-      "live_transport_assertions": [
-        {
-          "mechanism": "agent_browser",
-          "actual_path": "get.cdp_url",
-          "operator": "equals",
-          "expected_ref": "browser_ws",
-          "condition": "always"
-        }
-      ]
+        "live_transport_assertions": [
+          {
+            "mechanism": "agent_browser",
+            "actual_path": "get.cdp_url",
+            "operator": "equals",
+            "expected_ref": "browser_ws",
+            "condition": "always"
+          }
+        ]
       }
     },
     {
@@ -1838,6 +1844,140 @@
       "driver_id": "chromiumoxide",
       "route_ref": "chromiumoxide_cdp",
       "browser_pin_ref": "browser.obscura",
+      "driver_pin_ref": "driver.chromiumoxide",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__playwright",
+      "browser_id": "diting",
+      "driver_id": "playwright",
+      "route_ref": "playwright_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.playwright",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__puppeteer",
+      "browser_id": "diting",
+      "driver_id": "puppeteer",
+      "route_ref": "puppeteer_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.puppeteer",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__chrome_remote_interface",
+      "browser_id": "diting",
+      "driver_id": "chrome_remote_interface",
+      "route_ref": "chrome_remote_interface_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.chrome_remote_interface",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__cdp_use",
+      "browser_id": "diting",
+      "driver_id": "cdp_use",
+      "route_ref": "cdp_use_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.cdp_use",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__pydoll",
+      "browser_id": "diting",
+      "driver_id": "pydoll",
+      "route_ref": "pydoll_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.pydoll",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__stagehand",
+      "browser_id": "diting",
+      "driver_id": "stagehand",
+      "route_ref": "stagehand_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.stagehand",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__chrome_devtools_mcp",
+      "browser_id": "diting",
+      "driver_id": "chrome_devtools_mcp",
+      "route_ref": "chrome_devtools_mcp_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.chrome_devtools_mcp",
+      "bridge_pin_refs": [
+        "bridge.chrome_devtools_mcp"
+      ],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__chromedp",
+      "browser_id": "diting",
+      "driver_id": "chromedp",
+      "route_ref": "chromedp_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.chromedp",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__rod",
+      "browser_id": "diting",
+      "driver_id": "rod",
+      "route_ref": "rod_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.rod",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__agent_browser",
+      "browser_id": "diting",
+      "driver_id": "agent_browser",
+      "route_ref": "agent_browser_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.agent_browser",
+      "bridge_pin_refs": [
+        "bridge.agent_browser_daemon"
+      ],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__ferrum",
+      "browser_id": "diting",
+      "driver_id": "ferrum",
+      "route_ref": "ferrum_cdp",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.ferrum",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__selenium",
+      "browser_id": "diting",
+      "driver_id": "selenium",
+      "route_ref": "native_webdriver",
+      "browser_pin_ref": "browser.diting",
+      "driver_pin_ref": "driver.selenium",
+      "bridge_pin_refs": [],
+      "fallback_allowed": false
+    },
+    {
+      "binding_id": "diting__chromiumoxide",
+      "browser_id": "diting",
+      "driver_id": "chromiumoxide",
+      "route_ref": "chromiumoxide_cdp",
+      "browser_pin_ref": "browser.diting",
       "driver_pin_ref": "driver.chromiumoxide",
       "bridge_pin_refs": [],
       "fallback_allowed": false

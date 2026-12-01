@@ -375,6 +375,7 @@ def default_manifest() -> dict[str, Any]:
             "moli": {"role": "native_candidate"},
             "lightpanda": {"role": "native_candidate"},
             "obscura": {"role": "native_candidate"},
+            "diting": {"role": "native_candidate"},
         },
         "layers": [
             {

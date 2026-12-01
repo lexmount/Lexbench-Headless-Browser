@@ -6,7 +6,7 @@
 > observed compatibility result.
 
 The catalog covers exactly Chrome, Moli, Lightpanda and Obscura across the 13
-driver keys in `runner.scenario.DRIVER_REGISTRY` (52 pairs).
+driver keys in `runner.scenario.DRIVER_REGISTRY` (65 pairs).
 `fallback_allowed` is false for every pair.
 
 ## Route definitions
@@ -100,6 +100,24 @@ driver keys in `runner.scenario.DRIVER_REGISTRY` (52 pairs).
 | `ferrum` | `ferrum_cdp` | `ferrum_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `attach_existing` | `browser.obscura`, `driver.ferrum` |
 | `selenium` | unavailable: Obscura v0.1.11 has no WebDriver server and ChromeDriver cannot complete its CDP session because discovery metadata, target lifecycle, and WebDriver deep serialization are incompatible | — | — | — | — | `browser.obscura`, `driver.selenium` |
 | `chromiumoxide` | `chromiumoxide_cdp` | `chromiumoxide_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `attach_existing` | `browser.obscura`, `driver.chromiumoxide` |
+
+## diting
+
+| Driver | Route | Client protocol | Client endpoint | Browser endpoint | Connect mode | Pin references |
+|---|---|---|---|---|---|---|
+| `playwright` | `playwright_cdp` | `playwright_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `connect_existing` | `browser.diting`, `driver.playwright` |
+| `puppeteer` | `puppeteer_cdp` | `puppeteer_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `connect_existing` | `browser.diting`, `driver.puppeteer` |
+| `chrome_remote_interface` | `chrome_remote_interface_cdp` | `cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `attach_existing` | `browser.diting`, `driver.chrome_remote_interface` |
+| `cdp_use` | `cdp_use_cdp` | `cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `attach_existing` | `browser.diting`, `driver.cdp_use` |
+| `pydoll` | `pydoll_cdp` | `pydoll_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `attach_existing` | `browser.diting`, `driver.pydoll` |
+| `stagehand` | `stagehand_cdp` | `stagehand_deterministic_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `connect_existing` | `browser.diting`, `driver.stagehand` |
+| `chrome_devtools_mcp` | `chrome_devtools_mcp_cdp` | `mcp_jsonrpc` | `mcp_stdio` | `cdp_browser_websocket` | `connect_existing` | `browser.diting`, `driver.chrome_devtools_mcp`, `bridge.chrome_devtools_mcp` |
+| `chromedp` | `chromedp_cdp` | `chromedp_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `attach_existing` | `browser.diting`, `driver.chromedp` |
+| `rod` | `rod_cdp` | `rod_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `attach_existing` | `browser.diting`, `driver.rod` |
+| `agent_browser` | `agent_browser_cdp` | `agent_browser_cli` | `isolated_daemon_session` | `cdp_http_port` | `attach_existing` | `browser.diting`, `driver.agent_browser`, `bridge.agent_browser_daemon` |
+| `ferrum` | `ferrum_cdp` | `ferrum_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `attach_existing` | `browser.diting`, `driver.ferrum` |
+| `selenium` | `native_webdriver` | `webdriver_classic` | `webdriver_classic_http` | `webdriver_classic_http` | `connect_existing` | `browser.diting`, `driver.selenium` |
+| `chromiumoxide` | `chromiumoxide_cdp` | `chromiumoxide_api_over_cdp` | `cdp_browser_websocket` | `cdp_browser_websocket` | `attach_existing` | `browser.diting`, `driver.chromiumoxide` |
 
 ## Interpretation boundary
 

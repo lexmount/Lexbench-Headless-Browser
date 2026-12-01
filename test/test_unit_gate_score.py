@@ -12,7 +12,7 @@ import pytest
 from runner import run as runner_run
 from _fakes import make_resolved, make_task_dict, make_l2_task_dict
 
-ALL_ENGINES = ["chrome", "moli", "lightpanda", "obscura"]
+ALL_ENGINES = ["chrome", "moli", "lightpanda", "obscura", "diting"]
 
 
 # --- resolve_gate_policy ----------------------------------------------------
@@ -126,7 +126,7 @@ def test_candidate_only_mode_is_eligible_when_chrome_gate_is_off():
     eligible, reasons = runner_run.score_eligible_for_run(
         SUITE_OK,
         tasks,
-        ["moli", "lightpanda", "obscura"],
+        ["moli", "lightpanda", "obscura", "diting"],
         "off",
         False,
     )
@@ -139,7 +139,7 @@ def test_candidate_only_mode_requires_chrome_gate_off():
     eligible, reasons = runner_run.score_eligible_for_run(
         SUITE_OK,
         tasks,
-        ["moli", "lightpanda", "obscura"],
+        ["moli", "lightpanda", "obscura", "diting"],
         None,
         False,
     )
@@ -185,9 +185,9 @@ def test_free_form_tags_do_not_silently_change_score_policy():
     assert runner_run.should_include_score(_result("pass"), task, "moli", True) is True
 
 
-def test_independent_mode_scores_all_four_engines():
+def test_independent_mode_scores_all_five_engines():
     task = make_resolved()
-    for engine in ("chrome", "moli", "lightpanda", "obscura"):
+    for engine in ("chrome", "moli", "lightpanda", "obscura", "diting"):
         assert runner_run.should_include_score(_result("pass"), task, engine, True, "independent") is True
 
 
