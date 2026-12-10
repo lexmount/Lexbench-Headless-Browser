@@ -13,6 +13,8 @@
   <a href="README.md">English</a> · <a href="README.zh.md">中文</a>
 </p>
 
+<p align="center"><a href="https://lexmount.github.io/Lexbench-Headless-Browser/">Interactive benchmark, corpus &amp; quick-start explorer ↗</a></p>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)"

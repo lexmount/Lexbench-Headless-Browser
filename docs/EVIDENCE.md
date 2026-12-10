@@ -32,6 +32,18 @@ The headline task-level rates need the result rows themselves, since a task
 passes only when all of its attempts pass. Those rows are in the archives
 below.
 
+## November 2026 refresh
+
+The [README chart data](evidence/readme-results.json) records the Moli 1.1.28
+refresh, the retained October four-engine snapshot, the Kitesurf comparable
+subset, and the November resource and cold-start statistics with source SHA-256
+fingerprints. The [November run record](reports/benchmark-results-20261127.md)
+documents the run settings, reproduction commands and validity boundaries.
+
+These records supplement the August release archives below. The November
+single-engine resource sample has `resource_comparison_eligible: false`; its
+fingerprints do not identify files in the August archives.
+
 ## Release assets
 
 Attached to [evidence-20260812](https://github.com/lexmount/Lexbench-Headless-Browser/releases/tag/evidence-20260812),
@@ -54,7 +66,7 @@ individual failure rather than only the result row.
 | `artifacts-resource_engine_20260812.tar.gz` | 70,505 files | 13.1 MiB | 171 MiB |
 
 The Kitesurf lane ships two more assets on the same release, indexed by
-[`docs/EVIDENCE.md` on the `kitesurf-eval` branch](../../../tree/kitesurf-eval/docs/EVIDENCE.md).
+[`docs/EVIDENCE.md` on the `kitesurf-eval` branch](https://github.com/lexmount/Lexbench-Headless-Browser/blob/kitesurf-eval/docs/EVIDENCE.md).
 
 ### sha256
 

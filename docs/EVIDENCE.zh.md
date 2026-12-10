@@ -22,6 +22,12 @@
 
 头条的"任务级通过率"需要原始结果行才能算——因为一道题要**所有尝试都通过**才算通过，而这个信息只存在下面的压缩包里。
 
+## 2026 年 11 月更新
+
+[README 图表数据](evidence/readme-results.json) 收录了 Moli 1.1.28 更新、沿用的 10 月四引擎记录、Kitesurf 可比子集，以及 11 月资源与冷启动统计和源文件 SHA-256 指纹。[11 月运行记录](reports/benchmark-results-20261127.md) 列出运行参数、复现命令与适用边界。
+
+这些记录补充下方的 8 月发布资产。11 月的单引擎资源采样标记为 `resource_comparison_eligible: false`；其指纹不对应 8 月压缩包中的文件。
+
 ## 发布资产
 
 挂在 [evidence-20260812](https://github.com/lexmount/Lexbench-Headless-Browser/releases/tag/evidence-20260812) 这个 Release tag 上。注意：这个 tag 是按**采集时间**而不是代码状态命名的——这批 run 采集于 2026-08-12 和 08-13，而 tag 指向的那棵树比它们更晚。
@@ -37,7 +43,7 @@
 | `artifacts-resource_baseline_20260812.tar.gz` | 59,366 个文件 | 7.1 MiB | 111 MiB |
 | `artifacts-resource_engine_20260812.tar.gz` | 70,505 个文件 | 13.1 MiB | 171 MiB |
 
-Kitesurf 通道另有两个资产挂在同一个 Release 上，由 [`kitesurf-eval` 分支的 `docs/EVIDENCE.md`](../../../tree/kitesurf-eval/docs/EVIDENCE.md) 索引。
+Kitesurf 通道另有两个资产挂在同一个 Release 上，由 [`kitesurf-eval` 分支的 `docs/EVIDENCE.md`](https://github.com/lexmount/Lexbench-Headless-Browser/blob/kitesurf-eval/docs/EVIDENCE.md) 索引。
 
 ### sha256 校验和
 
