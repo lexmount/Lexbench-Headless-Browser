@@ -75,6 +75,16 @@ python3 tools/report_four_engine.py runs/four_engine_full_20260812 \
 
 run 目录不入库（`runs/` 在 gitignore 里；三次已发布 run 未压缩合计超过 1 GB）。已发布的证据以压缩包形式挂在仓库的 GitHub Releases 上：每个包内含 `results.jsonl`、`run_manifest.json` 和摘要文件，sha256 校验和随包列出。克隆仓库得到的是框架和报告；要审计或重新生成结果时，再去取证据包。
 
+## 构建交互式浏览器
+
+[交互式浏览器](https://lexmount.github.io/Lexbench-Headless-Browser/) 使用 Python 3.11+ 编译仓库内的证据与任务元数据，无需额外安装依赖：
+
+```bash
+python3 tools/build_explorer_site.py --out build/site
+```
+
+直接打开 `build/site/index.html` 即可离线使用，也可通过 `python3 -m http.server --directory build/site` 访问。相同输入生成逐字节相同的文件。`data.json` 收录源文件指纹，`SHA256SUMS` 用于核对生成文件。任务预览经过缩略，完整契约以链接的任务 JSON 为准。Pages 工作流从 `main` 构建并部署。
+
 ## 你的数字对不上时
 
 在得出任何关于浏览器的结论之前，先沿这架梯子往下查：

@@ -75,6 +75,16 @@ The generator reads `results.jsonl` and recomputes everything. Running it twice 
 
 Run directories are not committed (`runs/` is ignored; the three published ones total over a gigabyte uncompressed). The published evidence ships as compressed bundles attached to the repository's GitHub Releases, each containing `results.jsonl`, `run_manifest.json` and the summary files, with sha256 checksums listed alongside. Clone the repository for the harness and reports; fetch the bundles when you want to audit or regenerate.
 
+## Build the interactive explorer
+
+The [explorer](https://lexmount.github.io/Lexbench-Headless-Browser/) compiles checked-in evidence and task metadata with Python 3.11+ and no additional packages:
+
+```bash
+python3 tools/build_explorer_site.py --out build/site
+```
+
+Open `build/site/index.html` directly, including offline, or serve `build/site` with `python3 -m http.server --directory build/site`. Identical inputs produce identical files. `data.json` contains the source fingerprints; `SHA256SUMS` verifies the generated files. Task previews are abbreviated; linked task JSON files define the full contract. The Pages workflow builds and deploys from `main`.
+
 ## When your numbers differ
 
 Work down this ladder before concluding anything about a browser:
