@@ -3,100 +3,366 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Lexbench benchmark evidence, driver stacks, semantic capabilities and task contracts.">
+  <meta name="description" content="Lexbench-Headless-Browser — Interactive benchmark leaderboard, driver matrix, L2 semantic capabilities, and 1,928-task corpus explorer by Lexmount.">
   <meta name="color-scheme" content="light dark">
-  <title>Lexbench · Benchmark explorer</title>
+  <meta name="theme-color" content="#0b7889">
+  <title>Lexbench · Headless Browser Benchmark Explorer</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="topbar">
-    <a class="brand" href="#overview" aria-label="Lexbench overview"><span class="brand-mark" aria-hidden="true">L</span> Lexbench <span class="brand-divider">/</span> <span class="brand-subtitle">Benchmark explorer</span></a>
-    <div class="topbar-actions"><a data-repo="README.md">Repository ↗</a><label class="theme-control">Theme <select id="theme" aria-label="Color theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
-  </header>
-  <div class="shell">
-    <aside class="sidebar">
-      <p class="eyebrow">Explore the evidence</p>
-      <nav role="tablist" aria-label="Explorer sections" aria-orientation="vertical">
-        <button id="tab-overview" role="tab" aria-selected="true" aria-controls="overview" data-tab="overview"><span>01</span> Overview</button>
-        <button id="tab-capabilities" role="tab" aria-selected="false" aria-controls="capabilities" data-tab="capabilities" tabindex="-1"><span>02</span> Drivers &amp; semantics</button>
-        <button id="tab-corpus" role="tab" aria-selected="false" aria-controls="corpus" data-tab="corpus" tabindex="-1"><span>03</span> Task corpus</button>
-        <button id="tab-resources" role="tab" aria-selected="false" aria-controls="resources" data-tab="resources" tabindex="-1"><span>04</span> Resources &amp; provenance</button>
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" aria-label="Lexbench overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18 9.5 7l4.2 6.8 2.8-4.1L21 18Z"/>
+          </svg>
+        </span>
+        <span class="brand-word">Lexbench</span>
+        <span class="brand-divider">/</span>
+        <span class="brand-subtitle">Headless Browser</span>
+      </a>
+
+      <nav class="top-nav" role="tablist" aria-label="Explorer sections" aria-orientation="horizontal">
+        <button id="tab-overview" role="tab" aria-selected="true" aria-controls="overview" data-tab="overview">Overview</button>
+        <button id="tab-capabilities" role="tab" aria-selected="false" aria-controls="capabilities" data-tab="capabilities" tabindex="-1">Drivers &amp; Semantics</button>
+        <button id="tab-corpus" role="tab" aria-selected="false" aria-controls="corpus" data-tab="corpus" tabindex="-1">Task Corpus</button>
+        <button id="tab-resources" role="tab" aria-selected="false" aria-controls="resources" data-tab="resources" tabindex="-1">Resources &amp; Provenance</button>
       </nav>
-      <div class="sidebar-note"><span class="status-dot"></span> Repository evidence<p id="dataset-note">Loading checked-in data…</p><a data-repo="docs/EVIDENCE.md">Evidence index ↗</a><a href="data.json" download>Download data.json ↓</a></div>
-    </aside>
+
+      <div class="topbar-actions">
+        <a class="nav-ext" data-repo="README.md">GitHub ↗</a>
+        <label class="theme-control">
+          <span class="sr-only">Color theme</span>
+          <select id="theme" aria-label="Color theme">
+            <option value="auto">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-band" aria-label="Benchmark summary">
+    <svg class="hero-contours" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M-40,185 C220,130 460,210 740,140 C1020,70 1210,150 1480,95" opacity="0.24"/>
+        <path d="M-40,155 C240,95 490,185 770,112 C1040,42 1230,122 1480,68" opacity="0.18"/>
+        <path d="M-40,125 C260,65 520,155 800,84 C1060,18 1250,94 1480,42" opacity="0.13"/>
+        <path d="M-40,208 C280,168 540,224 840,168 C1100,122 1280,178 1480,136" opacity="0.16"/>
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+          <span id="dataset-note">Loading checked-in repository evidence…</span>
+        </div>
+        <h1>Benchmarking Headless Browsers as <span>Agent Runtimes</span></h1>
+        <p class="hero-lead">Reproducible cross-engine evaluation across 13 pinned automation stacks, 72 server-graded web-platform capabilities, and A/B-calibrated memory and CPU telemetry.</p>
+      </div>
+      <div class="hero-links">
+        <a class="hero-btn primary" data-repo="docs/EVIDENCE.md">Evidence Index ↗</a>
+        <a class="hero-btn secondary" href="data.json" download>Download data.json ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell">
     <main id="main" tabindex="-1">
       <p id="load-error" class="notice" hidden></p>
       <noscript><p class="notice">Enable JavaScript to filter the explorer. The complete index is also available in <a href="data.json">data.json</a>.</p></noscript>
+
       <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
-        <div class="page-heading"><p class="eyebrow">Protocol · Drivers · Page semantics</p><h1>Benchmark overview</h1><p>Compatibility results and resource measurements, with their collection periods and scoring boundaries.</p></div>
         <div id="summary-stats" class="stats-grid"></div>
         <article class="card">
-          <div class="card-heading"><div><h2>Compatibility leaderboard</h2><p>Task success requires every recorded attempt to pass.</p></div><span class="pill" id="bench-pill"></span></div>
-          <div class="segmented" role="group" aria-label="Leaderboard scope">
-            <button data-view="full" aria-pressed="true">Full suite</button><button data-view="comparable" aria-pressed="false">5-engine comparable</button><button data-view="progress" aria-pressed="false">Aug → Nov progress</button>
+          <div class="card-heading">
+            <div>
+              <h2>Compatibility Leaderboard</h2>
+              <p>Task success requires every recorded attempt to pass under independent scoring.</p>
+            </div>
+            <span class="pill" id="bench-pill"></span>
           </div>
-          <div id="leaderboard" class="table-scroll"></div><p id="leaderboard-note" class="footnote"></p>
+          <div class="segmented" role="group" aria-label="Leaderboard scope">
+            <button data-view="full" aria-pressed="true">Full Suite (1,928)</button>
+            <button data-view="comparable" aria-pressed="false">5-Engine Comparable (1,308)</button>
+            <button data-view="progress" aria-pressed="false">Aug → Nov Progress</button>
+          </div>
+          <div id="leaderboard" class="table-scroll"></div>
+          <p id="leaderboard-note" class="footnote"></p>
         </article>
+
         <article class="card">
-          <div class="card-heading"><div><h2>Compatibility and peak memory</h2><p>Task success (%) vs. median per-attempt peak PSS (MiB).</p></div><label>Resource period <select id="scatter-period"><option value="latest">Oct / Nov 2026 · indicative</option><option value="august">Aug 2026 · A/B eligible</option></select></label></div>
-          <div id="scatter" class="scatter"></div><p id="scatter-detail" class="chart-detail" role="status">Select a point for its source and measurement population.</p><p id="scatter-note" class="footnote"></p>
+          <div class="card-heading">
+            <div>
+              <h2>Compatibility vs. Peak Memory</h2>
+              <p>Task success rate (%) plotted against median per-attempt peak process-tree PSS (MiB).</p>
+            </div>
+            <label class="inline-label">Resource period
+              <select id="scatter-period">
+                <option value="latest">Oct / Nov 2026 · indicative</option>
+                <option value="august">Aug 2026 · A/B eligible</option>
+              </select>
+            </label>
+          </div>
+          <div id="scatter" class="scatter"></div>
+          <p id="scatter-detail" class="chart-detail" role="status">Select any engine point to inspect its source archive and measurement population.</p>
+          <p id="scatter-note" class="footnote"></p>
         </article>
       </section>
+
       <section id="capabilities" role="tabpanel" aria-labelledby="tab-capabilities" hidden>
-        <div class="page-heading"><p class="eyebrow">Control paths &amp; observable behavior</p><h1>Drivers &amp; semantics</h1><p>Detailed verdicts below come from August v0.4.1. They do not describe the November Moli refresh.</p></div>
+        <div class="section-intro">
+          <p class="eyebrow">Control Paths &amp; Observable Semantics</p>
+          <h2>Drivers &amp; Page Semantics</h2>
+          <p>Per-subset and capability verdicts below come from the August v0.4.1 four-engine run and do not represent the November Moli 1.1.28 refresh.</p>
+        </div>
+
         <article class="card">
-          <div class="card-heading"><div><h2>Subset matrix</h2><p>All-attempts-pass task counts from the August report; pooled attempt counts from scores.json.</p></div></div>
-          <div class="filters"><label>Layer <select id="matrix-layer"><option value="">All layers</option><option>L1</option><option>L2</option></select></label><label>Display <select id="matrix-unit"><option value="tasks">Task pass / total · per engine</option><option value="rates">Task success % · per engine</option><option value="attempts">Attempt pass / total · engines pooled</option></select></label></div>
-          <div id="subset-matrix" class="table-scroll"></div><p class="footnote">Select a subset to browse its current task definitions. Individual task verdicts require the release result rows. <a data-repo="docs/reports/four-engine-report-20260812.md">August report ↗</a> · <a data-repo="docs/evidence/four_engine_full_20260812/scores.json">scores.json ↗</a></p>
+          <div class="card-heading">
+            <div>
+              <h2>Subset Matrix (18 Subsets)</h2>
+              <p>All-attempts-pass task counts from the August report; pooled attempt counts from scores.json.</p>
+            </div>
+          </div>
+          <div class="filters">
+            <label>Layer
+              <select id="matrix-layer">
+                <option value="">All layers</option>
+                <option>L1</option>
+                <option>L2</option>
+              </select>
+            </label>
+            <label>Display
+              <select id="matrix-unit">
+                <option value="tasks">Task pass / total · per engine</option>
+                <option value="rates">Task success % · per engine</option>
+                <option value="attempts">Attempt pass / total · engines pooled</option>
+              </select>
+            </label>
+          </div>
+          <div id="subset-matrix" class="table-scroll"></div>
+          <p class="footnote">Select any subset to browse its task definitions. Individual task verdicts live in the release archives. <a data-repo="docs/reports/four-engine-report-20260812.md">August report ↗</a> · <a data-repo="docs/evidence/four_engine_full_20260812/scores.json">scores.json ↗</a></p>
         </article>
+
         <article class="card">
-          <div class="card-heading"><div><h2>Pinned driver stacks</h2><p id="driver-note"></p></div><label>Ecosystem <select id="ecosystem"><option value="">All ecosystems</option></select></label></div>
-          <div id="driver-table" class="table-scroll"></div><p class="footnote">Control paths are recorded in harness_pins.json and config/browser_driver_bindings.json. ChromeDriver is a separately pinned bridge binary.</p>
+          <div class="card-heading">
+            <div>
+              <h2>Pinned Driver Stacks (13 Ecosystems)</h2>
+              <p id="driver-note"></p>
+            </div>
+            <label>Ecosystem
+              <select id="ecosystem"><option value="">All ecosystems</option></select>
+            </label>
+          </div>
+          <div id="driver-table" class="table-scroll"></div>
+          <p class="footnote">Control paths are pinned in harness_pins.json and config/browser_driver_bindings.json. ChromeDriver is pinned separately.</p>
         </article>
+
         <article class="card">
-          <div class="card-heading"><div><h2>L2 semantic capabilities</h2><p id="semantic-note"></p></div><span id="capability-count" class="pill" role="status"></span></div>
-          <div class="filters"><label class="grow">Find a capability <input id="capability-search" type="search" placeholder="e.g. IndexedDB, CSS, crypto" autocomplete="off"></label><label>Category <select id="category"><option value="">All categories</option></select></label><label>Engine <select id="capability-engine"></select></label><label>Verdict <select id="verdict"><option value="">All verdicts</option><option value="pass">All attempts pass</option><option value="partial">Some attempts pass</option><option value="fail">No attempts pass</option><option value="unscored">Unscored / diagnostic only</option></select></label></div>
+          <div class="card-heading">
+            <div>
+              <h2>L2 Semantic Capabilities (72 Capabilities)</h2>
+              <p id="semantic-note"></p>
+            </div>
+            <span id="capability-count" class="pill" role="status"></span>
+          </div>
+          <div class="filters">
+            <label class="grow">Find a capability
+              <input id="capability-search" type="search" placeholder="e.g. IndexedDB, :has(), CSS, WebCrypto" autocomplete="off">
+            </label>
+            <label>Category
+              <select id="category"><option value="">All categories</option></select>
+            </label>
+            <label>Engine
+              <select id="capability-engine"></select>
+            </label>
+            <label>Verdict
+              <select id="verdict">
+                <option value="">All verdicts</option>
+                <option value="pass">All attempts pass</option>
+                <option value="partial">Some attempts pass</option>
+                <option value="fail">No attempts pass</option>
+                <option value="unscored">Unscored / diagnostic only</option>
+              </select>
+            </label>
+          </div>
           <div id="capability-list" class="capability-list"></div>
-          <details class="diagnostics"><summary>August failure attribution (attempt rows)</summary><div id="failure-tables" class="split-grid"></div></details>
+          <details class="diagnostics">
+            <summary>August failure attribution (attempt rows)</summary>
+            <div id="failure-tables" class="split-grid"></div>
+          </details>
         </article>
       </section>
+
       <section id="corpus" role="tabpanel" aria-labelledby="tab-corpus" hidden>
-        <div class="page-heading"><p class="eyebrow">Checked-in task definitions</p><h1>Task corpus</h1><p>Search task metadata, inspect the fixture and grader contract, then copy a command to run it locally.</p></div>
+        <div class="section-intro">
+          <p class="eyebrow">Checked-in Task Corpus</p>
+          <h2>1,928-Task Corpus &amp; CLI Runner</h2>
+          <p>Filter task metadata across all 18 subsets, inspect fixture and grader contracts, and copy exact pinned CLI commands to run locally.</p>
+        </div>
+
         <article class="card command-card">
-          <div class="card-heading"><div><h2>Run a selection</h2><p>Run from a checkout after installing engine binaries and pinned drivers.</p></div><a data-repo="docs/RUNNING.md">Setup guide ↗</a></div>
-          <div class="filters"><label>Scope <select id="command-scope"><option value="smoke">Raw CDP smoke test</option><option value="task">Selected task</option><option value="subset">Selected subset</option><option value="full">Full suite</option></select></label><label>Engines <select id="command-engine"><option value="chrome">Chrome</option><option value="moli">Moli</option><option value="lightpanda">Lightpanda</option><option value="obscura">Obscura</option><option value="all">All four local engines</option></select></label><label>Moli layout <select id="command-layout"><option value="realtime">Realtime</option><option value="on">On-demand</option><option value="off">Mock geometry</option></select></label></div>
-          <div class="code-box"><pre id="run-command"></pre><button data-copy="run-command">Copy command</button></div><p id="command-note" class="footnote"></p>
+          <div class="card-heading">
+            <div>
+              <h2>Runnable Command Builder</h2>
+              <p>Execute from a local checkout after installing engine binaries and pinned drivers.</p>
+            </div>
+            <a data-repo="docs/RUNNING.md">Setup guide ↗</a>
+          </div>
+          <div class="filters">
+            <label>Scope
+              <select id="command-scope">
+                <option value="smoke">Raw CDP smoke test</option>
+                <option value="task">Selected task</option>
+                <option value="subset">Selected subset</option>
+                <option value="full">Full suite</option>
+              </select>
+            </label>
+            <label>Engines
+              <select id="command-engine">
+                <option value="chrome">Chrome</option>
+                <option value="moli">Moli</option>
+                <option value="lightpanda">Lightpanda</option>
+                <option value="obscura">Obscura</option>
+                <option value="all">All four local engines</option>
+              </select>
+            </label>
+            <label>Moli layout
+              <select id="command-layout">
+                <option value="realtime">Realtime</option>
+                <option value="on">On-demand</option>
+                <option value="off">Mock geometry</option>
+              </select>
+            </label>
+          </div>
+          <div class="code-box">
+            <pre id="run-command"></pre>
+            <button data-copy="run-command">Copy command</button>
+          </div>
+          <p id="command-note" class="footnote"></p>
         </article>
+
         <article class="card">
-          <div class="filters corpus-filters"><label class="grow">Search tasks <input id="task-search" type="search" placeholder="Task ID, description, tag, step or check…" autocomplete="off"></label><label>Layer <select id="task-layer"><option value="">All layers</option><option>L1</option><option>L2</option></select></label><label>Subset <select id="task-subset"><option value="">All subsets</option></select></label><label>Driver <select id="task-driver"><option value="">All drivers</option></select></label><button id="clear-filters" class="secondary">Reset</button></div>
-          <div class="results-heading"><p id="task-count" role="status"></p><p>Metadata previews · source files contain the full contract</p></div>
-          <div id="task-table" class="table-scroll"></div><div class="pagination"><button id="previous-page">← Previous</button><span id="page-label"></span><button id="next-page">Next →</button></div>
+          <div class="filters corpus-filters">
+            <label class="grow">Search tasks
+              <input id="task-search" type="search" placeholder="Task ID, description, tag, step or check…" autocomplete="off">
+            </label>
+            <label>Layer
+              <select id="task-layer">
+                <option value="">All layers</option>
+                <option>L1</option>
+                <option>L2</option>
+              </select>
+            </label>
+            <label>Subset
+              <select id="task-subset"><option value="">All subsets</option></select>
+            </label>
+            <label>Driver
+              <select id="task-driver"><option value="">All drivers</option></select>
+            </label>
+            <button id="clear-filters" class="secondary">Reset</button>
+          </div>
+          <div class="results-heading">
+            <p id="task-count" role="status"></p>
+            <p>Compact previews · linked GitHub JSON files define full contracts</p>
+          </div>
+          <div id="task-table" class="table-scroll"></div>
+          <div class="pagination">
+            <button id="previous-page">← Previous</button>
+            <span id="page-label"></span>
+            <button id="next-page">Next →</button>
+          </div>
         </article>
       </section>
+
       <section id="resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
-        <div class="page-heading"><p class="eyebrow">Measurement populations &amp; audit trail</p><h1>Resources &amp; provenance</h1><p>Functional compatibility and resource cost use separate runs. Each resource population has its own validity boundary.</p></div>
+        <div class="section-intro">
+          <p class="eyebrow">Measurement Populations &amp; Cryptographic Audit Trail</p>
+          <h2>Calibrated Resource Cost &amp; Provenance</h2>
+          <p>Functional compatibility and resource profiling never share a run. Each resource population carries explicit A/B observer calibration and host telemetry gates.</p>
+        </div>
         <div id="resource-cards"></div>
+
         <article class="card">
-          <div class="card-heading"><div><h2>Source fingerprints</h2><p>SHA-256 values below identify the exact repository inputs compiled into this site.</p></div><a href="SHA256SUMS" download>Site checksums ↓</a></div>
-          <div id="source-table" class="table-scroll"></div><details><summary>Verify repository inputs</summary><div class="code-box"><pre id="verify-sources"></pre><button data-copy="verify-sources">Copy verification</button></div></details>
-          <details><summary>November run and binary fingerprints</summary><div id="november-hashes"></div></details>
-          <details><summary>August release archives</summary><p class="footnote">Archive digests remain those published with evidence-20260812. <a data-repo="docs/EVIDENCE.md">Release audit and download index ↗</a></p><div id="release-table" class="table-scroll"></div><div class="code-box"><pre id="verify-releases"></pre><button data-copy="verify-releases">Copy archive checks</button></div></details>
+          <div class="card-heading">
+            <div>
+              <h2>Source Fingerprints</h2>
+              <p>SHA-256 digests identify the exact repository files compiled into this explorer.</p>
+            </div>
+            <a href="SHA256SUMS" download>Site checksums ↓</a>
+          </div>
+          <div id="source-table" class="table-scroll"></div>
+          <details>
+            <summary>Verify repository inputs</summary>
+            <div class="code-box">
+              <pre id="verify-sources"></pre>
+              <button data-copy="verify-sources">Copy verification</button>
+            </div>
+          </details>
+          <details>
+            <summary>November run and binary fingerprints</summary>
+            <div id="november-hashes"></div>
+          </details>
+          <details>
+            <summary>August release archives (evidence-20260812)</summary>
+            <p class="footnote">Archive digests remain those published with evidence-20260812. <a data-repo="docs/EVIDENCE.md">Release audit and download index ↗</a></p>
+            <div id="release-table" class="table-scroll"></div>
+            <div class="code-box">
+              <pre id="verify-releases"></pre>
+              <button data-copy="verify-releases">Copy archive checks</button>
+            </div>
+          </details>
           <p class="footnote" id="corpus-digest"></p>
         </article>
       </section>
-      <footer>Lexbench-Headless-Browser · Apache-2.0 · <a data-repo="docs/REPRODUCE.md">Reproduce the runs ↗</a> · <a href="data.json">Compiled data</a><span>Local assets. No analytics or network requests.</span></footer>
     </main>
   </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Lexbench-Headless-Browser</strong> · Built by Lexmount · Apache-2.0
+        <span class="footer-sub">Self-contained static build. Zero external CDNs, analytics, or network calls.</span>
+      </div>
+      <div class="footer-links">
+        <a data-repo="docs/REPRODUCE.md">Reproduce ↗</a>
+        <a data-repo="docs/EVIDENCE.md">Evidence ↗</a>
+        <a href="data.json">data.json</a>
+      </div>
+    </div>
+  </footer>
+
   <dialog id="task-detail" aria-labelledby="detail-title">
-    <div class="drawer-heading"><p class="eyebrow" id="detail-subset"></p><button id="close-detail" aria-label="Close task details">Close ×</button></div>
-    <h2 id="detail-title"></h2><p id="detail-summary"></p><div id="detail-tags" class="tag-list"></div><p><a id="detail-source">Open full task on GitHub ↗</a></p>
-    <h3>Fixture &amp; grader contract</h3><pre id="detail-contract" class="contract"></pre>
-    <h3>Step &amp; check preview</h3><div id="detail-preview"></div>
-    <h3>Run this task</h3><p class="footnote">Uses the engine and Moli layout selected in the command builder.</p><div class="code-box"><pre id="detail-command"></pre><button data-copy="detail-command">Copy runnable CLI command</button></div>
-    <h3>Verify the task file</h3><div class="code-box"><pre id="detail-verify"></pre><button data-copy="detail-verify">Copy SHA-256 check</button></div>
+    <div class="drawer-heading">
+      <p class="eyebrow" id="detail-subset"></p>
+      <button id="close-detail" aria-label="Close task details">Close ×</button>
+    </div>
+    <h2 id="detail-title"></h2>
+    <p id="detail-summary"></p>
+    <div id="detail-tags" class="tag-list"></div>
+    <p><a id="detail-source">Open full task on GitHub ↗</a></p>
+    <h3>Fixture &amp; grader contract</h3>
+    <pre id="detail-contract" class="contract"></pre>
+    <h3>Step &amp; check preview</h3>
+    <div id="detail-preview"></div>
+    <h3>Run this task</h3>
+    <p class="footnote">Uses the engine and Moli layout selected in the command builder.</p>
+    <div class="code-box">
+      <pre id="detail-command"></pre>
+      <button data-copy="detail-command">Copy CLI command</button>
+    </div>
+    <h3>Verify the task file</h3>
+    <div class="code-box">
+      <pre id="detail-verify"></pre>
+      <button data-copy="detail-verify">Copy SHA-256 check</button>
+    </div>
   </dialog>
+
   <div id="copy-status" class="toast" role="status" aria-live="polite"></div>
   <script id="explorer-data" type="application/json">@@EXPLORER_DATA@@</script>
 </body>
