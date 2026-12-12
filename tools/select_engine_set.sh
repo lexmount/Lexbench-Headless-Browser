@@ -27,6 +27,19 @@ declare -A links=(
   ["lightpanda/zig-out/bin"]="sets/$set_name/lightpanda/zig-out/bin"
   ["obscura/bin"]="sets/$set_name/obscura/bin"
 )
+# Extra engines outside the formal roster (runner/run.py EXTRA_ENGINES) are
+# linked only when the set declares them; otherwise any stale link is removed
+# below so the conventional path never outlives the set that provided it.
+extra_links=("kitesurf/bin")
+unlink_paths=()
+for link_path in "${extra_links[@]}"; do
+  engine="${link_path%%/*}"
+  if jq -e --arg e "$engine" '.engines[$e]' "$manifest" >/dev/null; then
+    links["$link_path"]="sets/$set_name/$link_path"
+  else
+    unlink_paths+=("$link_path")
+  fi
+done
 
 # Validate everything before mutating anything, so a partial set cannot leave
 # half the conventional paths pointing at the new set and half at the old one.
@@ -67,6 +80,12 @@ done < <(jq -r '.engines[].binary' "$manifest")
 for link_path in "${!links[@]}"; do
   mkdir -p "$(dirname "$artifacts_root/$link_path")"
   ln -sfn "$artifacts_root/${links[$link_path]}" "$artifacts_root/$link_path"
+done
+
+for link_path in "${unlink_paths[@]}"; do
+  if [[ -L "$artifacts_root/$link_path" ]]; then
+    rm "$artifacts_root/$link_path"
+  fi
 done
 
 cp "$manifest" "$artifacts_root/active-set.json"

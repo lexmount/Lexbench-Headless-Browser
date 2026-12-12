@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "episodes": [
+    {
+      "episode_id": "rr_arxiv_search_quantum",
+      "source_chain": "wv_arxiv_search_quantum",
+      "site": "arxiv",
+      "phase": "capture",
+      "reason": "The current robots policy disallows the search endpoint; no search submission is included."
+    },
+    {
+      "episode_id": "rr_chinanews_nav",
+      "source_chain": "cur_chinanews_nav",
+      "site": "chinanews",
+      "phase": "chrome_gate",
+      "reason": "An essential list JSONP request includes the current minute in its exact URL. Replays at another minute abort that uncaptured request. No query fallback or clock shim is used."
+    },
+    {
+      "episode_id": "rr_cnr_nav",
+      "source_chain": "cur_cnr_nav",
+      "site": "cnr_news",
+      "phase": "capture",
+      "reason": "The rolling list uses signed query URLs disallowed by the article host robots policy; no query-free article target was available."
+    },
+    {
+      "episode_id": "rr_douban_book_nav",
+      "source_chain": "cur_douban_book_nav",
+      "site": "douban_book",
+      "phase": "capture",
+      "reason": "The author link now reaches a personage page, but the required other-work list did not appear within the 20-second native capture budget. A normal Chrome diagnostic reached that page and exposed no book-subject links. The original other-work goal is excluded rather than replaced by a biography-only goal."
+    },
+    {
+      "episode_id": "rr_github_directory_arch",
+      "source_chain": "cur_github_repo_file:directory-arch",
+      "site": "github",
+      "phase": "chrome_gate",
+      "reason": "Recorded React navigation did not reach its frozen native goal consistently; MCP observed identities become noninteractive during hydration. Complete Chrome triples failed; no dispatched input is retried."
+    },
+    {
+      "episode_id": "rr_github_directory_documentation",
+      "source_chain": "cur_github_repo_file:directory-Documentation",
+      "site": "github",
+      "phase": "chrome_gate",
+      "reason": "Recorded React navigation did not reach its frozen native goal consistently; MCP observed identities become noninteractive during hydration. Complete Chrome triples failed; no dispatched input is retried."
+    },
+    {
+      "episode_id": "rr_github_directory_drivers",
+      "source_chain": "cur_github_repo_file:directory-drivers",
+      "site": "github",
+      "phase": "chrome_gate",
+      "reason": "Recorded React navigation did not reach its frozen native goal consistently; MCP observed identities become noninteractive during hydration. Complete Chrome triples failed; no dispatched input is retried."
+    },
+    {
+      "episode_id": "rr_github_directory_fs",
+      "source_chain": "cur_github_repo_file:directory-fs",
+      "site": "github",
+      "phase": "chrome_gate",
+      "reason": "Recorded React navigation did not reach its frozen native goal consistently; MCP observed identities become noninteractive during hydration. Complete Chrome triples failed; no dispatched input is retried."
+    },
+    {
+      "episode_id": "rr_github_directory_kernel",
+      "source_chain": "cur_github_repo_file:directory-kernel",
+      "site": "github",
+      "phase": "chrome_gate",
+      "reason": "Recorded React navigation did not reach its frozen native goal consistently; MCP observed identities become noninteractive during hydration. Complete Chrome triples failed; no dispatched input is retried."
+    },
+    {
+      "episode_id": "rr_github_repo_file",
+      "source_chain": "cur_github_repo_file",
+      "site": "github",
+      "phase": "chrome_gate",
+      "reason": "Recorded React navigation did not reach its frozen native goal consistently; MCP observed identities become noninteractive during hydration. Complete Chrome triples failed; no dispatched input is retried."
+    },
+    {
+      "episode_id": "rr_guancha_news_nav",
+      "source_chain": "cur_guancha_news_nav",
+      "site": "guancha_news",
+      "phase": "chrome_gate",
+      "reason": "The recorded article path did not give consistent pointer, tab-selection and unique-heading goals across all four Chrome drivers. The whole episode is excluded."
+    },
+    {
+      "episode_id": "rr_hf_dataset_squad",
+      "source_chain": "wv_hf_model_minilm:dataset-squad",
+      "site": "huggingface",
+      "phase": "chrome_gate",
+      "reason": "After the query-readiness repair and pinned recapture, MCP did not observe the required second query-specific result within the step budget in one Chrome trial. The whole episode failed its complete four-driver gate; no driver waiver is used.",
+      "evidence_runs": [
+        "l3_replay_final_chrome",
+        "l3_replay_reactive_chrome",
+        "l3_replay_quote_goals_chrome",
+        "l3_replay_keyboard_chrome"
+      ]
+    },
+    {
+      "episode_id": "rr_hf_model_bert",
+      "source_chain": "wv_hf_model_minilm:model-bert",
+      "site": "huggingface",
+      "phase": "chrome_gate",
+      "reason": "After the query-readiness repair and pinned recapture, MCP did not observe the required second query-specific result within the step budget in one Chrome trial. The whole episode failed its complete four-driver gate; no driver waiver is used.",
+      "evidence_runs": [
+        "l3_replay_final_chrome",
+        "l3_replay_reactive_chrome",
+        "l3_replay_quote_goals_chrome",
+        "l3_replay_keyboard_chrome"
+      ]
+    },
+    {
+      "episode_id": "rr_hf_model_distilbert",
+      "source_chain": "wv_hf_model_minilm:model-distilbert",
+      "site": "huggingface",
+      "phase": "chrome_gate",
+      "reason": "After the query-readiness repair and pinned recapture, agent-browser timed out activating the observed autocomplete result in one Chrome trial. The whole episode failed its complete four-driver gate; no driver waiver is used.",
+      "evidence_runs": [
+        "l3_replay_final_chrome",
+        "l3_replay_reactive_chrome",
+        "l3_replay_quote_goals_chrome",
+        "l3_replay_keyboard_chrome"
+      ]
+    },
+    {
+      "episode_id": "rr_hf_model_minilm",
+      "source_chain": "wv_hf_model_minilm",
+      "site": "huggingface",
+      "phase": "chrome_gate",
+      "reason": "Integrated five-engine run l3_full_five_engine: Chrome CDP wait step 2 timed out on two of three repeats despite the exact MiniLM quicksearch response being an archive hit (HTTP 200). The recorded wait name is the unrelated default suggestion unsloth/Qwen4-35B-A3B-GGUF, while the query and next click target sentence-transformers/all-MiniLM-L6-v2. That default suggestion can disappear before query results replace it, so this authoring prerequisite is timing-dependent. Excluded for every engine/driver until recaptured with a query-specific native wait. No clock shim, query fallback or input retry is used."
+    },
+    {
+      "episode_id": "rr_hn_ask_profile",
+      "source_chain": "mir_hn_top_story_comments:ask-author-profile",
+      "site": "hacker_news",
+      "phase": "capture",
+      "reason": "The first live discussion had no visible comment-author target within the recording budget."
+    },
+    {
+      "episode_id": "rr_pypi_history_beautifulsoup4",
+      "source_chain": "cur_pypi_search_requests:release-history-beautifulsoup4",
+      "site": "pypi",
+      "phase": "capture",
+      "reason": "Live project captures encountered a client challenge; further site captures were stopped without a bypass."
+    },
+    {
+      "episode_id": "rr_pypi_history_django",
+      "source_chain": "cur_pypi_search_requests:release-history-django",
+      "site": "pypi",
+      "phase": "capture",
+      "reason": "Live project captures encountered a client challenge; further site captures were stopped without a bypass."
+    },
+    {
+      "episode_id": "rr_pypi_history_flask",
+      "source_chain": "cur_pypi_search_requests:release-history-flask",
+      "site": "pypi",
+      "phase": "capture",
+      "reason": "Live project captures encountered a client challenge; further site captures were stopped without a bypass."
+    },
+    {
+      "episode_id": "rr_pypi_history_numpy",
+      "source_chain": "cur_pypi_search_requests:release-history-numpy",
+      "site": "pypi",
+      "phase": "capture",
+      "reason": "Live project captures encountered a client challenge; further site captures were stopped without a bypass."
+    },
+    {
+      "episode_id": "rr_pypi_history_pandas",
+      "source_chain": "cur_pypi_search_requests:release-history-pandas",
+      "site": "pypi",
+      "phase": "capture",
+      "reason": "Live project captures encountered a client challenge; further site captures were stopped without a bypass."
+    },
+    {
+      "episode_id": "rr_pypi_history_pytest",
+      "source_chain": "cur_pypi_search_requests:release-history-pytest",
+      "site": "pypi",
+      "phase": "capture",
+      "reason": "Live project captures encountered a client challenge; further site captures were stopped without a bypass."
+    },
+    {
+      "episode_id": "rr_pypi_search_requests",
+      "source_chain": "cur_pypi_search_requests",
+      "site": "pypi",
+      "phase": "capture",
+      "reason": "Live project captures encountered a client challenge; further site captures were stopped without a bypass."
+    },
+    {
+      "episode_id": "rr_zhwiki_search_turing",
+      "source_chain": "cur_zhwiki_search_turing",
+      "site": "zh_wikipedia",
+      "phase": "capture",
+      "reason": "Live robots retrieval returned HTTP 429. The site was skipped without bypassing the rate limit."
+    }
+  ]
+}

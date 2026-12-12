@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "archive_id": "rr_books_pagination",
+  "source_chain": "cur_books_pagination",
+  "site": "books_toscrape",
+  "lang": "en",
+  "entry_url": "https://books.toscrape.com/catalogue/page-1.html",
+  "steps": [
+    {
+      "op": "click",
+      "selector": "a[href='page-2.html']"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": "h1"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Native role/name conversion of prior server-rendered snapshot chain. Recording CSS is discovery only; no page rewriting or scripted clicks."
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "archive_id": "rr_pydocs_zh_using",
+  "source_chain": "cur_pydocs_library_nav:zh-using",
+  "site": "python_docs",
+  "lang": "zh-CN",
+  "entry_url": "https://docs.python.org/zh-cn/3/",
+  "steps": [
+    {
+      "op": "click",
+      "selector": "a[href=\"using/index.html\"]"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": "h1"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Additional distinct goal along the prior frozen navigation family; native interactions only."
+}

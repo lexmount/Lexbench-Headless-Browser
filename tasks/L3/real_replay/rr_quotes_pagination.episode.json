@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "episode_id": "rr_quotes_pagination",
+  "subset": "l3.real_replay",
+  "title": "Frozen quotes_toscrape workflow: rr_quotes_pagination",
+  "description": "Replay the native interactions derived from cur_quotes_pagination; verify the archived terminal document and recorded accessible answer.",
+  "env": {
+    "kind": "replay_archive",
+    "url": "/fixtures/l3/real_replay/rr_quotes_pagination",
+    "seed": "replay-1",
+    "archive": {
+      "archive_id": "rr_quotes_pagination",
+      "ref": "build_artifacts/l3_archives/rr_quotes_pagination/archive.json.gz",
+      "sha256": "bcf87fec7e1c28f5cbc058fabf8c59272703cff83d79735ad6f7874a43d9be3f",
+      "recipe": "config/l3_replay/recipes/rr_quotes_pagination.json"
+    }
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_0}}"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_1}}"
+      }
+    },
+    {
+      "op": "assert_observed",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_1}}"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "archived_terminal_document",
+      "collection": "events",
+      "where": {
+        "action": "replay_document",
+        "url": "{{gold:receipt_url}}",
+        "method": "{{gold:receipt_method}}",
+        "body_sha256": "{{gold:receipt_body_sha256}}"
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "timeouts": {
+    "step_ms": 15000,
+    "episode_ms": 90000,
+    "hard_kill_ms": 110000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

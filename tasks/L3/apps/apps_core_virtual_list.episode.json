@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "episode_id": "apps_core_virtual_list",
+  "subset": "l3.apps",
+  "title": "Scroll a virtual ticket queue and process two rows",
+  "description": "Scroll a focusable virtualized list in both directions, observe freshly mounted rows, and carry the server-owned ticket-processing order across the two actions.",
+  "env": {
+    "kind": "fixture",
+    "url": "/fixtures/l3/apps/core_virtual_list.html",
+    "seed": "core-virtual-list-1"
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "observe"
+    },
+    {
+      "op": "assert_observed",
+      "target": {
+        "role": "button",
+        "name": "Process ticket 1"
+      }
+    },
+    {
+      "op": "scroll",
+      "target": {
+        "role": "region",
+        "name": "Queued tickets"
+      },
+      "direction": "down",
+      "amount": 600
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "button",
+        "name": "Process ticket 16"
+      }
+    },
+    {
+      "op": "assert_observed",
+      "target": {
+        "role": "button",
+        "name": "Process ticket 16"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Process ticket 16"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "heading",
+        "name": "Ticket 16 processed"
+      }
+    },
+    {
+      "op": "scroll",
+      "target": {
+        "role": "region",
+        "name": "Queued tickets"
+      },
+      "direction": "up",
+      "amount": 480
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "button",
+        "name": "Process ticket 5"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Process ticket 5"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "heading",
+        "name": "Ticket 5 processed"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "first_ticket",
+      "collection": "submissions",
+      "where": {
+        "action": "process",
+        "ticket": 16,
+        "sequence": 1
+      }
+    },
+    {
+      "kind": "record_exists",
+      "name": "second_ticket",
+      "collection": "submissions",
+      "where": {
+        "action": "process",
+        "ticket": 5,
+        "sequence": 2
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "timeouts": {
+    "step_ms": 10000,
+    "episode_ms": 90000,
+    "hard_kill_ms": 100000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

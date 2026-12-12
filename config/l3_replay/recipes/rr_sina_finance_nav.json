@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "archive_id": "rr_sina_finance_nav",
+  "source_chain": "cur_sina_finance_nav",
+  "site": "sina_finance",
+  "lang": "zh-CN",
+  "entry_url": "https://finance.sina.com.cn/stock/",
+  "steps": [
+    {
+      "op": "press",
+      "selector": "ul.list01[data-client='scroll'] li a",
+      "key": "Enter"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": "h1"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Native role/name conversion of prior server-rendered snapshot chain. Recording CSS is discovery only; no page rewriting or scripted clicks. Activate the same observed scrolling-headline link with native Enter. The popup title, article heading and terminal URL goals are preserved; no pointer coordinates or event handlers are rewritten."
+}

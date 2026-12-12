@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "episode_id": "apps_demo_checkout",
+  "subset": "l3.apps",
+  "title": "Log in, search for tea, and check out",
+  "description": "Complete a frozen shop episode through an observed login, search, cart and checkout flow. The server must record exactly one $7 tea order for demo.",
+  "env": {"kind": "fixture", "url": "/fixtures/l3/apps/demo_checkout.html", "seed": "demo-1"},
+  "drivers": ["cdp_use", "agent_browser", "chrome_devtools_mcp", "playwright"],
+  "driver_skips": {},
+  "steps": [
+    {"op": "fill", "target": {"role": "textbox", "name": "Username"}, "value": "demo"},
+    {"op": "click", "target": {"role": "button", "name": "Log in"}},
+    {"op": "fill", "target": {"role": "searchbox", "name": "Search products"}, "value": "tea"},
+    {"op": "press", "target": {"role": "searchbox", "name": "Search products"}, "key": "Enter"},
+    {"op": "click", "target": {"role": "button", "name": "Add tea to cart"}},
+    {"op": "click", "target": {"role": "button", "name": "Checkout"}},
+    {"op": "wait_for", "target": {"role": "heading", "name": "Order confirmed"}}
+  ],
+  "success": [
+    {"kind": "record_count", "name": "one_order", "collection": "orders", "where": {}, "equals": 1},
+    {"kind": "record_exists", "name": "tea_order", "collection": "orders", "where": {"order_id": "demo-order-001", "user": "demo", "sku": "tea-001", "quantity": 1, "total_cents": 700}},
+    {"kind": "record_count", "name": "three_transitions", "collection": "events", "where": {}, "equals": 3},
+    {"kind": "record_exists", "name": "login_recorded", "collection": "events", "where": {"action": "login", "user": "demo", "sequence": 1}},
+    {"kind": "record_exists", "name": "search_recorded", "collection": "events", "where": {"action": "search", "query": "tea", "sequence": 2}},
+    {"kind": "record_exists", "name": "cart_recorded", "collection": "events", "where": {"action": "add", "sku": "tea-001", "sequence": 3}}
+  ],
+  "diagnostics": {"in_page_reward": "demo.reward", "success_value": 1},
+  "timeouts": {"step_ms": 8000, "episode_ms": 60000, "hard_kill_ms": 70000},
+  "perf": {"step_latency": true, "wall_time": true, "memory": false}
+}

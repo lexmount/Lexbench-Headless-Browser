@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "episode_id": "rr_books_category_history",
+  "subset": "l3.real_replay",
+  "title": "Frozen books_toscrape workflow: rr_books_category_history",
+  "description": "Replay the native interactions derived from cur_books_travel_category:product-history; verify the archived terminal document and recorded accessible answer.",
+  "env": {
+    "kind": "replay_archive",
+    "url": "/fixtures/l3/real_replay/rr_books_category_history",
+    "seed": "replay-1",
+    "archive": {
+      "archive_id": "rr_books_category_history",
+      "ref": "build_artifacts/l3_archives/rr_books_category_history/archive.json.gz",
+      "sha256": "62c2e7439956df0983b3d26fa4f4508e940d787951a7da709a5a2852a14e809d",
+      "recipe": "config/l3_replay/recipes/rr_books_category_history.json"
+    }
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_0}}"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_1}}"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "heading",
+        "name": "{{gold:name_2}}"
+      }
+    },
+    {
+      "op": "assert_observed",
+      "target": {
+        "role": "heading",
+        "name": "{{gold:name_2}}"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "archived_terminal_document",
+      "collection": "events",
+      "where": {
+        "action": "replay_document",
+        "url": "{{gold:receipt_url}}",
+        "method": "{{gold:receipt_method}}",
+        "body_sha256": "{{gold:receipt_body_sha256}}"
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "timeouts": {
+    "step_ms": 15000,
+    "episode_ms": 90000,
+    "hard_kill_ms": 110000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

@@ -1,0 +1,29 @@
+/* Give the upstream CSS-content icons actual element hit boxes. */
+.media .controls span.reply,
+.media .controls span.retweet,
+.media .controls span.like,
+.media .controls span.share,
+.media .controls span.more {
+  display: inline-block;
+  width: 14px;
+  vertical-align: middle;
+}
+
+/* The visible terminal buffer remains the display; its native keyboard input
+   occupies that command row instead of an invisible 1px target below it. */
+.l3-terminal-prompt {
+  position: relative;
+  min-height: 14px;
+}
+#area #terminal-target {
+  position: absolute;
+  left: 24px;
+  top: 0;
+  opacity: 1;
+  width: 100px;
+  height: 14px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: transparent;
+}

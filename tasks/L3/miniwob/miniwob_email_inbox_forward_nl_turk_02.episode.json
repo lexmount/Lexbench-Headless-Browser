@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "episode_id": "miniwob_email_inbox_forward_nl_turk_02",
+  "subset": "l3.miniwob",
+  "title": "MiniWoB++ email-inbox-forward-nl-turk, frozen case 02",
+  "description": "Solve the upstream email-inbox-forward-nl-turk environment through accessible controls; the server independently checks the seed-derived goal and submitted application state.",
+  "env": {
+    "kind": "fixture",
+    "url": "/fixtures/l3/miniwob/envs/email-inbox-forward-nl-turk.html",
+    "seed": "886291934"
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Start episode"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Search inbox"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Search inbox"
+      },
+      "value": "Janella"
+    },
+    {
+      "op": "press",
+      "target": {
+        "role": "textbox",
+        "name": "Search inbox"
+      },
+      "key": "End"
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Open email 4 from Janella"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Forward"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Forward to"
+      },
+      "value": "Margalo"
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Send forward"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "status",
+        "name": "Outcome recorded"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "miniwob_server_goal",
+      "collection": "submissions",
+      "where": {
+        "kind": "miniwob_outcome",
+        "server_success": true
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": "WOB_RAW_REWARD_GLOBAL",
+    "success_value": 1
+  },
+  "timeouts": {
+    "step_ms": 8000,
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

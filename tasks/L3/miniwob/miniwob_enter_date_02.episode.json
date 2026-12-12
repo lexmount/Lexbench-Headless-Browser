@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "episode_id": "miniwob_enter_date_02",
+  "subset": "l3.miniwob",
+  "title": "MiniWoB++ enter-date, frozen case 02",
+  "description": "Solve the upstream enter-date environment through accessible controls; the server independently checks the seed-derived goal and submitted application state.",
+  "env": {
+    "kind": "fixture",
+    "url": "/fixtures/l3/miniwob/envs/enter-date.html",
+    "seed": "3150661208"
+  },
+  "drivers": [
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {
+    "cdp_use": "The cdp-use oracle fills with CDP Input.insertText; Chrome 159 leaves native input[type=date] empty for the required ISO value. Confirmed 0/3 in miniwob_review_date_pilot; no native date-fill operation is available on this path.",
+    "agent_browser": "Pinned agent-browser 0.31.1 fill leaves Chrome 159 native input[type=date] empty for the required ISO value. Confirmed 0/3 in miniwob_review_date_pilot; this pack does not replace ref fill with page evaluation."
+  },
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Start episode"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Date"
+      },
+      "value": "2011-03-17"
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Submit"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "status",
+        "name": "Outcome recorded"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "miniwob_server_goal",
+      "collection": "submissions",
+      "where": {
+        "kind": "miniwob_outcome",
+        "server_success": true
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": "WOB_RAW_REWARD_GLOBAL",
+    "success_value": 1
+  },
+  "timeouts": {
+    "step_ms": 8000,
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

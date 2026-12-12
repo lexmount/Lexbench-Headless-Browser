@@ -7,6 +7,7 @@
   "task_ids_sha256": "00e38dc8492d50fb21cb0ad80f30703c4a07391da57c05fe34c865bd3ea6a193",
   "task_count": 372,
   "bench_manifest_sha256": "0a0274af9cd88af2189c70d76232a00266646553283022aa89c91a9105e0c8a7",
+  "manifest_file": "manifest.v0.4.2.json",
   "selected_engines": [
     "moli"
   ],

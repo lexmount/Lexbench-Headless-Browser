@@ -1,0 +1,20 @@
+{
+  "name": "lexbench-l3-frozen-apps",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "packageManager": "npm@9.2.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "check-build": "node build.mjs --check"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.61.1"
+  }
+}

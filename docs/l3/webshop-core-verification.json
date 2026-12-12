@@ -1,0 +1,1836 @@
+{
+  "acquisition_recipe_sha256": "f606a56c6badd6cb338002c76edc0f507a71642aa4b3936439f51d9147a78d46",
+  "artifacts_sha256": {
+    "l3_gate.json": "a0808375126bac15633e7256b02434dca7a657e0155ade7f5eaa567e95234262",
+    "results.jsonl": "bef96a34f8b3dd96b9744395340b8079be0403dd0b7ea6233ae063bc3c2cd482",
+    "run_manifest.json": "f35de8933175de84f2580a84ae3b4615e5af8d9fad47b897494c8c16427b6252"
+  },
+  "bench_version": "0.5.0-exp",
+  "catalog_sha256": "f5ccad0bb5ca5b94ea61329d525dcd13ef67cbdfe478151a670cd99aaa5eaf7e",
+  "chrome": {
+    "binary": "build_artifacts/chrome-for-testing/bin/chrome",
+    "cdp_port": 9224,
+    "expected_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+    "expected_sha256_12": "e357836ae85a",
+    "launch_profile_args": {
+      "browser_automation": [
+        "--enable-automation"
+      ]
+    },
+    "mode": "headless=new",
+    "role": "gold_baseline",
+    "sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+    "sha256_12": "e357836ae85a",
+    "version": "159.0.8154.59"
+  },
+  "completed_at": "2026-12-10T23:20:30+00:00",
+  "core_gate": {
+    "episodes": {
+      "webshop_001": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_002": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_003": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_004": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_005": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_006": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_007": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_008": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_009": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_010": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_011": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_012": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_013": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_014": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_015": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_016": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_017": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_018": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_019": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_020": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_021": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_022": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_023": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_024": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_025": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_026": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_027": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_028": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_029": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_030": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_031": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_032": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_033": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_034": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_035": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_036": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_037": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_038": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_039": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_040": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_041": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_042": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_043": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_044": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_045": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_046": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_047": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_048": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_049": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      },
+      "webshop_050": {
+        "bound_drivers": [
+          "agent_browser",
+          "cdp_use",
+          "chrome_devtools_mcp",
+          "playwright"
+        ],
+        "passed": true,
+        "reasons": [],
+        "task_defect": false
+      }
+    },
+    "passed": true,
+    "required": true
+  },
+  "counts": {
+    "attempts": 600,
+    "drivers": 4,
+    "episodes": 50,
+    "oracle_breaks": 0,
+    "oracle_steps": 18336,
+    "passed": 600,
+    "server_acknowledgements": 15936,
+    "stable_receipt_triples": 200
+  },
+  "engine_set": {
+    "manifest": "build_artifacts/active-set.json",
+    "name": "latest-20261211"
+  },
+  "episode_generator_sha256": "2154b3b4f4acdca35988228a3d592eb7134a2d2ee3c19db2b8beb05dd71f7ba4",
+  "episode_schema_sha256": "c2f11d5ccad604da5029bd7dc3d3902eadbaee08aa9740f0ca1cc23a810fc5f3",
+  "episode_specs_sha256": {
+    "webshop_001": "078bff98e6cbab0643bbff1d2e1df7ebc1fa92a83c7dac481336878ad46dc6b2",
+    "webshop_002": "d6fa1b56ac890d8ca2a79facbdccd62b72acdf35b02d989ecf6537c8c5d61b00",
+    "webshop_003": "f33c85706cf78d479ce51d3f4ee6b814ab732ef9ff5d0b940e9e04e5152e3a4e",
+    "webshop_004": "058d5da20e908f874cb90500b146b845f2051a55f16918995c042c396b6004a4",
+    "webshop_005": "f9c931109727abb21bf71e7b66821017bf4281d48e49faf45a1f7ce546e1a4a5",
+    "webshop_006": "c696abd8d4c466877566ca546cd43d710056676333252697a65381221580be98",
+    "webshop_007": "5f9073b3199ea3a208223eb2a3952759d4180a799417d86127e88424d7f08e79",
+    "webshop_008": "24792876e6ce951b4aee8e8417b92503fb05ffd80ea01e6f159340cc25297d6d",
+    "webshop_009": "bde5e91e011d8ff8e2b91b83f906a4066bdddf3fbaa33e96aaf8808c7393b544",
+    "webshop_010": "1f68f138c10acedae68655fe8873dfbbcb8fa3821ff2db8aa96278993c6fbf2a",
+    "webshop_011": "acfaecadec70310ebb243301b405fd3e4ea5cd58da051ae18b69f6e48d9c447f",
+    "webshop_012": "04a0e7cac27d376cb3535c71c2ae9d01b87e1768e5d10c210a0041ac5225dd9d",
+    "webshop_013": "0b8d9e6c386aa9764404b874f22c94346f9d55b95336d141ba3a90307d5adb6b",
+    "webshop_014": "faefa03e180fc9d0802986616d3c4b8d3cf8ffb817db399e672922eed80d40bb",
+    "webshop_015": "3bdf8661b3091d8fcafc62bf3e7adb24b743a994df8f1df5698f0e36c6912e32",
+    "webshop_016": "5ed3bd72b08e0763910348086dd3936315b25ceacb96894541fe0b0b63fa636b",
+    "webshop_017": "a7ed881b3d87f3299725836008b87583d075adef534462e7ad3926ee9336cb1a",
+    "webshop_018": "7ea0c0335769808be72475dc1e555f8a6a9cb7cd272b4e99b406f73450e48e75",
+    "webshop_019": "768380c25a04ae712b8f4b6bd8f4853dabf33a5c05054a551385117d0e48aa7b",
+    "webshop_020": "e66e17b3e715c7b434d9c886f51e195c0b501e4025ebc5ec06bfbe2cb1937542",
+    "webshop_021": "1d4b31056679fe02b817aaa9a0ffe96a607049463626245cf292804b221f2494",
+    "webshop_022": "127a00b40bfce041a2b3617aa6bf5117dbd972e84309c4385021618878401dc9",
+    "webshop_023": "319435885891e0605ab125c138155cdea5af5ee1ca177c65a05de0db69bcd5e9",
+    "webshop_024": "ad9a7a0e5f381ac4f6d5a7ad16f0f3648deeda29f0d787a8988add6c21e1d965",
+    "webshop_025": "6b4acedb8820d8c89da9f661a2fffc6bc5a42adf5a9989ae2e733ef189f2acad",
+    "webshop_026": "04478135e674e3d9cb701e7791fe89cd808b37c62378d4a035a02cf2c7ead200",
+    "webshop_027": "1b3ed7ef15e84bed2426ff87da48428e6483985469b6c724406784bd4ec305e3",
+    "webshop_028": "6b30eb97700c87059c4dd8ceadf3ae13fd66549546d0d8d7fb1fd40328e06601",
+    "webshop_029": "cc412d0663ec9d018e920c4c84baf20efd9816648daa1e5bfb15b6a70632bd0b",
+    "webshop_030": "250b06c1eba4675e4959021a95dc4e5bb22f3729391f8e70dba98f0b5e4d056e",
+    "webshop_031": "3202bb9b1ffa433690a25e83fd7940ef31463e73560639973c5b8c9e69d994a2",
+    "webshop_032": "2427edac81ef196b05c4b2bd50ab163689511fcaa61a4c545f25abcaf3761a63",
+    "webshop_033": "936f6f297edac88be802032741bb6fce3d412301b1a383ed1a78862888c931dc",
+    "webshop_034": "20b526e64a83e5d10ad47288f989c8c0934c4313d891ea5751f74fd2d08c672f",
+    "webshop_035": "8e6aab3bd5063180362e75470bb193bedd231918d2a2f1933c76bddbf0f44f4b",
+    "webshop_036": "9ef5e6589c23c1be55c7a4b6d40ff4c2a02fa535993f78a5db792118c295bc3a",
+    "webshop_037": "88eca054b32a41a29a6d7a17c7fcb90673bcd6042e507f1a962d6d48db195f2b",
+    "webshop_038": "9303e9d622b7d0f49447f213c3a6767e1dbaa36d15e174a0cf5aa8236d6bc3ef",
+    "webshop_039": "7d4f97c91657ba4257bd7eb235b67385d69c18a742e5329633660bb29f34c616",
+    "webshop_040": "d2240807d35f1a1a3757bafbf5f78b7c851d1163d7103fc43baa8f00ca59d008",
+    "webshop_041": "ee175cc32e15d52424328fdbb2634944c109bead1f648a2d319944349fa99c26",
+    "webshop_042": "d814b4c10759fe01ab5793fe9c722517ed9068148883b68b488153c1ac2ba354",
+    "webshop_043": "2b4a4b8e070b708bf6ace1e855a34cefe40531309cde1b76cfafb4c5e4d2960a",
+    "webshop_044": "98697eb00a95c5470f96656417b5c87c22344cc25e00930529049d677da1fc8d",
+    "webshop_045": "ba2e946c8977793cb62c85f84d2058b8cc64bdce82e93443e05338f74e87926e",
+    "webshop_046": "600a2dce7ed72ce99d7132e5e03413c06c195e12caae7d1539dd8da2470928f1",
+    "webshop_047": "556369eabe748a0329b44a6a166ec86bdb5b306a0bd29d8be4b793c5e2defda2",
+    "webshop_048": "85539a4f5c751082675e4cf10b28db39cd03e9565ca4b17cd54150148a5ae6fb",
+    "webshop_049": "1d651cb05a91c9c5374cad60e8056b1c06c4c5c896bc09a88c453bc593e8f04c",
+    "webshop_050": "601972295019b29ac1cc99b420dcca0a11c15cd5ed16049a5e1395521483cf90"
+  },
+  "episodes": {
+    "webshop_001": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "dd43ff901a2a3a1a97e4fc964ec08e542ef065782a29da59b28ad142d0d909a2"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "dd43ff901a2a3a1a97e4fc964ec08e542ef065782a29da59b28ad142d0d909a2"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "dd43ff901a2a3a1a97e4fc964ec08e542ef065782a29da59b28ad142d0d909a2"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "dd43ff901a2a3a1a97e4fc964ec08e542ef065782a29da59b28ad142d0d909a2"
+      }
+    },
+    "webshop_002": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b2047ba651d41591daea679c25b12033f4d4b70644ff35f6b639fad6ca123203"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b2047ba651d41591daea679c25b12033f4d4b70644ff35f6b639fad6ca123203"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b2047ba651d41591daea679c25b12033f4d4b70644ff35f6b639fad6ca123203"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b2047ba651d41591daea679c25b12033f4d4b70644ff35f6b639fad6ca123203"
+      }
+    },
+    "webshop_003": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "472b7ba5b071b47a4c9287a9ba391b92e6daf32241c15f74412c7bcc6acb8944"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "472b7ba5b071b47a4c9287a9ba391b92e6daf32241c15f74412c7bcc6acb8944"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "472b7ba5b071b47a4c9287a9ba391b92e6daf32241c15f74412c7bcc6acb8944"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "472b7ba5b071b47a4c9287a9ba391b92e6daf32241c15f74412c7bcc6acb8944"
+      }
+    },
+    "webshop_004": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "5e6340788eb73c46163c00f0ac9afb485ec14b06d90463db16d6112327128e88"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "5e6340788eb73c46163c00f0ac9afb485ec14b06d90463db16d6112327128e88"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "5e6340788eb73c46163c00f0ac9afb485ec14b06d90463db16d6112327128e88"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "5e6340788eb73c46163c00f0ac9afb485ec14b06d90463db16d6112327128e88"
+      }
+    },
+    "webshop_005": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "d8b8e38ac7c3e556d06aa532c17469caa78787ef6aa89f7dbe7a2d231b546dba"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "d8b8e38ac7c3e556d06aa532c17469caa78787ef6aa89f7dbe7a2d231b546dba"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "d8b8e38ac7c3e556d06aa532c17469caa78787ef6aa89f7dbe7a2d231b546dba"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "d8b8e38ac7c3e556d06aa532c17469caa78787ef6aa89f7dbe7a2d231b546dba"
+      }
+    },
+    "webshop_006": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b33a7430c2fd41cc4afbc2dff18154aad40636199bda0b4b565a5d400cf609ea"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b33a7430c2fd41cc4afbc2dff18154aad40636199bda0b4b565a5d400cf609ea"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b33a7430c2fd41cc4afbc2dff18154aad40636199bda0b4b565a5d400cf609ea"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b33a7430c2fd41cc4afbc2dff18154aad40636199bda0b4b565a5d400cf609ea"
+      }
+    },
+    "webshop_007": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "859f4eb62db153d973c01e61c75cfdfa34dccf2fec81657633007ef446d29c7e"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "859f4eb62db153d973c01e61c75cfdfa34dccf2fec81657633007ef446d29c7e"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "859f4eb62db153d973c01e61c75cfdfa34dccf2fec81657633007ef446d29c7e"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "859f4eb62db153d973c01e61c75cfdfa34dccf2fec81657633007ef446d29c7e"
+      }
+    },
+    "webshop_008": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "84b798a5fb1c33579e8f99b2c2ae7c5841f8b49edfdcea9930c32cacc2a707d2"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "84b798a5fb1c33579e8f99b2c2ae7c5841f8b49edfdcea9930c32cacc2a707d2"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "84b798a5fb1c33579e8f99b2c2ae7c5841f8b49edfdcea9930c32cacc2a707d2"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "84b798a5fb1c33579e8f99b2c2ae7c5841f8b49edfdcea9930c32cacc2a707d2"
+      }
+    },
+    "webshop_009": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "d9ec5ae49e21c3687a9739cdc71e440c7560b7a4ec840724a91e87d13572de78"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "d9ec5ae49e21c3687a9739cdc71e440c7560b7a4ec840724a91e87d13572de78"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "d9ec5ae49e21c3687a9739cdc71e440c7560b7a4ec840724a91e87d13572de78"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "d9ec5ae49e21c3687a9739cdc71e440c7560b7a4ec840724a91e87d13572de78"
+      }
+    },
+    "webshop_010": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "a43541dd702322a4d9c1def56e9160c0af9558220ad5f183a9a13bf0a9874913"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "a43541dd702322a4d9c1def56e9160c0af9558220ad5f183a9a13bf0a9874913"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "a43541dd702322a4d9c1def56e9160c0af9558220ad5f183a9a13bf0a9874913"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "a43541dd702322a4d9c1def56e9160c0af9558220ad5f183a9a13bf0a9874913"
+      }
+    },
+    "webshop_011": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "30c001d95f0d56e2e2c84925b94c9e80a569a206ddcc555298136ee58f6152fa"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "30c001d95f0d56e2e2c84925b94c9e80a569a206ddcc555298136ee58f6152fa"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "30c001d95f0d56e2e2c84925b94c9e80a569a206ddcc555298136ee58f6152fa"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "30c001d95f0d56e2e2c84925b94c9e80a569a206ddcc555298136ee58f6152fa"
+      }
+    },
+    "webshop_012": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "06152b1d75ae224e77bc15343a036822229b8fe8a336fb924a187cfae0e1f042"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "06152b1d75ae224e77bc15343a036822229b8fe8a336fb924a187cfae0e1f042"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "06152b1d75ae224e77bc15343a036822229b8fe8a336fb924a187cfae0e1f042"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "06152b1d75ae224e77bc15343a036822229b8fe8a336fb924a187cfae0e1f042"
+      }
+    },
+    "webshop_013": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "3778079bf77d8a436886140a4a14a17659e139cb2f57344cf1eb0cce426ad4bc"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "3778079bf77d8a436886140a4a14a17659e139cb2f57344cf1eb0cce426ad4bc"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "3778079bf77d8a436886140a4a14a17659e139cb2f57344cf1eb0cce426ad4bc"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "3778079bf77d8a436886140a4a14a17659e139cb2f57344cf1eb0cce426ad4bc"
+      }
+    },
+    "webshop_014": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4d7e68e67a3102ac98f6f837d0625d3e459f92f823bd19026af256908cfc9f6b"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4d7e68e67a3102ac98f6f837d0625d3e459f92f823bd19026af256908cfc9f6b"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4d7e68e67a3102ac98f6f837d0625d3e459f92f823bd19026af256908cfc9f6b"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4d7e68e67a3102ac98f6f837d0625d3e459f92f823bd19026af256908cfc9f6b"
+      }
+    },
+    "webshop_015": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f0b9bca0a3cc16ff2a37e9e8bdc0841bb75d78d31c64260003740b614e7bb2f3"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f0b9bca0a3cc16ff2a37e9e8bdc0841bb75d78d31c64260003740b614e7bb2f3"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f0b9bca0a3cc16ff2a37e9e8bdc0841bb75d78d31c64260003740b614e7bb2f3"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f0b9bca0a3cc16ff2a37e9e8bdc0841bb75d78d31c64260003740b614e7bb2f3"
+      }
+    },
+    "webshop_016": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "e9e8bdb6e54eb30cf506a5c3c8ebf7c6de175f3ce5e8bb36215296f285a8fc2a"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "e9e8bdb6e54eb30cf506a5c3c8ebf7c6de175f3ce5e8bb36215296f285a8fc2a"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "e9e8bdb6e54eb30cf506a5c3c8ebf7c6de175f3ce5e8bb36215296f285a8fc2a"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "e9e8bdb6e54eb30cf506a5c3c8ebf7c6de175f3ce5e8bb36215296f285a8fc2a"
+      }
+    },
+    "webshop_017": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "1797f50a6585a182dc434d2fabd158406dc280431dcb9cff62df40220d94e54e"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "1797f50a6585a182dc434d2fabd158406dc280431dcb9cff62df40220d94e54e"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "1797f50a6585a182dc434d2fabd158406dc280431dcb9cff62df40220d94e54e"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "1797f50a6585a182dc434d2fabd158406dc280431dcb9cff62df40220d94e54e"
+      }
+    },
+    "webshop_018": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0150ca88b3d1daf6269b08bdec03aceac0b0437f9db67227c2743bdf2a4c7fa3"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0150ca88b3d1daf6269b08bdec03aceac0b0437f9db67227c2743bdf2a4c7fa3"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0150ca88b3d1daf6269b08bdec03aceac0b0437f9db67227c2743bdf2a4c7fa3"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0150ca88b3d1daf6269b08bdec03aceac0b0437f9db67227c2743bdf2a4c7fa3"
+      }
+    },
+    "webshop_019": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b37746d52287bb3879a207b5856555ec1f1c74c4549631fa69aea2d50c32b6ce"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b37746d52287bb3879a207b5856555ec1f1c74c4549631fa69aea2d50c32b6ce"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b37746d52287bb3879a207b5856555ec1f1c74c4549631fa69aea2d50c32b6ce"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b37746d52287bb3879a207b5856555ec1f1c74c4549631fa69aea2d50c32b6ce"
+      }
+    },
+    "webshop_020": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "699bbdfc83f6fe867dc722f51fe8bc42a5f4fa6d64d548abf7c13dc16dcec349"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "699bbdfc83f6fe867dc722f51fe8bc42a5f4fa6d64d548abf7c13dc16dcec349"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "699bbdfc83f6fe867dc722f51fe8bc42a5f4fa6d64d548abf7c13dc16dcec349"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "699bbdfc83f6fe867dc722f51fe8bc42a5f4fa6d64d548abf7c13dc16dcec349"
+      }
+    },
+    "webshop_021": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "96ef06da83ea1cf467448c6d3c8cd6e7c2a1a7a94332b42c723072781429905d"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "96ef06da83ea1cf467448c6d3c8cd6e7c2a1a7a94332b42c723072781429905d"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "96ef06da83ea1cf467448c6d3c8cd6e7c2a1a7a94332b42c723072781429905d"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "96ef06da83ea1cf467448c6d3c8cd6e7c2a1a7a94332b42c723072781429905d"
+      }
+    },
+    "webshop_022": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "ff75d0adb3b5676d6902ef3cf7699403cebd5cd44b769bc221a06d6cb0f3b2dd"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "ff75d0adb3b5676d6902ef3cf7699403cebd5cd44b769bc221a06d6cb0f3b2dd"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "ff75d0adb3b5676d6902ef3cf7699403cebd5cd44b769bc221a06d6cb0f3b2dd"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "ff75d0adb3b5676d6902ef3cf7699403cebd5cd44b769bc221a06d6cb0f3b2dd"
+      }
+    },
+    "webshop_023": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f615f8322b0e1d751aa721f3ecce69837d343fefbf2e306a3903aa9c79a26701"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f615f8322b0e1d751aa721f3ecce69837d343fefbf2e306a3903aa9c79a26701"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f615f8322b0e1d751aa721f3ecce69837d343fefbf2e306a3903aa9c79a26701"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f615f8322b0e1d751aa721f3ecce69837d343fefbf2e306a3903aa9c79a26701"
+      }
+    },
+    "webshop_024": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0c44fd92df8563ebc6148f8bdf4c1eecf38845c5c7e7d68d0f9ae57deca77ac5"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0c44fd92df8563ebc6148f8bdf4c1eecf38845c5c7e7d68d0f9ae57deca77ac5"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0c44fd92df8563ebc6148f8bdf4c1eecf38845c5c7e7d68d0f9ae57deca77ac5"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0c44fd92df8563ebc6148f8bdf4c1eecf38845c5c7e7d68d0f9ae57deca77ac5"
+      }
+    },
+    "webshop_025": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4504340008b83ff9571072fbd63468a05499cb2834635218eb08168e90d5ec47"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4504340008b83ff9571072fbd63468a05499cb2834635218eb08168e90d5ec47"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4504340008b83ff9571072fbd63468a05499cb2834635218eb08168e90d5ec47"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4504340008b83ff9571072fbd63468a05499cb2834635218eb08168e90d5ec47"
+      }
+    },
+    "webshop_026": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "551737a93fb83707f8461b7377eb4cc2640d11672c66edf950ee856bca3dc33c"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "551737a93fb83707f8461b7377eb4cc2640d11672c66edf950ee856bca3dc33c"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "551737a93fb83707f8461b7377eb4cc2640d11672c66edf950ee856bca3dc33c"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "551737a93fb83707f8461b7377eb4cc2640d11672c66edf950ee856bca3dc33c"
+      }
+    },
+    "webshop_027": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "dcad3e8b39bfb7327c6b00e512e8ffdcbb6729ccd77f386bc184364ced9a1165"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "dcad3e8b39bfb7327c6b00e512e8ffdcbb6729ccd77f386bc184364ced9a1165"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "dcad3e8b39bfb7327c6b00e512e8ffdcbb6729ccd77f386bc184364ced9a1165"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "dcad3e8b39bfb7327c6b00e512e8ffdcbb6729ccd77f386bc184364ced9a1165"
+      }
+    },
+    "webshop_028": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b27773c4f1b23c7e04e098b02884871c0ddb843fb89bf1e80afb2f642744dd75"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b27773c4f1b23c7e04e098b02884871c0ddb843fb89bf1e80afb2f642744dd75"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b27773c4f1b23c7e04e098b02884871c0ddb843fb89bf1e80afb2f642744dd75"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b27773c4f1b23c7e04e098b02884871c0ddb843fb89bf1e80afb2f642744dd75"
+      }
+    },
+    "webshop_029": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "9234769b6ac6f98a413d3177e3a1a81866cdd87b61f100951b7ca61b1e51c860"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "9234769b6ac6f98a413d3177e3a1a81866cdd87b61f100951b7ca61b1e51c860"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "9234769b6ac6f98a413d3177e3a1a81866cdd87b61f100951b7ca61b1e51c860"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "9234769b6ac6f98a413d3177e3a1a81866cdd87b61f100951b7ca61b1e51c860"
+      }
+    },
+    "webshop_030": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f7d9e8bf854c9b5ba7f4a83343d2fd355bd7489a9e687ac90005ecdf2b9213a1"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f7d9e8bf854c9b5ba7f4a83343d2fd355bd7489a9e687ac90005ecdf2b9213a1"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f7d9e8bf854c9b5ba7f4a83343d2fd355bd7489a9e687ac90005ecdf2b9213a1"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f7d9e8bf854c9b5ba7f4a83343d2fd355bd7489a9e687ac90005ecdf2b9213a1"
+      }
+    },
+    "webshop_031": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0d9b1409b6e47f40da348a650b010c15c8453b2cec63b7465b6f12f2781f6a39"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0d9b1409b6e47f40da348a650b010c15c8453b2cec63b7465b6f12f2781f6a39"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0d9b1409b6e47f40da348a650b010c15c8453b2cec63b7465b6f12f2781f6a39"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "0d9b1409b6e47f40da348a650b010c15c8453b2cec63b7465b6f12f2781f6a39"
+      }
+    },
+    "webshop_032": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b475b7afaccd199cea6611846aec042c81f5d8de0a50ab461cd0756160490b88"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b475b7afaccd199cea6611846aec042c81f5d8de0a50ab461cd0756160490b88"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b475b7afaccd199cea6611846aec042c81f5d8de0a50ab461cd0756160490b88"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "b475b7afaccd199cea6611846aec042c81f5d8de0a50ab461cd0756160490b88"
+      }
+    },
+    "webshop_033": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f3d774d82e37b1b0a2dbb364818efd0623928add5bc9d6b9812ada517cbc4c35"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f3d774d82e37b1b0a2dbb364818efd0623928add5bc9d6b9812ada517cbc4c35"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f3d774d82e37b1b0a2dbb364818efd0623928add5bc9d6b9812ada517cbc4c35"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "f3d774d82e37b1b0a2dbb364818efd0623928add5bc9d6b9812ada517cbc4c35"
+      }
+    },
+    "webshop_034": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "adbc5deb52138c5f0d98b952f400f5dacb268d04503dc2b05a074934fbd09a75"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "adbc5deb52138c5f0d98b952f400f5dacb268d04503dc2b05a074934fbd09a75"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "adbc5deb52138c5f0d98b952f400f5dacb268d04503dc2b05a074934fbd09a75"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "adbc5deb52138c5f0d98b952f400f5dacb268d04503dc2b05a074934fbd09a75"
+      }
+    },
+    "webshop_035": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "35962fad259ecb216d2a6db1936498082c515db19fb8642f8eaece3c1e47cd82"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "35962fad259ecb216d2a6db1936498082c515db19fb8642f8eaece3c1e47cd82"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "35962fad259ecb216d2a6db1936498082c515db19fb8642f8eaece3c1e47cd82"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "35962fad259ecb216d2a6db1936498082c515db19fb8642f8eaece3c1e47cd82"
+      }
+    },
+    "webshop_036": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "cf7ddef8904a0087bf49b7c23f07cd94e53c3837cfe1c08e9fe4f2c05526d028"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "cf7ddef8904a0087bf49b7c23f07cd94e53c3837cfe1c08e9fe4f2c05526d028"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "cf7ddef8904a0087bf49b7c23f07cd94e53c3837cfe1c08e9fe4f2c05526d028"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "cf7ddef8904a0087bf49b7c23f07cd94e53c3837cfe1c08e9fe4f2c05526d028"
+      }
+    },
+    "webshop_037": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "28c5b998c998f986e2c24bfc57dd318f0633c502958f0b80ff13ac3e6d6b6e12"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "28c5b998c998f986e2c24bfc57dd318f0633c502958f0b80ff13ac3e6d6b6e12"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "28c5b998c998f986e2c24bfc57dd318f0633c502958f0b80ff13ac3e6d6b6e12"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "28c5b998c998f986e2c24bfc57dd318f0633c502958f0b80ff13ac3e6d6b6e12"
+      }
+    },
+    "webshop_038": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "091f8a87c2ecc9f48b5aee19e1ff0f084a584fa6891eb0799d80a19d50da379c"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "091f8a87c2ecc9f48b5aee19e1ff0f084a584fa6891eb0799d80a19d50da379c"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "091f8a87c2ecc9f48b5aee19e1ff0f084a584fa6891eb0799d80a19d50da379c"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "091f8a87c2ecc9f48b5aee19e1ff0f084a584fa6891eb0799d80a19d50da379c"
+      }
+    },
+    "webshop_039": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "78a62ee82eeecd54f40500f6217cb6d5e6831bb3cdd20a0afd518bca3d1c0a47"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "78a62ee82eeecd54f40500f6217cb6d5e6831bb3cdd20a0afd518bca3d1c0a47"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "78a62ee82eeecd54f40500f6217cb6d5e6831bb3cdd20a0afd518bca3d1c0a47"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "78a62ee82eeecd54f40500f6217cb6d5e6831bb3cdd20a0afd518bca3d1c0a47"
+      }
+    },
+    "webshop_040": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "afeab7cbf5c70c97e2442dcf67e8378f7e8800fd3b064055ac040382ea09b1cd"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "afeab7cbf5c70c97e2442dcf67e8378f7e8800fd3b064055ac040382ea09b1cd"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "afeab7cbf5c70c97e2442dcf67e8378f7e8800fd3b064055ac040382ea09b1cd"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "afeab7cbf5c70c97e2442dcf67e8378f7e8800fd3b064055ac040382ea09b1cd"
+      }
+    },
+    "webshop_041": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "cf0dc943becac039d0dee1098b4964fb1e2827d42ef18d1be3bdacce143450b5"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "cf0dc943becac039d0dee1098b4964fb1e2827d42ef18d1be3bdacce143450b5"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "cf0dc943becac039d0dee1098b4964fb1e2827d42ef18d1be3bdacce143450b5"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "cf0dc943becac039d0dee1098b4964fb1e2827d42ef18d1be3bdacce143450b5"
+      }
+    },
+    "webshop_042": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "c36b8d81a7ef1f20a75011e48aa0724accde65ee41e394c7bf39365ff5eb8583"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "c36b8d81a7ef1f20a75011e48aa0724accde65ee41e394c7bf39365ff5eb8583"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "c36b8d81a7ef1f20a75011e48aa0724accde65ee41e394c7bf39365ff5eb8583"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "c36b8d81a7ef1f20a75011e48aa0724accde65ee41e394c7bf39365ff5eb8583"
+      }
+    },
+    "webshop_043": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "8fea0ade9ef4aec9a02e0c5ffdf419513091c28e2cb491ba4d4a9cc425300190"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "8fea0ade9ef4aec9a02e0c5ffdf419513091c28e2cb491ba4d4a9cc425300190"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "8fea0ade9ef4aec9a02e0c5ffdf419513091c28e2cb491ba4d4a9cc425300190"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "8fea0ade9ef4aec9a02e0c5ffdf419513091c28e2cb491ba4d4a9cc425300190"
+      }
+    },
+    "webshop_044": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "529de17a4f85412c18e4583a1922cf1263eb1f64e7c3ae0ae4587bbbbae0f501"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "529de17a4f85412c18e4583a1922cf1263eb1f64e7c3ae0ae4587bbbbae0f501"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "529de17a4f85412c18e4583a1922cf1263eb1f64e7c3ae0ae4587bbbbae0f501"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "529de17a4f85412c18e4583a1922cf1263eb1f64e7c3ae0ae4587bbbbae0f501"
+      }
+    },
+    "webshop_045": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "40dea6ff9cb868867ce89629900db5be9e3de6ac53c733a29ea72ff9666738cf"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "40dea6ff9cb868867ce89629900db5be9e3de6ac53c733a29ea72ff9666738cf"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "40dea6ff9cb868867ce89629900db5be9e3de6ac53c733a29ea72ff9666738cf"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "40dea6ff9cb868867ce89629900db5be9e3de6ac53c733a29ea72ff9666738cf"
+      }
+    },
+    "webshop_046": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "562763c2e398e4aa487d6ed6d85a6510108dd0693a0aa07d03a795af11489fb9"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "562763c2e398e4aa487d6ed6d85a6510108dd0693a0aa07d03a795af11489fb9"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "562763c2e398e4aa487d6ed6d85a6510108dd0693a0aa07d03a795af11489fb9"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "562763c2e398e4aa487d6ed6d85a6510108dd0693a0aa07d03a795af11489fb9"
+      }
+    },
+    "webshop_047": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "84df7f8ba6ef10e96f01b6f06d5999ed4fbb93507f5474e5d4f9e86736faebd6"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "84df7f8ba6ef10e96f01b6f06d5999ed4fbb93507f5474e5d4f9e86736faebd6"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "84df7f8ba6ef10e96f01b6f06d5999ed4fbb93507f5474e5d4f9e86736faebd6"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "84df7f8ba6ef10e96f01b6f06d5999ed4fbb93507f5474e5d4f9e86736faebd6"
+      }
+    },
+    "webshop_048": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "43547769226df2ea46d8b9dcdd027b3b962bbd7e1fbbd9cbe396270b1423a7c1"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "43547769226df2ea46d8b9dcdd027b3b962bbd7e1fbbd9cbe396270b1423a7c1"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "43547769226df2ea46d8b9dcdd027b3b962bbd7e1fbbd9cbe396270b1423a7c1"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "43547769226df2ea46d8b9dcdd027b3b962bbd7e1fbbd9cbe396270b1423a7c1"
+      }
+    },
+    "webshop_049": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "2d511e5af45d4439332926be80ec965307682f5dbdad59c868fc19b84605bd6d"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "2d511e5af45d4439332926be80ec965307682f5dbdad59c868fc19b84605bd6d"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "2d511e5af45d4439332926be80ec965307682f5dbdad59c868fc19b84605bd6d"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "2d511e5af45d4439332926be80ec965307682f5dbdad59c868fc19b84605bd6d"
+      }
+    },
+    "webshop_050": {
+      "agent_browser": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4a3247b71745c73df630d4a19a5a92e5d380319ce2ff608d35eacf77edbccac4"
+      },
+      "cdp_use": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4a3247b71745c73df630d4a19a5a92e5d380319ce2ff608d35eacf77edbccac4"
+      },
+      "chrome_devtools_mcp": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4a3247b71745c73df630d4a19a5a92e5d380319ce2ff608d35eacf77edbccac4"
+      },
+      "playwright": {
+        "attempts": 3,
+        "passed": 3,
+        "state_sha256": "4a3247b71745c73df630d4a19a5a92e5d380319ce2ff608d35eacf77edbccac4"
+      }
+    }
+  },
+  "fixture_tree": {
+    "file_count": 282,
+    "schema": "abb_fixture_tree/1",
+    "tree_sha256": "ca28277fff777be2569b507463c202f89aeb527797f15b0224cbacc1d4670090"
+  },
+  "normalizer_sha256": "6f3fd92297052a5e6db9248d6c0b7d40c463d1589435ba01f21f18732fc48609",
+  "qualification_scope": "Core runner Chrome functional qualification only; no standalone verifier evidence or candidate-engine performance claims.",
+  "resource_pilot": {
+    "artifact_sha256": {
+      "runs/l3_webshop_review_resource_baseline/results.jsonl": "874ae987e59ef9bbf0c8fe1998ea317a33dc5cb984328a1a39b29bd0a6630e17",
+      "runs/l3_webshop_review_resource_baseline/run_manifest.json": "d15c131183721a8b4e2970a8b4bb935fdb96909727e7906b0ef79595110c7c9b",
+      "runs/l3_webshop_review_resource_engine/resource_summary.json": "1f64053e47cacb7d9faf4e2d7996dd8c2f5dd75a67975e5c03c342e28d05a941",
+      "runs/l3_webshop_review_resource_engine/results.jsonl": "ff07e0a1ba3e96a01bec00b91e41f13c8cdc86537986731293903d3d0d257856",
+      "runs/l3_webshop_review_resource_engine/run_manifest.json": "9d3302897a5fe49db1521176573b1154fa274d090188ddc562463d31422717c8"
+    },
+    "attempts_per_round": 12,
+    "baseline_passed": 12,
+    "baseline_run_id": "l3_webshop_review_resource_baseline",
+    "calibration": {
+      "acceptable": true,
+      "baseline_run": "runs/l3_webshop_review_resource_baseline",
+      "by_engine": {
+        "chrome": {
+          "acceptable": true,
+          "collection_wall_pairs": 12,
+          "duration_pairs": 12,
+          "matched_attempts": 12,
+          "median_collection_wall_delta_pct": 0.21449708693594416,
+          "median_duration_delta_pct": -0.5915865886440164,
+          "p95_collection_wall_delta_pct": 13.603774843270644,
+          "p95_duration_delta_pct": 12.911831399226358,
+          "status_mismatch_rate": 0.0,
+          "status_mismatches": 0
+        }
+      },
+      "collection_wall_pairs": 12,
+      "complete_pairing": true,
+      "duration_pairs": 12,
+      "matched_attempts": 12,
+      "max_observer_effect_pct": 10.0,
+      "median_collection_wall_delta_pct": 0.21449708693594416,
+      "median_duration_delta_pct": -0.5915865886440164,
+      "p95_collection_wall_delta_pct": 13.603774843270644,
+      "p95_duration_delta_pct": 12.911831399226358,
+      "profiled_attempts": 12,
+      "provenance_checks": {
+        "balanced_order": true,
+        "browser_reuse": true,
+        "corpus": true,
+        "engine_pins": true,
+        "harness_pins": true,
+        "host_provenance": true,
+        "jobs": true,
+        "k_runs": true,
+        "profile_modes": true,
+        "runner_source": true,
+        "score_mode": true,
+        "seed": true,
+        "selected_engines": true
+      },
+      "provenance_mismatches": [],
+      "status_mismatch_rate": 0.0,
+      "status_mismatches": 0
+    },
+    "comparison_eligible": false,
+    "drivers": 4,
+    "episode_id": "webshop_001",
+    "ineligibility_reasons": [
+      "resource comparison requires at least two selected engines",
+      "resource comparison requires k>=5",
+      "resource comparison requires independent mode for balanced engine order"
+    ],
+    "memory_curves": 12,
+    "memory_samples": 1614,
+    "profiled_passed": 12,
+    "profiled_run_id": "l3_webshop_review_resource_engine"
+  },
+  "run_id": "l3_webshop_review_complete",
+  "runner_source_sha256": "0297c7b4c030d9d83b9bfdafd638f01c8f8a19802f369f4d03cf909e0e536fcc",
+  "schema": "lexbench_webshop_core_snapshot/1",
+  "selection_sha256": "9696a4eaa7a51d015cda259133579f665d64a3b2a7e5c1680320b2e2c88d8eb4",
+  "source_commit": "9fe39ab",
+  "started_at": "2026-12-10T23:00:47+00:00"
+}

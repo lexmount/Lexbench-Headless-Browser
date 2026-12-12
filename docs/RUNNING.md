@@ -12,8 +12,9 @@ This page walks you through completing a full run on your own machine. If your g
 | [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/) | reference column | official availability page (chromedriver ships on the same page) |
 | [Lightpanda](https://github.com/lightpanda-io/browser) | candidate | repository releases, or build from source per its docs |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | candidate | repository releases, or build from source per its docs |
+| [Kitesurf](https://github.com/cloudflare/kitesurf) | experimental candidate | [Local workerd build and checksums](l3/ENGINES.md) |
 
-`--engines` accepts any comma-separated subset of these four names and defaults to all of them. chromedriver is not under test; it is the bridge the Selenium route needs. Remote engines (Kitesurf) are not on the main branch; see `kitesurf-eval`.
+The default engine set is Chrome, Moli, Lightpanda and Obscura. For the [five-engine L3 run](l3/STATUS.md), use `--engines chrome,moli,lightpanda,obscura,kitesurf`.
 
 ## Shortest path: one engine first
 
@@ -68,7 +69,7 @@ All driver versions are pinned in `harness_pins.json`, and `doctor` cross-checks
 
 ```bash
 python3 -m runner.run doctor      # engines launch, identity checks, pins, adapters
-python3 -m runner.run validate    # dataset integrity: 1,928 tasks, 18 subsets
+python3 -m runner.run validate    # 3,027 tasks in 22 subsets including L3
 python3 -m pytest test -q         # harness unit tests, no engine binaries needed
 ```
 
@@ -137,3 +138,10 @@ Round B compares its task-duration distribution against round A to quantify how 
 Moli uses realtime layout by default, maintaining geometry and running rendering callbacks as pages run. This requires a Moli build that supports `serve --realtime`. Pass `--moli-layout realtime` to reproduce that setting, `--moli-layout on` for on-demand layout, or `--moli-layout off` for mock geometry. The selected mode applies to the complete run. Each task passes when all configured attempts pass. Compare modes in separate runs with the same binary, tasks, seed, and attempt count.
 
 For Moli builds that support `serve --debugger`, Lexbench enables it automatically to exercise CDP debugger pauses and stepping. The launcher records the flag in the run manifest and the individual attempts.
+
+For an L3 selection, an external `LEXBENCH_ENGINE_SET` stored below another
+checkout's `build_artifacts/` resolves relative binaries against that checkout.
+A missing resolved file produces an explicit error. Pure L1/L2 selections keep
+the historical repository-relative resolution. Absolute binary paths work in
+both cases. L3 also opts into fresh per-attempt process, profile/HOME/XDG/temp
+storage and ephemeral ports; the legacy pooled launch path is unchanged.

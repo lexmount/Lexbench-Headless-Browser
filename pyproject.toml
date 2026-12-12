@@ -20,6 +20,7 @@ classifiers = [
 drivers = [
   "selenium==4.46.0",
   "pydoll-python==2.23.1",
+  "cdp-use==1.4.5",
 ]
 dev = [
   "pytest>=8",
