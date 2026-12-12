@@ -33,9 +33,9 @@ def _load_mutated(tmp_path: pathlib.Path, mutate) -> bindings.Catalog:
 
 def test_catalog_has_exact_frozen_rosters_and_cartesian_product():
     catalog = bindings.load_catalog()
-    assert catalog.browser_ids == ("chrome", "moli", "lightpanda", "obscura")
+    assert catalog.browser_ids == ("chrome", "moli", "lightpanda", "obscura", "diting")
     assert catalog.driver_ids == bindings.DRIVER_IDS
-    assert len(catalog.bindings) == 52
+    assert len(catalog.bindings) == 65
     assert {
         (binding.browser_id, binding.driver_id) for binding in catalog.bindings
     } == {
@@ -85,7 +85,8 @@ def test_selenium_golden_routes():
     chrome = catalog.require_binding("chrome", "selenium")
     lightpanda = catalog.require_binding("lightpanda", "selenium")
     obscura = catalog.require_binding("obscura", "selenium")
-    for binding in (moli, lightpanda):
+    diting = catalog.require_binding("diting", "selenium")
+    for binding in (moli, lightpanda, diting):
         assert binding.route and binding.route.route_id == "native_webdriver"
         assert binding.route.client_protocol == "webdriver_classic"
         assert binding.route.client_endpoint_kind == "webdriver_classic_http"
@@ -449,7 +450,7 @@ def test_import_does_not_import_runtime_monolith():
 
 
 def test_missing_pair_is_rejected(tmp_path):
-    with pytest.raises(bindings.CatalogError, match="expected at least 52 items"):
+    with pytest.raises(bindings.CatalogError, match="expected at least 65 items"):
         _load_mutated(tmp_path, lambda raw: raw["bindings"].pop())
 
 
@@ -457,7 +458,7 @@ def test_duplicate_pair_is_rejected(tmp_path):
     def mutate(raw):
         raw["bindings"].append(copy.deepcopy(raw["bindings"][0]))
 
-    with pytest.raises(bindings.CatalogError, match="expected at most 52 items"):
+    with pytest.raises(bindings.CatalogError, match="expected at most 65 items"):
         _load_mutated(tmp_path, mutate)
 
 

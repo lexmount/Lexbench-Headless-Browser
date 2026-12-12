@@ -22,7 +22,7 @@ DEFAULT_SCHEMA_PATH = BENCH_ROOT / "config" / "browser_driver_bindings.schema.js
 DEFAULT_RENDER_PATH = BENCH_ROOT / "generated" / "browser-driver-bindings.md"
 HARNESS_PINS_PATH = BENCH_ROOT / "harness_pins.json"
 
-BROWSER_IDS = ("chrome", "moli", "lightpanda", "obscura")
+BROWSER_IDS = ("chrome", "moli", "lightpanda", "obscura", "diting")
 DRIVER_IDS = (
     "playwright",
     "puppeteer",
@@ -781,6 +781,7 @@ def _validate_golden_routes(catalog: Catalog) -> None:
         "moli": "native_webdriver",
         "chrome": "chromedriver_cdp",
         "lightpanda": "native_webdriver",
+        "diting": "native_webdriver",
     }
     for browser_id, route_id in expected.items():
         binding = catalog.require_binding(browser_id, "selenium")
@@ -789,7 +790,7 @@ def _validate_golden_routes(catalog: Catalog) -> None:
             raise CatalogError(
                 f"golden route ({browser_id}, selenium) must resolve to `{route_id}`, got `{actual}`"
             )
-    for browser_id in ("moli", "lightpanda"):
+    for browser_id in ("moli", "lightpanda", "diting"):
         if catalog.require_binding(browser_id, "selenium").bridge_pins:
             raise CatalogError(
                 f"golden route ({browser_id}, selenium) must not reference ChromeDriver"
@@ -985,7 +986,7 @@ def render_catalog(catalog: Catalog) -> str:
         "> observed compatibility result.",
         "",
         "The catalog covers exactly Chrome, Moli, Lightpanda and Obscura across the 13",
-        "driver keys in `runner.scenario.DRIVER_REGISTRY` (52 pairs).",
+        "driver keys in `runner.scenario.DRIVER_REGISTRY` (65 pairs).",
         "`fallback_allowed` is false for every pair.",
         "",
         "## Route definitions",

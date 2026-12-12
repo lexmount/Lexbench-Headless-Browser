@@ -183,11 +183,12 @@ def test_chrome_style_wasnt_found_classified_unsupported():
 
 def test_parse_engines_orders_canonically():
     assert runner_run.parse_engines("lightpanda,chrome") == ["chrome", "lightpanda"]
-    assert runner_run.parse_engines("obscura,moli,lightpanda,chrome") == [
+    assert runner_run.parse_engines("diting,obscura,moli,lightpanda,chrome") == [
         "chrome",
         "moli",
         "lightpanda",
         "obscura",
+        "diting",
     ]
 
 
@@ -463,7 +464,7 @@ def test_chrome_browser_automation_profile_is_opt_in():
     assert automation[-1] == "about:blank"
 
 
-@pytest.mark.parametrize("engine", ["moli", "lightpanda", "obscura"])
+@pytest.mark.parametrize("engine", ["moli", "lightpanda", "obscura", "diting"])
 def test_browser_automation_profile_only_enables_supported_serve_engines(engine):
     binary = pathlib.Path("/tmp") / engine
     default = runner_run.serve_engine_launch_command(engine, binary, 9333)
@@ -481,9 +482,13 @@ def test_serve_command_keeps_engine_specific_flags_isolated():
     obscura = runner_run.serve_engine_launch_command(
         "obscura", pathlib.Path("/tmp/obscura"), 9335, "all_resources"
     )
+    diting = runner_run.serve_engine_launch_command(
+        "diting", pathlib.Path("/tmp/diting"), 9336, "all_resources"
+    )
     assert "--resource" not in lightpanda
     assert "--resource" not in obscura
     assert obscura[-1] == "--allow-private-network"
+    assert diting == ["/tmp/diting", "--allow-private-network"]
 
 
 def test_browser_manager_replaces_moli_when_task_profile_changes(

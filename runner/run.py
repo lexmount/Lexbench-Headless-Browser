@@ -80,8 +80,8 @@ ARTIFACT_PROFILES = {
     "l1_standard": ["run.json", "cdp.jsonl", "grader.json", "stdout.log", "stderr.log"],
     "l2_standard": ["run.json", "cdp.jsonl", "grader.json", "stdout.log", "stderr.log"],
 }
-ENGINE_ORDER = ("chrome", "moli", "lightpanda", "obscura")
-NATIVE_CANDIDATES = ("moli", "lightpanda", "obscura")
+ENGINE_ORDER = ("chrome", "moli", "lightpanda", "obscura", "diting")
+NATIVE_CANDIDATES = ("moli", "lightpanda", "obscura", "diting")
 GATE_POLICIES = {"required", "best_effort", "off"}
 TAG_NAMESPACES = {"version", "purpose", "coverage", "family"}
 VERSION_TAGS = {"version.v0_1", "version.v0_2", "version.v0_3", "version.v0_4"}
@@ -247,6 +247,25 @@ ENGINE_DEFS = {
         # The fixture is runner-owned and loopback-only. Obscura blocks this
         # address class unless the narrow permission is explicit.
         "serve_args": ("--allow-private-network",),
+    },
+    "diting": {
+        "binary": REPO_ROOT / "build_artifacts/diting/bin/diting",
+        "version": "diting 0.12.1",
+        "sha256": "a415f00670717aebf8099a46c6fb0a3f1159ec8edcaa6fa09bfa35113b147584",
+        "sha256_12": "a415f0067071",
+        "cdp_port": 9226,
+        "role": "native_candidate",
+        "upstream_tag": "v0.12.1",
+        "upstream_commit": "e369109d2f5e2c301e7c2bae232d48ea61ba373c",
+        "release_archive_sha256": "93c64f1f5047acca5b8ecd6ed1ea379b289694b776bbf96b9688d361c6112730",
+        "version_argv": ["{binary}", "--version"],
+        # The fixture is runner-owned and loopback-only. Diting blocks private
+        # ranges unless explicitly permitted.
+        "serve_args": ("--allow-private-network",),
+        "webdriver_identity": {
+            "browser_name": "diting",
+            "version_fields": ("Browser", "Product"),
+        },
     },
 }
 ACTIVE_ENGINE_SET_PATH = pathlib.Path(
@@ -2254,6 +2273,17 @@ def run_manifest_payload(
                     "file_access": False,
                 }
             )
+        if engine == "diting":
+            item.update(
+                {
+                    "upstream_tag": meta["upstream_tag"],
+                    "upstream_commit": meta["upstream_commit"],
+                    "release_archive_sha256": meta["release_archive_sha256"],
+                    "network_policy": "loopback_fixture_only",
+                    "persistent_storage": False,
+                    "file_access": False,
+                }
+            )
         engines[engine] = item
 
     chrome_baseline_policy = {
@@ -2560,6 +2590,12 @@ def serve_engine_launch_command(
     launch_profile: str = DEFAULT_LAUNCH_PROFILE,
 ) -> list[str]:
     """Build the auditable serve command for a non-Chrome engine."""
+    if engine == "diting":
+        # Diting takes its bind address via DITING_BIND and serves HTTP/CDP/WebDriver directly.
+        return [
+            str(binary),
+            *engine_serve_args(engine, launch_profile),
+        ]
     return [
         str(binary),
         "serve",
@@ -2711,6 +2747,11 @@ class BrowserManager:
             # at /dev/null so the connect fails instantly.
             env["DBUS_SESSION_BUS_ADDRESS"] = "unix:path=/dev/null"
             env["DBUS_SYSTEM_BUS_ADDRESS"] = "unix:path=/dev/null"
+        if engine == "diting":
+            cookie_dir = pathlib.Path(tempfile.mkdtemp(prefix=f"abb-diting-{port}-"))
+            self._profile_dirs.append(cookie_dir)
+            env["DITING_BIND"] = f"{LOCAL_HOST}:{port}"
+            env["DITING_COOKIE_STORE_DIR"] = str(cookie_dir)
         cgroup: resource_metrics.CgroupV2Group | None = None
         cgroup_error: str | None = None
         cgroup_cpu_baseline: dict[str, int] | None = None
@@ -8538,7 +8579,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--task", action="append")
     run.add_argument("--feature", action="append")
     run.add_argument("--tag", action="append")
-    run.add_argument("--engines", default="chrome,moli,lightpanda,obscura")
+    run.add_argument("--engines", default="chrome,moli,lightpanda,obscura,diting")
     run.add_argument(
         "--moli-layout", choices=tuple(layout.SERVE_ARGS), default=layout.DEFAULT_MODE,
         help="Moli layout: realtime (default, requires --realtime support), on (on-demand), off (mock geometry)",
@@ -8623,7 +8664,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--score-mode",
         choices=["baseline_checked", "independent"],
         default="baseline_checked",
-        help="baseline_checked: apply Chrome baseline policies, but only moli+lightpanda+obscura are scored (default). "
+        help="baseline_checked: apply Chrome baseline policies, but only moli+lightpanda+obscura+diting are scored (default). "
         "independent: every selected engine runs and is scored on its own.",
     )
     run.add_argument("--debug", action="store_true")

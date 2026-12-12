@@ -12,8 +12,9 @@ This page walks you through completing a full run on your own machine. If your g
 | [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/) | reference column | official availability page (chromedriver ships on the same page) |
 | [Lightpanda](https://github.com/lightpanda-io/browser) | candidate | repository releases, or build from source per its docs |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | candidate | repository releases, or build from source per its docs |
+| [Diting](https://github.com/yinnho/diting) | candidate | repository releases, or build from source (`cargo build --release -p diting-browser --features screenshot`) |
 
-`--engines` accepts any comma-separated subset of these four names and defaults to all of them. chromedriver is not under test; it is the bridge the Selenium route needs. Remote engines (Kitesurf) are not on the main branch; see `kitesurf-eval`.
+`--engines` accepts any comma-separated subset of these five names and defaults to all of them. chromedriver is not under test; it is the bridge the Selenium route needs. Remote engines (Kitesurf) are not on the main branch; see `kitesurf-eval`.
 
 ## Shortest path: one engine first
 
@@ -46,6 +47,7 @@ build_artifacts/chrome-for-testing/bin/chrome
 build_artifacts/moli/bin/moli
 build_artifacts/lightpanda/zig-out/bin/lightpanda
 build_artifacts/obscura/bin/obscura          # standard build, not stealth
+build_artifacts/diting/bin/diting
 build_artifacts/chromedriver/bin/chromedriver
 ```
 
