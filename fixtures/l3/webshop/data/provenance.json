@@ -1,0 +1,26 @@
+{
+  "catalog_sha256": "f5ccad0bb5ca5b94ea61329d525dcd13ef67cbdfe478151a670cd99aaa5eaf7e",
+  "data_rights": "Merchant product text is acquired locally under gitignored build_artifacts/l3_data/webshop. It is not included in this repository. Upstream MIT covers software; no merchant text redistribution grant is asserted.",
+  "product_count": 1000,
+  "schema": "lexbench_webshop_provenance/1",
+  "skipped": [],
+  "source_count": 1000,
+  "sources": [
+    {
+      "file": "items_shuffle_1000.json",
+      "original_url": "https://drive.google.com/uc?id=1EgHdxQ_YxqIQlvvq5iKlCrkEKR6-j0Ib",
+      "sha256": "30a4765c3a327af72d9a9a95a6b2486d516f0fa1d3ecd83681901ce82a21b269",
+      "url": "https://huggingface.co/datasets/HongbangYuan/webshop/resolve/0129d4a81dbdb827e76afd20a1e2c38b61098613/items_shuffle_1000.json"
+    },
+    {
+      "file": "items_ins_v2_1000.json",
+      "original_url": "https://drive.google.com/uc?id=1IduG0xl544V_A_jv3tHXC0kyFi7PnyBu",
+      "sha256": "f88a36314a397b53b3d9c3fa5878e5f7b26d35019a51ec83fbedeca61a948f6f",
+      "url": "https://huggingface.co/datasets/HongbangYuan/webshop/resolve/0129d4a81dbdb827e76afd20a1e2c38b61098613/items_ins_v2_1000.json"
+    }
+  ],
+  "transform": "tools/l3_webshop/fetch_catalog.py; checksum-pinned acquisition, tools/l3_webshop_freeze.py normalization; selection.json product ids and hashes",
+  "upstream": "https://github.com/princeton-nlp/WebShop",
+  "upstream_commit": "64fa2a5c15c7daa698b9ac93f5bb5437b634c9bd",
+  "upstream_license": "MIT"
+}

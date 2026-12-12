@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "archive_id": "rr_hf_model_bert",
+  "source_chain": "wv_hf_model_minilm:model-bert",
+  "site": "huggingface",
+  "lang": "en",
+  "entry_url": "https://huggingface.co/",
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Search models, datasets, users..."
+      }
+    },
+    {
+      "op": "fill",
+      "value": "google-bert/bert-base-uncased",
+      "selector": "input[placeholder*=\"Search\"]"
+    },
+    {
+      "op": "wait_for",
+      "selector": "[role=\"option\"]",
+      "nth": 1
+    },
+    {
+      "op": "click",
+      "selector": "a[href=\"/google-bert/bert-base-uncased\"]"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": "h1 button"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Search the public hub for the named model and observe its loaded header control. The recorded final URL identifies the exact result; dataset previews are not an answer source. Require a second query-specific search result before selecting the requested entry; the result-list readiness condition is observed through the same native role/name DSL."
+}

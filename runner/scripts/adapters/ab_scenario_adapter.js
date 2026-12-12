@@ -107,8 +107,11 @@ async function main() {
   const connectTimeoutMs = Number(payload.connect_timeout_ms || 15000);
   const actionTimeoutMs = Number(payload.action_timeout_ms || 8000);
   const taskTimeoutMs = Number(payload.task_timeout_ms || 30000);
-  // Leave a 3s reserve for check evaluation and result emission.
-  const budgetDeadline = Date.now() + taskTimeoutMs - 3000;
+  // Keep the historical reserve for scenarios; scale it for short L3 episodes.
+  const budgetNow = () => payload.oracle ? performance.now() : Date.now();
+  const budgetDeadline = payload.oracle
+    ? require("../lib/l3_oracle").oracleDeadline(Number(payload.task_timeout_ms || 30000))
+    : Date.now() + taskTimeoutMs - 3000;
   if (!browserWs || !fixtureUrl || !cdpPort) {
     emit({ ok: false, error: { class: "script_error", message: "payload requires browser_ws, cdp_port and task_url" }, observations: {}, metrics: {} });
     return;
@@ -146,7 +149,7 @@ async function main() {
 
   const runAB = (argv, timeoutMs) => {
     abCalls += 1;
-    const remaining = budgetDeadline - Date.now();
+    const remaining = budgetDeadline - budgetNow();
     if (remaining <= 0) {
       abErrors += 1;
       return Promise.resolve({ ok: false, error: "task budget exhausted before op could run", data: null });
@@ -484,6 +487,16 @@ async function main() {
         observations: { checks: checkRows, saved: {}, binding, connect_error: connectError, failure_class: "cdp_semantic" },
         metrics: { cdp_call_count: abCalls || 1, cdp_error_count: abErrors || 1, ws_disconnect_count: 0 },
       });
+      return;
+    }
+
+    if (payload.oracle) {
+      const { runOracle } = require("../lib/l3_oracle");
+      const { agentBrowserHooks } = require("../lib/l3_drivers");
+      const oracle = await runOracle(payload.oracle, steps,
+        agentBrowserHooks(abOrThrow, evalExpr, fixtureUrl, () => runABCleanup(1000)), artifactDir, budgetDeadline);
+      emit({ ok: true, observations: { ...oracle, binding },
+        metrics: { cdp_call_count: abCalls, cdp_error_count: abErrors, ws_disconnect_count: 0 } });
       return;
     }
 

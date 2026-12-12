@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "archive_id": "rr_3dm_news_nav",
+  "source_chain": "cur_3dm_news_nav",
+  "site": "3dmgame_news",
+  "lang": "zh-CN",
+  "entry_url": "https://www.3dmgame.com/news/",
+  "steps": [
+    {
+      "op": "press",
+      "selector": "#newsnav .Revision_nav a[href*=\"/news/game/\"]",
+      "key": "Enter"
+    },
+    {
+      "op": "press",
+      "selector": "#newsnav .Content_L .pagewrap ul.pagination a[href$=\"/news/game_2/\"]",
+      "key": "Enter"
+    },
+    {
+      "op": "press",
+      "selector": "#newsnav .Content_L .Revision_list ul li.selectpost a.bt",
+      "key": "Enter"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": "h1"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Native role/name conversion of prior WARC chain. Recording CSS is discovery only; no page rewriting or scripted clicks. Pointer navigation is intermittently occluded by the recorded site layout. Use native Enter activation on the same observed links; category, page-two and article goals remain unchanged."
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "episode_id": "apps_core_isolation_a",
+  "subset": "l3.apps",
+  "title": "Require clean storage and an owned popup (a)",
+  "description": "Reject leaked cookies, localStorage, IndexedDB, CacheStorage or service workers; write markers and prove the popup shares only this attempt context.",
+  "env": {"kind": "fixture", "url": "/fixtures/l3/apps/core_isolation.html", "seed": "core-isolation-a", "storage_isolation": true},
+  "drivers": ["cdp_use", "agent_browser", "chrome_devtools_mcp", "playwright"],
+  "driver_skips": {},
+  "steps": [
+    {"op": "wait_for", "target": {"role": "heading", "name": "Clean profile"}},
+    {"op": "click", "target": {"role": "button", "name": "Commit clean"}},
+    {"op": "wait_for", "target": {"role": "heading", "name": "Clean committed"}},
+    {"op": "click", "target": {"role": "link", "name": "Open isolation popup"}},
+    {"op": "switch_tab", "title": "Isolation popup"},
+    {"op": "click", "target": {"role": "button", "name": "Confirm ownership"}},
+    {"op": "wait_for", "target": {"role": "heading", "name": "Ownership confirmed"}}
+  ],
+  "success": [
+    {"kind": "record_count", "name": "both_receipts", "collection": "submissions", "where": {}, "equals": 2},
+    {"kind": "record_exists", "name": "owned_popup_receipt", "collection": "submissions", "where": {"action": "popup", "sequence": 2}}
+  ],
+  "diagnostics": {"in_page_reward": null},
+  "timeouts": {"step_ms": 8000, "episode_ms": 60000, "hard_kill_ms": 70000},
+  "perf": {"step_latency": true, "wall_time": true, "memory": false}
+}

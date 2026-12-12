@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "episode_id": "rr_quotes_tag_author_books",
+  "subset": "l3.real_replay",
+  "title": "Frozen quotes_toscrape workflow: rr_quotes_tag_author_books",
+  "description": "Replay the native interactions derived from cur_quotes_love_tag:author-books; verify the archived terminal document and recorded accessible answer.",
+  "env": {
+    "kind": "replay_archive",
+    "url": "/fixtures/l3/real_replay/rr_quotes_tag_author_books",
+    "seed": "replay-1",
+    "archive": {
+      "archive_id": "rr_quotes_tag_author_books",
+      "ref": "build_artifacts/l3_archives/rr_quotes_tag_author_books/archive.json.gz",
+      "sha256": "b8ae27d218e860adacd3708e95559a86bb1fbfb0e64a23f0d7f905aa19d8bb0d",
+      "recipe": "config/l3_replay/recipes/rr_quotes_tag_author_books.json"
+    }
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_0}}",
+        "nth": 1
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_1}}",
+        "nth": 0
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "heading",
+        "name": "{{gold:name_2}}"
+      }
+    },
+    {
+      "op": "assert_observed",
+      "target": {
+        "role": "heading",
+        "name": "{{gold:name_2}}"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "archived_terminal_document",
+      "collection": "events",
+      "where": {
+        "action": "replay_document",
+        "url": "{{gold:receipt_url}}",
+        "method": "{{gold:receipt_method}}",
+        "body_sha256": "{{gold:receipt_body_sha256}}"
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "timeouts": {
+    "step_ms": 15000,
+    "episode_ms": 90000,
+    "hard_kill_ms": 110000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

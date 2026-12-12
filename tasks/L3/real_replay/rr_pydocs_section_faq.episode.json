@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "episode_id": "rr_pydocs_section_faq",
+  "subset": "l3.real_replay",
+  "title": "Frozen python_docs workflow: rr_pydocs_section_faq",
+  "description": "Replay the native interactions derived from cur_pydocs_library_nav:section-faq; verify the archived terminal document and recorded accessible answer.",
+  "env": {
+    "kind": "replay_archive",
+    "url": "/fixtures/l3/real_replay/rr_pydocs_section_faq",
+    "seed": "replay-1",
+    "archive": {
+      "archive_id": "rr_pydocs_section_faq",
+      "ref": "build_artifacts/l3_archives/rr_pydocs_section_faq/archive.json.gz",
+      "sha256": "3a5118acb0d11c83c4150052833cbecc6d3710d2db88395f73e49bcb04fb05f7",
+      "recipe": "config/l3_replay/recipes/rr_pydocs_section_faq.json"
+    }
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_0}}"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "heading",
+        "name": "{{gold:name_1}}"
+      }
+    },
+    {
+      "op": "assert_observed",
+      "target": {
+        "role": "heading",
+        "name": "{{gold:name_1}}"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "archived_terminal_document",
+      "collection": "events",
+      "where": {
+        "action": "replay_document",
+        "url": "{{gold:receipt_url}}",
+        "method": "{{gold:receipt_method}}",
+        "body_sha256": "{{gold:receipt_body_sha256}}"
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "timeouts": {
+    "step_ms": 15000,
+    "episode_ms": 90000,
+    "hard_kill_ms": 110000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

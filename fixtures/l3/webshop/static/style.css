@@ -1,0 +1,47 @@
+/* Adapted from Princeton WebShop static/style.css (MIT; see ../LICENSE.MIT).
+   The local grid replaces the upstream Bootstrap/CDN dependency. */
+* { box-sizing: border-box; border-radius: 1px; }
+body { background: white; color: #222; min-height: 100vh; margin: 0; font: 16px Arial, Helvetica, sans-serif; }
+.container { max-width: 1170px; margin: auto; padding: 24px 20px 60px; }
+#logo { color: #666; text-align: center; }
+#logo h1 { font-size: 40px; letter-spacing: -1px; }
+#instruction-text { margin: 10px 0 20px; border: 2px solid #797474; padding: 12px 18px; }
+#instruction-text h2 { font-size: 18px; margin: 0 0 8px; }
+#instruction-text p { margin: 0; line-height: 1.5; }
+#form-buscar { max-width: 600px; margin: 50px auto; }
+.input-group { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.input-group label { grid-column: 1 / -1; }
+.form-control { min-width: 0; height: 40px; font-size: 16px; padding: 8px; border: 1px solid #777; }
+.form-control:focus { border-color: #33a444; outline: 2px solid #33a444; }
+.btn { padding: 10px 14px; font-size: 14px; line-height: 18px; cursor: pointer; background: transparent; }
+.btn-primary { color: #205f8b; border: 2px solid #3278ab; }
+.btn-primary:hover { color: white; background: #205f8b; }
+.btn-success { color: #276b27; border: 2px solid #368336; }
+.btn-success:hover { color: white; background: #276b27; }
+.btn.purchase { color: black; background: #faa70d; border: 1px solid #a56b00; font-size: 18px; }
+.btn.purchase:hover { background: #fdc762; }
+button:focus-visible, a:focus-visible { outline: 3px solid #294fa3; outline-offset: 2px; }
+.row.top-buffer, .top-buffer { margin-top: 10px; }
+nav, .pagination, .item-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.list-group-item { display: flex; align-items: center; gap: 30px; padding: 16px; border: 1px solid #ddd; margin-bottom: 10px; min-height: 155px; }
+.result-img { max-width: 130px; max-height: 130px; }
+.product-asin { color: #555; font-size: 14px; margin: 0; }
+.product-title { font-size: 18px; margin: 10px 0; line-height: 1.5; }
+.product-link { color: #116396; display: inline-block; }
+.product-price { font-weight: bold; }
+.item-layout { display: grid; grid-template-columns: minmax(220px, 4fr) minmax(300px, 6fr) minmax(110px, 2fr); gap: 24px; align-items: start; }
+.item-page-img { max-height: 300px; max-width: 100%; }
+.radio-toolbar { margin: 10px 0; padding: 10px; border: 1px solid #aaa; }
+.radio-toolbar legend { font-weight: bold; }
+.radio-toolbar form { display: inline-block; margin: 3px; }
+.option-button { cursor: pointer; display: inline-block; background: #f5f1f1; padding: 10px; font-size: 14px; border: 1px solid #444; }
+.option-button:hover { background: #fff7d9; }
+.option-button[aria-pressed="true"] { background: #ffeaa3; border: 2px solid #444; padding: 9px; }
+.product-info { font-size: 18px; line-height: 1.6; }
+#thankyou { color: #666; font-size: 36px; }
+@media (max-width: 800px) {
+  .item-layout { display: block; }
+  .item-layout > div { margin-bottom: 24px; }
+  .list-group-item { gap: 12px; padding: 12px; }
+  .result-img { width: 80px; }
+}

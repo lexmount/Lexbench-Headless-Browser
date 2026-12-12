@@ -53,6 +53,7 @@ def test_checked_in_cohort_keeps_all_372_failures():
     assert profile["task_count"] == 372
     assert "pw_raw_browser_getbrowsercommandline" in task_ids
     assert "pw_raw_schema_getdomains" in task_ids
+    assert cohort.file_sha256(cohort.ROOT / profile["manifest_file"]) == profile["bench_manifest_sha256"]
 
 
 @pytest.mark.parametrize('child_failure', [False, True])

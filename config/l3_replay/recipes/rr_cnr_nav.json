@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "archive_id": "rr_cnr_nav",
+  "source_chain": "cur_cnr_nav",
+  "site": "cnr_news",
+  "lang": "zh-CN",
+  "entry_url": "https://news.cnr.cn/",
+  "steps": [
+    {
+      "op": "click",
+      "selector": "#gundong-news a"
+    },
+    {
+      "op": "click",
+      "selector": ".articleList .item a:not([href*=\"?\"])"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": "h1"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Native role/name conversion of prior WARC chain. Recording CSS is discovery only; no page rewriting or scripted clicks. Select the first query-free article, respecting the current www.cnr.cn robots disallow for query strings."
+}

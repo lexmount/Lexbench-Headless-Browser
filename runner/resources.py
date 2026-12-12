@@ -873,7 +873,7 @@ class FixtureTrafficTracker:
     receive a quality flag rather than fabricated zero-byte measurements.
     """
 
-    EXCLUDED_PREFIXES = ("/__grade__/", "/__event__/")
+    EXCLUDED_PREFIXES = ("/__grade__/", "/__event__/", "/__l3__/state")
 
     def __init__(self) -> None:
         self._lock = threading.Lock()

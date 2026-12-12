@@ -1,0 +1,983 @@
+{
+  "apps": {
+    "calendar": {
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "episodes": 10,
+      "framework": "react",
+      "modes": [
+        "meeting",
+        "reschedule"
+      ],
+      "step_range": [
+        28,
+        34
+      ],
+      "title": "Teamweek"
+    },
+    "forum": {
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "episodes": 10,
+      "framework": "react",
+      "modes": [
+        "publish",
+        "moderate"
+      ],
+      "step_range": [
+        31,
+        33
+      ],
+      "title": "Civic Square"
+    },
+    "helpdesk": {
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "episodes": 10,
+      "framework": "react",
+      "modes": [
+        "resolve",
+        "escalate"
+      ],
+      "step_range": [
+        34,
+        34
+      ],
+      "title": "Service Desk"
+    },
+    "inventory": {
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "episodes": 10,
+      "framework": "vue",
+      "modes": [
+        "restock",
+        "markdown"
+      ],
+      "step_range": [
+        29,
+        29
+      ],
+      "title": "Stockroom"
+    },
+    "mail": {
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "episodes": 10,
+      "framework": "vue",
+      "modes": [
+        "compose",
+        "reply"
+      ],
+      "step_range": [
+        30,
+        32
+      ],
+      "title": "Postbox"
+    },
+    "shop": {
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "episodes": 10,
+      "framework": "react",
+      "modes": [
+        "purchase",
+        "revise"
+      ],
+      "step_range": [
+        38,
+        42
+      ],
+      "title": "Trail Supply"
+    },
+    "travel": {
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "episodes": 10,
+      "framework": "vue",
+      "modes": [
+        "reserve",
+        "change"
+      ],
+      "step_range": [
+        39,
+        41
+      ],
+      "title": "Wayfinder"
+    }
+  },
+  "dimensions": [
+    "long_horizon",
+    "dom_complexity",
+    "network_async",
+    "multi_context",
+    "layout_dependence"
+  ],
+  "episodes": {
+    "apps_calendar_meeting_01": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "meeting",
+      "oracle_steps": 28
+    },
+    "apps_calendar_meeting_02": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "meeting",
+      "oracle_steps": 29
+    },
+    "apps_calendar_meeting_03": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "meeting",
+      "oracle_steps": 30
+    },
+    "apps_calendar_meeting_04": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "meeting",
+      "oracle_steps": 31
+    },
+    "apps_calendar_meeting_05": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "meeting",
+      "oracle_steps": 32
+    },
+    "apps_calendar_reschedule_01": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "reschedule",
+      "oracle_steps": 30
+    },
+    "apps_calendar_reschedule_02": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "reschedule",
+      "oracle_steps": 31
+    },
+    "apps_calendar_reschedule_03": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "reschedule",
+      "oracle_steps": 32
+    },
+    "apps_calendar_reschedule_04": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "reschedule",
+      "oracle_steps": 33
+    },
+    "apps_calendar_reschedule_05": {
+      "app": "calendar",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "layout_dependence"
+      ],
+      "mode": "reschedule",
+      "oracle_steps": 34
+    },
+    "apps_forum_moderate_01": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "moderate",
+      "oracle_steps": 33
+    },
+    "apps_forum_moderate_02": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "moderate",
+      "oracle_steps": 33
+    },
+    "apps_forum_moderate_03": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "moderate",
+      "oracle_steps": 33
+    },
+    "apps_forum_moderate_04": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "moderate",
+      "oracle_steps": 33
+    },
+    "apps_forum_moderate_05": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "moderate",
+      "oracle_steps": 33
+    },
+    "apps_forum_publish_01": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "publish",
+      "oracle_steps": 31
+    },
+    "apps_forum_publish_02": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "publish",
+      "oracle_steps": 31
+    },
+    "apps_forum_publish_03": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "publish",
+      "oracle_steps": 31
+    },
+    "apps_forum_publish_04": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "publish",
+      "oracle_steps": 31
+    },
+    "apps_forum_publish_05": {
+      "app": "forum",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "publish",
+      "oracle_steps": 31
+    },
+    "apps_helpdesk_escalate_01": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "escalate",
+      "oracle_steps": 34
+    },
+    "apps_helpdesk_escalate_02": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "escalate",
+      "oracle_steps": 34
+    },
+    "apps_helpdesk_escalate_03": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "escalate",
+      "oracle_steps": 34
+    },
+    "apps_helpdesk_escalate_04": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "escalate",
+      "oracle_steps": 34
+    },
+    "apps_helpdesk_escalate_05": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "escalate",
+      "oracle_steps": 34
+    },
+    "apps_helpdesk_resolve_01": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "resolve",
+      "oracle_steps": 34
+    },
+    "apps_helpdesk_resolve_02": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "resolve",
+      "oracle_steps": 34
+    },
+    "apps_helpdesk_resolve_03": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "resolve",
+      "oracle_steps": 34
+    },
+    "apps_helpdesk_resolve_04": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "resolve",
+      "oracle_steps": 34
+    },
+    "apps_helpdesk_resolve_05": {
+      "app": "helpdesk",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "resolve",
+      "oracle_steps": 34
+    },
+    "apps_inventory_markdown_01": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "markdown",
+      "oracle_steps": 29
+    },
+    "apps_inventory_markdown_02": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "markdown",
+      "oracle_steps": 29
+    },
+    "apps_inventory_markdown_03": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "markdown",
+      "oracle_steps": 29
+    },
+    "apps_inventory_markdown_04": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "markdown",
+      "oracle_steps": 29
+    },
+    "apps_inventory_markdown_05": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "markdown",
+      "oracle_steps": 29
+    },
+    "apps_inventory_restock_01": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "restock",
+      "oracle_steps": 29
+    },
+    "apps_inventory_restock_02": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "restock",
+      "oracle_steps": 29
+    },
+    "apps_inventory_restock_03": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "restock",
+      "oracle_steps": 29
+    },
+    "apps_inventory_restock_04": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "restock",
+      "oracle_steps": 29
+    },
+    "apps_inventory_restock_05": {
+      "app": "inventory",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "restock",
+      "oracle_steps": 29
+    },
+    "apps_mail_compose_01": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "compose",
+      "oracle_steps": 30
+    },
+    "apps_mail_compose_02": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "compose",
+      "oracle_steps": 30
+    },
+    "apps_mail_compose_03": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "compose",
+      "oracle_steps": 30
+    },
+    "apps_mail_compose_04": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "compose",
+      "oracle_steps": 30
+    },
+    "apps_mail_compose_05": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "compose",
+      "oracle_steps": 30
+    },
+    "apps_mail_reply_01": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reply",
+      "oracle_steps": 32
+    },
+    "apps_mail_reply_02": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reply",
+      "oracle_steps": 32
+    },
+    "apps_mail_reply_03": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reply",
+      "oracle_steps": 32
+    },
+    "apps_mail_reply_04": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reply",
+      "oracle_steps": 32
+    },
+    "apps_mail_reply_05": {
+      "app": "mail",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reply",
+      "oracle_steps": 32
+    },
+    "apps_shop_purchase_01": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "purchase",
+      "oracle_steps": 38
+    },
+    "apps_shop_purchase_02": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "purchase",
+      "oracle_steps": 38
+    },
+    "apps_shop_purchase_03": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "purchase",
+      "oracle_steps": 38
+    },
+    "apps_shop_purchase_04": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "purchase",
+      "oracle_steps": 38
+    },
+    "apps_shop_purchase_05": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "purchase",
+      "oracle_steps": 38
+    },
+    "apps_shop_revise_01": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "revise",
+      "oracle_steps": 42
+    },
+    "apps_shop_revise_02": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "revise",
+      "oracle_steps": 42
+    },
+    "apps_shop_revise_03": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "revise",
+      "oracle_steps": 42
+    },
+    "apps_shop_revise_04": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "revise",
+      "oracle_steps": 42
+    },
+    "apps_shop_revise_05": {
+      "app": "shop",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "revise",
+      "oracle_steps": 42
+    },
+    "apps_travel_change_01": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "change",
+      "oracle_steps": 40
+    },
+    "apps_travel_change_02": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "change",
+      "oracle_steps": 41
+    },
+    "apps_travel_change_03": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "change",
+      "oracle_steps": 39
+    },
+    "apps_travel_change_04": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "change",
+      "oracle_steps": 40
+    },
+    "apps_travel_change_05": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "change",
+      "oracle_steps": 41
+    },
+    "apps_travel_reserve_01": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reserve",
+      "oracle_steps": 40
+    },
+    "apps_travel_reserve_02": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reserve",
+      "oracle_steps": 41
+    },
+    "apps_travel_reserve_03": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reserve",
+      "oracle_steps": 39
+    },
+    "apps_travel_reserve_04": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reserve",
+      "oracle_steps": 40
+    },
+    "apps_travel_reserve_05": {
+      "app": "travel",
+      "difficulty_dimensions": [
+        "long_horizon",
+        "dom_complexity",
+        "network_async",
+        "multi_context",
+        "layout_dependence"
+      ],
+      "mode": "reserve",
+      "oracle_steps": 41
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "provenance": "Private prior art feature/dataset-l3 seed registry; policy notes only, no captured content.",
+  "sites": [
+    {
+      "site_id": "l3_caps_fixtures",
+      "origin": "https://l3-capabilities.example.com",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "none",
+      "notes": "Purpose-built hermetic capability fixtures (fixtures/l3_mirror/caps_*). EC5 anchor probes for :has / dialog / iframe / storage. Served locally by the fixture server; not a live host, no robots/rate concerns."
+    },
+    {
+      "site_id": "wikipedia_portal",
+      "origin": "https://www.wikipedia.org",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "Piloted; robots restricted_ok for /w/ search endpoint, /wiki/ pages allowed.",
+      "hosts": [
+        "en.wikipedia.org"
+      ]
+    },
+    {
+      "site_id": "arxiv",
+      "origin": "https://arxiv.org",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "Open-access preprint server; stable server-rendered HTML; robots allows listing/abs pages."
+    },
+    {
+      "site_id": "cambridge_dictionary",
+      "origin": "https://dictionary.cambridge.org",
+      "lang": "en",
+      "status": "excluded",
+      "anti_bot_risk": "medium",
+      "notes": "S1 2026-08-08: main document loads (curl 200/1.1s) but render-blocking third-party scripts sit on direct-unreachable hosts, so DOMContentLoaded never fires (35s timeout). Live excluded; mirror-tier candidate."
+    },
+    {
+      "site_id": "github",
+      "origin": "https://github.com",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "medium",
+      "notes": "robots.txt disallows /search for crawlers; repo/file browsing pages are fine. Keep search chains off live or mark restricted_ok with low rate."
+    },
+    {
+      "site_id": "huggingface",
+      "origin": "https://huggingface.co",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "Model/dataset hub; SPA-ish but stable ids; open."
+    },
+    {
+      "site_id": "allrecipes",
+      "origin": "https://www.allrecipes.com",
+      "lang": "en",
+      "status": "excluded",
+      "anti_bot_risk": "medium",
+      "notes": "S1 2026-08-08: Cloudflare challenge ('Just a moment...') on direct load; live excluded, mirror-tier candidate."
+    },
+    {
+      "site_id": "apple",
+      "origin": "https://www.apple.com",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "Marketing/product pages; very stable; no login."
+    },
+    {
+      "site_id": "bbc_news",
+      "origin": "https://www.bbc.com",
+      "lang": "en",
+      "status": "excluded",
+      "anti_bot_risk": "medium",
+      "notes": "S1 2026-08-08: direct egress unreachable from bench host (net::ERR_TIMED_OUT; proxy-only host). Live tier runs direct-only for engine consistency."
+    },
+    {
+      "site_id": "coursera",
+      "origin": "https://www.coursera.org",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "medium",
+      "notes": "Course catalog browsable without login."
+    },
+    {
+      "site_id": "espn",
+      "origin": "https://www.espn.com",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "medium",
+      "notes": "Heavy dynamic content; scores/standings pages."
+    },
+    {
+      "site_id": "wolframalpha",
+      "origin": "https://www.wolframalpha.com",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "medium",
+      "notes": "Computation SPA; slow renders; results in dynamic pods."
+    },
+    {
+      "site_id": "mdn",
+      "origin": "https://developer.mozilla.org",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "Docs site; open, stable, client-side search index."
+    },
+    {
+      "site_id": "hacker_news",
+      "origin": "https://news.ycombinator.com",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "Minimal server-rendered HTML; extremely stable markup."
+    },
+    {
+      "site_id": "openlibrary",
+      "origin": "https://openlibrary.org",
+      "lang": "en",
+      "status": "excluded",
+      "anti_bot_risk": "low",
+      "notes": "S1 2026-08-08: direct egress connection reset (proxy-only host); live excluded."
+    },
+    {
+      "site_id": "amazon",
+      "origin": "https://www.amazon.com",
+      "lang": "en",
+      "status": "excluded",
+      "anti_bot_risk": "high",
+      "notes": "Aggressive bot detection and captcha walls; excluded from live. Mirror-tier candidate only."
+    },
+    {
+      "site_id": "booking",
+      "origin": "https://www.booking.com",
+      "lang": "en",
+      "status": "excluded",
+      "anti_bot_risk": "high",
+      "notes": "Aggressive anti-bot; excluded from live."
+    },
+    {
+      "site_id": "google_flights",
+      "origin": "https://www.google.com",
+      "lang": "en",
+      "status": "excluded",
+      "anti_bot_risk": "high",
+      "notes": "Consent + captcha walls for automation; all google.com surfaces excluded from live v1."
+    },
+    {
+      "site_id": "zh_wikipedia",
+      "origin": "https://zh.wikipedia.org",
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "CJK coverage seed: same WMF policies as the portal; exercises CJK text location and IDN-free zh URLs (percent-encoded titles)."
+    },
+    {
+      "site_id": "books_toscrape",
+      "origin": "https://books.toscrape.com",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "Web-scraping sandbox (Zyte): fake bookstore, categories + pagination + product pages, server-rendered, robots-clean, no anti-bot. Ideal stable automation target."
+    },
+    {
+      "site_id": "quotes_toscrape",
+      "origin": "https://quotes.toscrape.com",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "Web-scraping sandbox (Zyte): quotes with tags + pagination + author pages, server-rendered, robots-clean. Ideal stable automation target."
+    },
+    {
+      "site_id": "python_docs",
+      "origin": "https://docs.python.org",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "notes": "Python standard-library docs, extremely stable server-rendered HTML, robots allows /3/. Internal-link navigation + client search index."
+    },
+    {
+      "site_id": "pypi",
+      "origin": "https://pypi.org",
+      "lang": "en",
+      "status": "reachable",
+      "anti_bot_risk": "medium",
+      "notes": "S2 2026-08-08: homepage and /project/<name>/ pages load cleanly in pinned Chrome (server-rendered Warehouse). robots.txt disallows /simple/, /packages/, /search*, /pypi*?, /account/ etc.; /search/?q=... additionally serves a 'Client Challenge' image CAPTCHA to automated clients that does not auto-resolve, so live chains must stay on / and /project/ paths and never submit the search form. | S2 2026-08-08: /search is robots-disallowed AND Fastly-CAPTCHA-blocked for datacenter/headless egress (never resolves in gold Chrome); /project/ pages are challenge-free and robots-allowed. Chains use the project-page path, not the search-results page."
+    },
+    {
+      "site_id": "3dmgame_news",
+      "origin": "https://www.3dmgame.com",
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "robots": {
+        "policy": "allowed",
+        "checked_at": "2026-08-09",
+        "summary": "robots.txt (UA:*) disallows only infra prefixes (/runtime/ /config/ /tests/ /vendor/ /widgets/ /commands/); the /news/ index and /news/<YYYYMM>/<id>.html article paths this chain touches are allowed."
+      },
+      "notes": "zh game-news nav seed (cur_3dm_news_nav). Host returns HTTP 403 to non-browser UAs (default curl); the gold browser UA is required. Frozen as WARC replay (rep_cur_3dm_news_nav)."
+    },
+    {
+      "site_id": "chinanews",
+      "origin": "https://www.chinanews.com.cn",
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "robots": {
+        "policy": "allowed",
+        "checked_at": "2026-08-09",
+        "summary": "robots.txt Allow:/ with a specific disallow list (/part/ /iframe/ /ad/ a set of top-level *.html etc.); the /china/ index and /gn/<YYYY>/<MM-DD>/<id>.shtml article are allowed."
+      },
+      "notes": "zh news nav seed (cur_chinanews_nav); JS-hover reveal on the channel index. Frozen as WARC replay."
+    },
+    {
+      "site_id": "sina_finance",
+      "origin": "https://finance.sina.com.cn",
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "robots": {
+        "policy": "allowed",
+        "checked_at": "2026-08-09",
+        "summary": "finance.sina.com.cn/robots.txt is effectively empty (nothing disallowed); parent www.sina.com.cn is Allow:/. The /stock/ index and /.../doc-<id>.shtml article are allowed."
+      },
+      "notes": "zh finance-news nav seed (cur_sina_finance_nav)."
+    },
+    {
+      "site_id": "gamersky_news",
+      "origin": "https://www.gamersky.com",
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "robots": {
+        "policy": "allowed",
+        "checked_at": "2026-08-09",
+        "summary": "robots.txt (UA:*) Disallow:/indexbeta/ only; the /news/ index and /news/<yyyymm>/<id>.shtml article are outside it and allowed."
+      },
+      "notes": "zh game-news nav seed (cur_gamersky_news_nav)."
+    },
+    {
+      "site_id": "guancha_news",
+      "origin": "https://www.guancha.cn",
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "medium",
+      "robots": {
+        "policy": "allowed",
+        "checked_at": "2026-08-09",
+        "summary": "robots.txt (UA:*) disallows only /Search/ and /df888/; the / homepage, /internation channel index and /internation/<YYYY_MM_DD>_<id>.shtml article are allowed."
+      },
+      "notes": "zh news nav seed (cur_guancha_news_nav). Host serves a JS anti-bot challenge to non-browser UAs; the gold browser UA is required."
+    },
+    {
+      "site_id": "163_news_domestic",
+      "origin": "https://news.163.com",
+      "hosts": [
+        "www.163.com"
+      ],
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "robots": {
+        "policy": "allowed",
+        "checked_at": "2026-08-09",
+        "summary": "news.163.com robots is empty Disallow (allow all); article host www.163.com disallows only a few /special/ ids + a11y variants — the /dy/article/<ID>.html and /news/article/<ID>.html paths are allowed."
+      },
+      "notes": "zh news nav seed (cur_163_news_nav); JS-rendered index. Both hosts 403 non-browser UAs; gold browser UA required. Frozen as WARC replay (rep_cur_163_news_nav)."
+    },
+    {
+      "site_id": "cctv_news",
+      "origin": "https://news.cctv.com",
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "robots": {
+        "policy": "allowed",
+        "checked_at": "2026-08-09",
+        "summary": "news.cctv.com/robots.txt is HTTP 404 -> no crawl restrictions (RFC 9309); / , /china/ and /YYYY/MM/DD/ARTI<id>.shtml are allowed. The DIFFERENT host www.cctv.com has a restrictive robots.txt but is never fetched (robots is per scheme+host)."
+      },
+      "notes": "zh news nav seed (cur_cctv_nav)."
+    },
+    {
+      "site_id": "xinhua_news",
+      "origin": "https://www.news.cn",
+      "hosts": [
+        "www.xinhuanet.com"
+      ],
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "robots": {
+        "policy": "allowed",
+        "checked_at": "2026-08-09",
+        "summary": "www.news.cn and www.xinhuanet.com robots are both UA:* Allow:/ (nothing disallowed); the / homepage, /politics/ channel index and /politics/<YYYYMMDD>/<hash>/c.html article are allowed."
+      },
+      "notes": "zh news nav seed (cur_xinhua_nav); curl-vs-browser body differs (GB-rendered). Frozen as WARC replay."
+    },
+    {
+      "site_id": "cnr_news",
+      "origin": "https://news.cnr.cn",
+      "hosts": [
+        "www.cnr.cn"
+      ],
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "low",
+      "robots": {
+        "policy": "allowed",
+        "checked_at": "2026-08-09",
+        "summary": "news.cnr.cn serves no robots.txt (302 -> decorative 404) -> no restrictions (RFC 9309); / , /kuaixun/ rolling-news list and /native/gd/... article are allowed. Article <a> hrefs point to www.cnr.cn but 301-redirect back to news.cnr.cn; the query-string-free list link is within www.cnr.cn's Allow:/ (its /*?* disallow governs only query-string URLs)."
+      },
+      "notes": "zh news nav seed (cur_cnr_nav); GB2312-encoded. Frozen as WARC replay."
+    },
+    {
+      "site_id": "douban_book",
+      "origin": "https://book.douban.com",
+      "hosts": [
+        "www.douban.com",
+        "sec.douban.com"
+      ],
+      "lang": "zh-CN",
+      "status": "reachable",
+      "anti_bot_risk": "high",
+      "robots": {
+        "policy": "restricted_ok",
+        "checked_at": "2026-08-09",
+        "summary": "book.douban.com serves no robots.txt (404); site-wide rules at www.douban.com/robots.txt disallow /search /subject_search /group/search /people/*/collect etc. — none match the /subject/ /author/ /personage/ paths this chain touches."
+      },
+      "notes": "zh book-metadata nav seed (cur_douban_book_nav); JS-hydrated + anti-bot. A cold non-browser request 302-redirects to the sec.douban.com anti-bot interstitial; a browser session carrying book.douban.com cookies passes straight through. Frozen as WARC replay."
+    }
+  ]
+}

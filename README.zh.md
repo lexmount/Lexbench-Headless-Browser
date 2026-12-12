@@ -24,6 +24,8 @@
   </picture>
 </p>
 
+**L3 实验评测**新增 311 个交互场景，覆盖 Chrome、Moli、Lightpanda、Obscura 和本地 Kitesurf。[五引擎结果](docs/l3/RESULTS.md) · [安装步骤](docs/l3/ENGINES.md) · [任务定义](docs/l3/README.md)
+
 <p align="center"><b>1,928 道 task · <a href="#测试集构成">Playwright、Puppeteer、Selenium 等 13 个浏览器自动化工具</a></b></p>
 
 Agent 正在接管原本需要人来做网页操作：搜索、比价、填表、下单。这些页面不再渲染给人看，而是让 Agent 进去读状态、执行操作、取回结果。浏览器由此从"给人用的工具"，变成了"Agent 的运行时"。
@@ -85,7 +87,7 @@ Moli 1.1.28 在 2026 年 11 月使用 `serve --realtime` 跑完了全量任务�
 </details>
 
 > [!NOTE]
-> 如果你关心 Cloudflare 新发布的 agent-first 云端浏览器 [Kitesurf](https://blog.cloudflare.com/kitesurf/)，它的评测在 [`kitesurf-eval`](https://github.com/lexmount/Lexbench-Headless-Browser/blob/kitesurf-eval/README.zh.md) 分支。Kitesurf 目前只以远程端点形态存在，没有二进制、无法测量资源，五引擎结果在该分支发布。
+> 8 月的评测使用远程端点。L3 在本机通过 workerd 运行 [Kitesurf](docs/l3/ENGINES.md)，逐次记录资源用量。
 
 ## 资源开销
 

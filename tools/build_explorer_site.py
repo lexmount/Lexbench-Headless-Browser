@@ -107,7 +107,8 @@ def pinned_drivers(pins: dict, bindings: dict) -> list[dict]:
 
 
 def build_data(root: Path = ROOT) -> dict:
-    manifest = read_json(root, "manifest.json")
+    # The published L1/L2 measurements use the frozen v0.4.2 task manifest.
+    manifest = read_json(root, "manifest.v0.4.2.json")
     pins = read_json(root, "harness_pins.json")
     results = read_json(root, RESULTS)
     scores = read_json(root, SCORES)
@@ -163,7 +164,7 @@ def build_data(root: Path = ROOT) -> dict:
         for role in ("semantic_probe_task_ids", "diagnostic_task_ids", "driver_cross_check_task_ids"):
             if set(capability[role]) - task_ids:
                 raise ValueError("Capability references an unknown task")
-    sources = ["manifest.json", "harness_pins.json", BINDINGS, RESULTS, SCORES, RESOURCES, "docs/EVIDENCE.md",
+    sources = ["manifest.v0.4.2.json", "harness_pins.json", BINDINGS, RESULTS, SCORES, RESOURCES, "docs/EVIDENCE.md",
                AUGUST_REPORT, AUGUST_MANIFEST, "docs/reports/benchmark-results-20261127.md"]
     return {
         "schema_version": 1, "repository_url": REPOSITORY_URL,

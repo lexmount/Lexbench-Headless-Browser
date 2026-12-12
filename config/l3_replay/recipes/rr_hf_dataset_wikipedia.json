@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "archive_id": "rr_hf_dataset_wikipedia",
+  "source_chain": "wv_hf_model_minilm:dataset-wikipedia",
+  "site": "huggingface",
+  "lang": "en",
+  "entry_url": "https://huggingface.co/",
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Search models, datasets, users..."
+      }
+    },
+    {
+      "op": "fill",
+      "value": "wikimedia/wikipedia",
+      "selector": "input[placeholder*=\"Search\"]"
+    },
+    {
+      "op": "click",
+      "selector": "a[href=\"/datasets/wikimedia/wikipedia\"]"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": "h1 button"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Search the public hub for the named dataset and observe its loaded header control. The recorded final URL identifies the exact result; dataset previews are not an answer source."
+}

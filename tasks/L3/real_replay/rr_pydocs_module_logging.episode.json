@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "episode_id": "rr_pydocs_module_logging",
+  "subset": "l3.real_replay",
+  "title": "Frozen python_docs workflow: rr_pydocs_module_logging",
+  "description": "Replay the native interactions derived from cur_pydocs_library_nav:module-logging; verify the archived terminal document and recorded accessible answer.",
+  "env": {
+    "kind": "replay_archive",
+    "url": "/fixtures/l3/real_replay/rr_pydocs_module_logging",
+    "seed": "replay-1",
+    "archive": {
+      "archive_id": "rr_pydocs_module_logging",
+      "ref": "build_artifacts/l3_archives/rr_pydocs_module_logging/archive.json.gz",
+      "sha256": "46b413445959a379eac807b466ddc73de6aa54d9743b2b255fad038c1c976802",
+      "recipe": "config/l3_replay/recipes/rr_pydocs_module_logging.json"
+    }
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_0}}"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "link",
+        "name": "{{gold:name_1}}"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "heading",
+        "name": "{{gold:name_2}}"
+      }
+    },
+    {
+      "op": "assert_observed",
+      "target": {
+        "role": "heading",
+        "name": "{{gold:name_2}}"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "archived_terminal_document",
+      "collection": "events",
+      "where": {
+        "action": "replay_document",
+        "url": "{{gold:receipt_url}}",
+        "method": "{{gold:receipt_method}}",
+        "body_sha256": "{{gold:receipt_body_sha256}}"
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "timeouts": {
+    "step_ms": 15000,
+    "episode_ms": 90000,
+    "hard_kill_ms": 110000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}
