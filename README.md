@@ -7,13 +7,14 @@
 <p align="center">
   <a href="https://x.com/LexmountAI"><img src="https://img.shields.io/badge/X-%40LexmountAI-000000?style=flat&logo=x&logoColor=white" alt="Follow @LexmountAI on X"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-2F80ED.svg" alt="License: Apache-2.0"></a>
+  <a href="https://colab.research.google.com/github/lexmount/Lexbench-Headless-Browser/blob/main/notebooks/lexbench_quickstart.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
 </p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh.md">中文</a>
 </p>
 
-<p align="center"><a href="https://lexmount.github.io/Lexbench-Headless-Browser/">Interactive benchmark, corpus &amp; quick-start explorer ↗</a></p>
+<p align="center"><a href="https://lexmount.github.io/Lexbench-Headless-Browser/">Interactive benchmark, corpus &amp; quick-start explorer ↗</a> · <a href="https://colab.research.google.com/github/lexmount/Lexbench-Headless-Browser/blob/main/notebooks/lexbench_quickstart.ipynb">Run live smoke demo in Colab ↗</a></p>
 
 <p align="center">
   <picture>
