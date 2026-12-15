@@ -3,363 +3,697 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lexbench-Headless-Browser — Interactive benchmark leaderboard, driver matrix, L2 semantic capabilities, and 1,928-task corpus explorer by Lexmount.">
+  <meta name="description" content="Lexbench-Headless-Browser — Interactive benchmark leaderboard, 13-driver matrix, 72 L2 semantic capabilities, calibrated resource telemetry, and 1,928-task corpus explorer by Lexmount.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0b7889">
   <title>Lexbench · Headless Browser Benchmark Explorer</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to benchmark explorer</a>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#overview" aria-label="Lexbench overview">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 18 9.5 7l4.2 6.8 2.8-4.1L21 18Z"/>
-          </svg>
-        </span>
-        <span class="brand-word">Lexbench</span>
-        <span class="brand-divider">/</span>
-        <span class="brand-subtitle">Headless Browser</span>
-      </a>
+  <!-- Self-contained Lexmount & Lucide outline icon sprite (zero external requests) -->
+  <svg class="icon-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="icon-trophy" viewBox="0 0 24 24">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+      </symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24">
+        <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+        <path d="m22 12.5-8.97 4.08a2 2 0 0 1-1.66 0L2 12.5"/>
+        <path d="m22 17-8.97 4.08a2 2 0 0 1-1.66 0L2 17"/>
+      </symbol>
+      <symbol id="icon-terminal" viewBox="0 0 24 24">
+        <polyline points="4 17 10 11 4 5"/>
+        <line x1="12" y1="19" x2="20" y2="19"/>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.63 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/>
+      </symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9"/>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 15V3m0 12-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5"/>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </symbol>
+      <symbol id="icon-rotate" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+        <path d="M3 3v5h5"/>
+      </symbol>
+      <symbol id="icon-file-check" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+        <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+        <path d="m9 15 2 2 4-4"/>
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <rect width="7" height="7" x="3" y="3" rx="1.5"/>
+        <rect width="7" height="7" x="14" y="3" rx="1.5"/>
+        <rect width="7" height="7" x="14" y="14" rx="1.5"/>
+        <rect width="7" height="7" x="3" y="14" rx="1.5"/>
+      </symbol>
+      <symbol id="icon-plug" viewBox="0 0 24 24">
+        <path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>
+      </symbol>
+      <symbol id="icon-cpu" viewBox="0 0 24 24">
+        <rect width="16" height="16" x="4" y="4" rx="2"/>
+        <rect width="6" height="6" x="9" y="9" rx="1"/>
+        <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>
+      </symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </symbol>
+      <symbol id="icon-monitor" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="3" rx="2"/>
+        <line x1="8" x2="16" y1="21" y2="21"/>
+        <line x1="12" x2="12" y1="17" y2="21"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </symbol>
+      <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6"/>
+      </symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"/>
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" x2="12" y1="8" y2="12"/>
+        <line x1="12" x2="12.01" y1="16" y2="16"/>
+      </symbol>
+    </defs>
+  </svg>
 
-      <nav class="top-nav" role="tablist" aria-label="Explorer sections" aria-orientation="horizontal">
-        <button id="tab-overview" role="tab" aria-selected="true" aria-controls="overview" data-tab="overview">Overview</button>
-        <button id="tab-capabilities" role="tab" aria-selected="false" aria-controls="capabilities" data-tab="capabilities" tabindex="-1">Drivers &amp; Semantics</button>
-        <button id="tab-corpus" role="tab" aria-selected="false" aria-controls="corpus" data-tab="corpus" tabindex="-1">Task Corpus</button>
-        <button id="tab-resources" role="tab" aria-selected="false" aria-controls="resources" data-tab="resources" tabindex="-1">Resources &amp; Provenance</button>
-      </nav>
+  <div class="app-layout">
+    <!-- Lexmount Webstone-style Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Benchmark navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="#overview" aria-label="Lexbench overview">
+          <span class="brand-logo-tile">
+            <img src="assets/lexmount-mark.png" alt="Lexmount" width="26" height="26">
+          </span>
+          <span class="brand-text">
+            <span class="brand-row">
+              <span class="brand-word">Lexbench</span>
+              <span class="brand-org">Lexmount</span>
+            </span>
+            <span class="brand-tagline">Agent Runtime Benchmark</span>
+          </span>
+        </a>
 
-      <div class="topbar-actions">
-        <a class="nav-ext" data-repo="README.md">GitHub ↗</a>
-        <label class="theme-control">
-          <span class="sr-only">Color theme</span>
-          <select id="theme" aria-label="Color theme">
+        <div class="sidebar-group-label">BENCHMARK VIEWS</div>
+        <nav class="side-nav" role="tablist" aria-orientation="vertical" aria-label="Explorer sections">
+          <button id="tab-overview" class="nav-item" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">
+            <svg class="icon"><use href="#icon-trophy"/></svg>
+            <span class="nav-copy">
+              <strong>Overview &amp; Leaderboard</strong>
+              <span>5 engines · compatibility &amp; PSS</span>
+            </span>
+          </button>
+          <button id="tab-capabilities" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-capabilities" data-tab="capabilities" tabindex="-1">
+            <svg class="icon"><use href="#icon-layers"/></svg>
+            <span class="nav-copy">
+              <strong>Drivers &amp; Semantics</strong>
+              <span>18 subsets · 13 drivers · 72 L2</span>
+            </span>
+          </button>
+          <button id="tab-corpus" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-corpus" data-tab="corpus" tabindex="-1">
+            <svg class="icon"><use href="#icon-terminal"/></svg>
+            <span class="nav-copy">
+              <strong>Task Corpus &amp; CLI</strong>
+              <span>1,928 contracts &amp; runner builder</span>
+            </span>
+          </button>
+          <button id="tab-resources" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-resources" data-tab="resources" tabindex="-1">
+            <svg class="icon"><use href="#icon-shield"/></svg>
+            <span class="nav-copy">
+              <strong>Resources &amp; Provenance</strong>
+              <span>A/B telemetry &amp; SHA-256 audit</span>
+            </span>
+          </button>
+        </nav>
+
+        <div class="sidebar-group-label">EVALUATED RUNTIMES</div>
+        <div class="runtime-roster" aria-label="Evaluated browser engines">
+          <div class="roster-item">
+            <span class="engine-avatar sm"><img src="assets/chrome.png" alt="" width="18" height="18"></span>
+            <span class="roster-name">Chrome</span>
+            <span class="roster-tag">Reference</span>
+          </div>
+          <div class="roster-item">
+            <span class="engine-avatar sm"><img src="assets/moli.png" alt="" width="18" height="18"></span>
+            <span class="roster-name">Moli</span>
+            <span class="roster-tag">Rust · Local</span>
+          </div>
+          <div class="roster-item">
+            <span class="engine-avatar sm"><img src="assets/lightpanda.png" alt="" width="18" height="18"></span>
+            <span class="roster-name">Lightpanda</span>
+            <span class="roster-tag">Zig / V8</span>
+          </div>
+          <div class="roster-item">
+            <span class="engine-avatar sm"><img src="assets/obscura.png" alt="" width="18" height="18"></span>
+            <span class="roster-name">Obscura</span>
+            <span class="roster-tag">Local</span>
+          </div>
+          <div class="roster-item">
+            <span class="engine-avatar sm"><img src="assets/kitesurf.png" alt="" width="18" height="18"></span>
+            <span class="roster-name">Kitesurf</span>
+            <span class="roster-tag">Remote</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="theme-switcher">
+          <div class="theme-buttons" role="group" aria-label="Appearance">
+            <button type="button" data-theme-btn="auto" aria-pressed="true" title="System theme">
+              <svg class="icon sm"><use href="#icon-monitor"/></svg><span>Auto</span>
+            </button>
+            <button type="button" data-theme-btn="light" aria-pressed="false" title="Light theme">
+              <svg class="icon sm"><use href="#icon-sun"/></svg><span>Light</span>
+            </button>
+            <button type="button" data-theme-btn="dark" aria-pressed="false" title="Dark theme">
+              <svg class="icon sm"><use href="#icon-moon"/></svg><span>Dark</span>
+            </button>
+          </div>
+          <label class="sr-only" for="theme">Color theme</label>
+          <select id="theme" class="sr-only" tabindex="-1" aria-label="Color theme">
             <option value="auto">Auto</option>
             <option value="light">Light</option>
             <option value="dark">Dark</option>
           </select>
-        </label>
+        </div>
+
+        <div class="sidebar-links">
+          <a data-repo="README.md">
+            <svg class="icon sm"><use href="#icon-github"/></svg>
+            <span>GitHub Repository</span>
+            <svg class="icon xs ext"><use href="#icon-arrow-up-right"/></svg>
+          </a>
+          <a data-repo="docs/EVIDENCE.md">
+            <svg class="icon sm"><use href="#icon-shield"/></svg>
+            <span>Evidence &amp; Archives</span>
+            <svg class="icon xs ext"><use href="#icon-arrow-up-right"/></svg>
+          </a>
+          <a data-repo="docs/REPRODUCE.md">
+            <svg class="icon sm"><use href="#icon-book"/></svg>
+            <span>Reproduce Guide</span>
+            <svg class="icon xs ext"><use href="#icon-arrow-up-right"/></svg>
+          </a>
+          <a href="data.json" download>
+            <svg class="icon sm"><use href="#icon-download"/></svg>
+            <span>Download data.json</span>
+          </a>
+        </div>
       </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="main-shell">
+      <!-- Responsive Mobile/Tablet Header (shown <= 1024px) -->
+      <header class="mobile-topbar">
+        <div class="mobile-topbar-row">
+          <a class="brand compact" href="#overview">
+            <span class="brand-logo-tile sm">
+              <img src="assets/lexmount-mark.png" alt="Lexmount" width="22" height="22">
+            </span>
+            <span class="brand-word">Lexbench</span>
+            <span class="brand-org">Lexmount</span>
+          </a>
+          <div class="mobile-actions">
+            <button type="button" class="icon-pill" id="mobile-theme-cycle" aria-label="Cycle color theme">
+              <svg class="icon sm"><use href="#icon-sun"/></svg>
+              <span id="mobile-theme-label">Auto</span>
+            </button>
+            <a class="icon-pill" data-repo="README.md" aria-label="GitHub repository">
+              <svg class="icon sm"><use href="#icon-github"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+        <div class="mobile-tabs" role="navigation" aria-label="Mobile section switcher">
+          <button type="button" data-mobile-tab="overview" aria-pressed="true">
+            <svg class="icon xs"><use href="#icon-trophy"/></svg>Overview
+          </button>
+          <button type="button" data-mobile-tab="capabilities" aria-pressed="false">
+            <svg class="icon xs"><use href="#icon-layers"/></svg>Drivers &amp; L2
+          </button>
+          <button type="button" data-mobile-tab="corpus" aria-pressed="false">
+            <svg class="icon xs"><use href="#icon-terminal"/></svg>Corpus &amp; CLI
+          </button>
+          <button type="button" data-mobile-tab="resources" aria-pressed="false">
+            <svg class="icon xs"><use href="#icon-shield"/></svg>Resources
+          </button>
+        </div>
+      </header>
+
+      <!-- Lexmount Topographic Contour Hero -->
+      <section class="hero-band" aria-label="Benchmark summary">
+        <svg class="hero-contours" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.1">
+            <path d="M-40,198 C210,136 470,220 750,148 C1030,76 1220,158 1480,102" opacity="0.24"/>
+            <path d="M-40,166 C235,102 495,192 775,118 C1045,46 1235,128 1480,72" opacity="0.18"/>
+            <path d="M-40,134 C255,70 525,162 805,88 C1065,20 1255,98 1480,44" opacity="0.13"/>
+            <path d="M-40,222 C280,178 545,236 845,176 C1105,128 1285,186 1480,144" opacity="0.16"/>
+          </g>
+        </svg>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="hero-badge">
+              <span class="status-dot"></span>
+              <svg class="icon xs"><use href="#icon-sparkles"/></svg>
+              <span id="dataset-note">Loading checked-in repository evidence…</span>
+            </div>
+            <h1>Benchmarking Headless Browsers as <span>Agent Runtimes</span></h1>
+            <p class="hero-lead">Reproducible cross-engine evaluation across 13 pinned automation stacks, 72 server-graded web-platform capabilities, and A/B-calibrated memory and CPU telemetry.</p>
+          </div>
+          <div class="hero-links">
+            <a class="hero-btn primary" data-repo="docs/EVIDENCE.md">
+              <svg class="icon sm"><use href="#icon-shield"/></svg>
+              <span>Evidence Index</span>
+              <svg class="icon xs"><use href="#icon-arrow-up-right"/></svg>
+            </a>
+            <a class="hero-btn secondary" href="#corpus" data-jump-tab="corpus">
+              <svg class="icon sm"><use href="#icon-terminal"/></svg>
+              <span>Quick-Start CLI</span>
+            </a>
+            <a class="hero-btn secondary" href="data.json" download>
+              <svg class="icon sm"><use href="#icon-download"/></svg>
+              <span>data.json</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="shell">
+        <main id="main" tabindex="-1">
+          <p id="load-error" class="notice" hidden></p>
+          <noscript><p class="notice">Enable JavaScript to filter the explorer. The complete index is also available in <a href="data.json">data.json</a>.</p></noscript>
+
+          <!-- TAB 1: OVERVIEW & LEADERBOARD -->
+          <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+            <div id="summary-stats" class="stats-grid"></div>
+
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">Cross-Runtime Compatibility</p>
+                  <h2>Compatibility Leaderboard</h2>
+                  <p>Task success requires every recorded attempt to pass under independent server-side grading.</p>
+                </div>
+                <div class="pill-group">
+                  <span class="pill accent" id="bench-pill"></span>
+                  <span class="pill">k = 3 · Pass^3</span>
+                </div>
+              </div>
+              <div class="toolbar-row">
+                <div class="segmented" role="group" aria-label="Leaderboard scope">
+                  <button data-view="full" aria-pressed="true">Full Suite (1,928)</button>
+                  <button data-view="comparable" aria-pressed="false">5-Engine Comparable (1,308)</button>
+                  <button data-view="progress" aria-pressed="false">Aug → Nov Progress</button>
+                </div>
+              </div>
+              <p id="leaderboard-scope-banner" class="scope-banner"></p>
+              <div id="leaderboard" class="table-scroll" tabindex="0" role="region" aria-label="Compatibility leaderboard"></div>
+              <p id="leaderboard-note" class="footnote"></p>
+            </article>
+
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">Efficiency Trade-Off Frontier</p>
+                  <h2>Compatibility vs. Peak Memory</h2>
+                  <p>Task success rate (%) plotted against median per-attempt peak process-tree PSS (MiB).</p>
+                </div>
+                <label class="inline-label">Resource period
+                  <select id="scatter-period">
+                    <option value="latest">Oct / Nov 2026 · indicative</option>
+                    <option value="august">Aug 2026 · A/B eligible</option>
+                  </select>
+                </label>
+              </div>
+              <p id="scatter-scope-banner" class="scope-banner"></p>
+              <div id="scatter" class="scatter"></div>
+              <div id="scatter-detail" class="chart-detail" role="status">Select or focus any engine badge in the plot to inspect its measurement population and source archive.</div>
+              <p id="scatter-note" class="footnote"></p>
+            </article>
+          </section>
+
+          <!-- TAB 2: DRIVERS & SEMANTICS -->
+          <section id="panel-capabilities" role="tabpanel" aria-labelledby="tab-capabilities" hidden>
+            <div class="section-intro">
+              <p class="eyebrow">Control Paths &amp; Observable Semantics</p>
+              <h2>Drivers &amp; Page Semantics</h2>
+              <p>Per-subset and capability verdicts below come from the August v0.4.1 four-engine run and do not represent the November Moli 1.1.28 refresh.</p>
+            </div>
+
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">Protocol &amp; Subset Breakdown</p>
+                  <h2>Subset Matrix (18 Subsets)</h2>
+                  <p>All-attempts-pass task counts from the August report; pooled attempt counts from scores.json.</p>
+                </div>
+              </div>
+              <div class="filters">
+                <label>Layer
+                  <select id="matrix-layer">
+                    <option value="">All layers</option>
+                    <option>L1</option>
+                    <option>L2</option>
+                  </select>
+                </label>
+                <label>Display
+                  <select id="matrix-unit">
+                    <option value="tasks">Task pass / total · per engine</option>
+                    <option value="rates">Task success % · per engine</option>
+                    <option value="attempts">Attempt pass / total · engines pooled</option>
+                  </select>
+                </label>
+              </div>
+              <div id="subset-matrix" class="table-scroll"></div>
+              <p class="footnote">Select any subset identifier to browse its checked-in task contracts. Individual task verdicts live in the release archives. <a data-repo="docs/reports/four-engine-report-20260812.md">August report ↗</a> · <a data-repo="docs/evidence/four_engine_full_20260812/scores.json">scores.json ↗</a></p>
+            </article>
+
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">Multi-Language Automation Bindings</p>
+                  <h2>Pinned Driver Stacks (13 Drivers)</h2>
+                  <p id="driver-note"></p>
+                </div>
+                <label>Ecosystem
+                  <select id="ecosystem"><option value="">All ecosystems</option></select>
+                </label>
+              </div>
+              <div id="driver-table" class="table-scroll"></div>
+              <p class="footnote">Control paths are pinned in <code>harness_pins.json</code> and <code>config/browser_driver_bindings.json</code>. ChromeDriver is pinned separately.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">Web-Platform Semantic Probes</p>
+                  <h2>L2 Semantic Capabilities (72 Capabilities)</h2>
+                  <p id="semantic-note"></p>
+                </div>
+                <span id="capability-count" class="pill accent" role="status"></span>
+              </div>
+              <div class="filters">
+                <label class="grow">Find a capability
+                  <span class="input-icon-wrap">
+                    <svg class="icon sm"><use href="#icon-search"/></svg>
+                    <input id="capability-search" type="search" placeholder="e.g. IndexedDB, :has(), CSS, WebCrypto" autocomplete="off">
+                  </span>
+                </label>
+                <label>Category
+                  <select id="category"><option value="">All categories</option></select>
+                </label>
+                <label>Engine
+                  <select id="capability-engine"></select>
+                </label>
+                <label>Verdict
+                  <select id="verdict">
+                    <option value="">All verdicts</option>
+                    <option value="pass">All attempts pass</option>
+                    <option value="partial">Some attempts pass</option>
+                    <option value="fail">No attempts pass</option>
+                    <option value="unscored">Unscored / diagnostic only</option>
+                  </select>
+                </label>
+              </div>
+              <div id="capability-list" class="capability-list"></div>
+              <details class="diagnostics">
+                <summary>August failure attribution (attempt rows)</summary>
+                <div id="failure-tables" class="split-grid"></div>
+              </details>
+            </article>
+          </section>
+
+          <!-- TAB 3: TASK CORPUS & CLI -->
+          <section id="panel-corpus" role="tabpanel" aria-labelledby="tab-corpus" hidden>
+            <div class="section-intro">
+              <p class="eyebrow">Checked-In Task Corpus</p>
+              <h2>1,928-Task Corpus &amp; CLI Runner</h2>
+              <p>Filter task metadata across all 18 subsets, inspect fixture and grader contracts, and copy exact pinned CLI commands to run locally.</p>
+            </div>
+
+            <article class="card command-card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">Local Reproduction</p>
+                  <h2>Runnable Command Builder</h2>
+                  <p>Execute from a local checkout after installing engine binaries and pinned drivers.</p>
+                </div>
+                <a class="action-link" data-repo="docs/RUNNING.md">
+                  <svg class="icon sm"><use href="#icon-book"/></svg>
+                  <span>Setup guide</span>
+                  <svg class="icon xs"><use href="#icon-arrow-up-right"/></svg>
+                </a>
+              </div>
+              <div class="filters">
+                <label>Scope
+                  <select id="command-scope">
+                    <option value="smoke">Raw CDP smoke test</option>
+                    <option value="task">Selected task</option>
+                    <option value="subset">Selected subset</option>
+                    <option value="full">Full suite</option>
+                  </select>
+                </label>
+                <label>Engines
+                  <select id="command-engine">
+                    <option value="chrome">Chrome</option>
+                    <option value="moli">Moli</option>
+                    <option value="lightpanda">Lightpanda</option>
+                    <option value="obscura">Obscura</option>
+                    <option value="all">All four local engines</option>
+                  </select>
+                </label>
+                <label>Moli layout
+                  <select id="command-layout">
+                    <option value="realtime">Realtime</option>
+                    <option value="on">On-demand</option>
+                    <option value="off">Mock geometry</option>
+                  </select>
+                </label>
+              </div>
+              <div class="terminal-window">
+                <div class="terminal-bar">
+                  <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="terminal-title">bash · runner.run</span>
+                  <button type="button" class="copy-btn" data-copy="run-command">
+                    <svg class="icon xs"><use href="#icon-copy"/></svg>
+                    <span>Copy command</span>
+                  </button>
+                </div>
+                <div class="code-box">
+                  <span class="prompt-sign" aria-hidden="true">$</span>
+                  <pre id="run-command"></pre>
+                </div>
+              </div>
+              <p id="command-note" class="footnote"></p>
+            </article>
+
+            <article class="card">
+              <div class="filters corpus-filters">
+                <label class="grow">Search tasks
+                  <span class="input-icon-wrap">
+                    <svg class="icon sm"><use href="#icon-search"/></svg>
+                    <input id="task-search" type="search" placeholder="Task ID, description, tag, step or check…" autocomplete="off">
+                  </span>
+                </label>
+                <label>Layer
+                  <select id="task-layer">
+                    <option value="">All layers</option>
+                    <option>L1</option>
+                    <option>L2</option>
+                  </select>
+                </label>
+                <label>Subset
+                  <select id="task-subset"><option value="">All subsets</option></select>
+                </label>
+                <label>Driver
+                  <select id="task-driver"><option value="">All drivers</option></select>
+                </label>
+                <button id="clear-filters" type="button" class="secondary icon-btn">
+                  <svg class="icon sm"><use href="#icon-rotate"/></svg>
+                  <span>Reset</span>
+                </button>
+              </div>
+              <div class="results-heading">
+                <p id="task-count" class="pill accent" role="status"></p>
+                <p>Compact previews · click any task ID to inspect its fixture, grader contract, and SHA-256</p>
+              </div>
+              <div id="task-table" class="table-scroll"></div>
+              <div class="pagination">
+                <button id="previous-page" type="button" class="icon-btn">
+                  <svg class="icon sm"><use href="#icon-chevron-left"/></svg>
+                  <span>Previous</span>
+                </button>
+                <span id="page-label"></span>
+                <button id="next-page" type="button" class="icon-btn">
+                  <span>Next</span>
+                  <svg class="icon sm"><use href="#icon-chevron-right"/></svg>
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <!-- TAB 4: RESOURCES & PROVENANCE -->
+          <section id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
+            <div class="section-intro">
+              <p class="eyebrow">Measurement Populations &amp; Cryptographic Audit Trail</p>
+              <h2>Calibrated Resource Cost &amp; Provenance</h2>
+              <p>Functional compatibility and resource profiling never share a run. Each resource population carries explicit A/B observer calibration and host telemetry gates.</p>
+            </div>
+            <div id="resource-cards"></div>
+
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">Deterministic Build Integrity</p>
+                  <h2>Source Fingerprints</h2>
+                  <p>SHA-256 digests identify the exact repository files compiled into this explorer.</p>
+                </div>
+                <a class="action-link" href="SHA256SUMS" download>
+                  <svg class="icon sm"><use href="#icon-download"/></svg>
+                  <span>Site checksums</span>
+                </a>
+              </div>
+              <div id="source-table" class="table-scroll"></div>
+              <details>
+                <summary>Verify repository inputs</summary>
+                <div class="terminal-window compact">
+                  <div class="terminal-bar">
+                    <span class="terminal-title">sha256sum · repository inputs</span>
+                    <button type="button" class="copy-btn" data-copy="verify-sources">
+                      <svg class="icon xs"><use href="#icon-copy"/></svg>
+                      <span>Copy verification</span>
+                    </button>
+                  </div>
+                  <div class="code-box"><pre id="verify-sources"></pre></div>
+                </div>
+              </details>
+              <details>
+                <summary>November run and binary fingerprints</summary>
+                <div id="november-hashes"></div>
+              </details>
+              <details>
+                <summary>August release archives (evidence-20260812)</summary>
+                <p class="footnote">Archive digests remain those published with evidence-20260812. <a data-repo="docs/EVIDENCE.md">Release audit and download index ↗</a></p>
+                <div id="release-table" class="table-scroll"></div>
+                <div class="terminal-window compact">
+                  <div class="terminal-bar">
+                    <span class="terminal-title">sha256sum · release archives</span>
+                    <button type="button" class="copy-btn" data-copy="verify-releases">
+                      <svg class="icon xs"><use href="#icon-copy"/></svg>
+                      <span>Copy archive checks</span>
+                    </button>
+                  </div>
+                  <div class="code-box"><pre id="verify-releases"></pre></div>
+                </div>
+              </details>
+              <p class="footnote" id="corpus-digest"></p>
+            </article>
+          </section>
+        </main>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="brand-logo-tile xs">
+              <img src="assets/lexmount-mark.png" alt="" width="18" height="18">
+            </span>
+            <div>
+              <strong>Lexbench-Headless-Browser</strong> · Built by Lexmount · Apache-2.0
+              <span class="footer-sub">Self-contained static build. Zero external CDNs, analytics, or network calls.</span>
+            </div>
+          </div>
+          <div class="footer-links">
+            <a data-repo="README.md">GitHub ↗</a>
+            <a data-repo="docs/REPRODUCE.md">Reproduce ↗</a>
+            <a data-repo="docs/EVIDENCE.md">Evidence ↗</a>
+            <a href="data.json">data.json</a>
+            <a href="SHA256SUMS">SHA256SUMS</a>
+          </div>
+        </div>
+      </footer>
     </div>
-  </header>
-
-  <section class="hero-band" aria-label="Benchmark summary">
-    <svg class="hero-contours" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1">
-        <path d="M-40,185 C220,130 460,210 740,140 C1020,70 1210,150 1480,95" opacity="0.24"/>
-        <path d="M-40,155 C240,95 490,185 770,112 C1040,42 1230,122 1480,68" opacity="0.18"/>
-        <path d="M-40,125 C260,65 520,155 800,84 C1060,18 1250,94 1480,42" opacity="0.13"/>
-        <path d="M-40,208 C280,168 540,224 840,168 C1100,122 1280,178 1480,136" opacity="0.16"/>
-      </g>
-    </svg>
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="hero-badge">
-          <span class="status-dot"></span>
-          <span id="dataset-note">Loading checked-in repository evidence…</span>
-        </div>
-        <h1>Benchmarking Headless Browsers as <span>Agent Runtimes</span></h1>
-        <p class="hero-lead">Reproducible cross-engine evaluation across 13 pinned automation stacks, 72 server-graded web-platform capabilities, and A/B-calibrated memory and CPU telemetry.</p>
-      </div>
-      <div class="hero-links">
-        <a class="hero-btn primary" data-repo="docs/EVIDENCE.md">Evidence Index ↗</a>
-        <a class="hero-btn secondary" href="data.json" download>Download data.json ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="shell">
-    <main id="main" tabindex="-1">
-      <p id="load-error" class="notice" hidden></p>
-      <noscript><p class="notice">Enable JavaScript to filter the explorer. The complete index is also available in <a href="data.json">data.json</a>.</p></noscript>
-
-      <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
-        <div id="summary-stats" class="stats-grid"></div>
-        <article class="card">
-          <div class="card-heading">
-            <div>
-              <h2>Compatibility Leaderboard</h2>
-              <p>Task success requires every recorded attempt to pass under independent scoring.</p>
-            </div>
-            <span class="pill" id="bench-pill"></span>
-          </div>
-          <div class="segmented" role="group" aria-label="Leaderboard scope">
-            <button data-view="full" aria-pressed="true">Full Suite (1,928)</button>
-            <button data-view="comparable" aria-pressed="false">5-Engine Comparable (1,308)</button>
-            <button data-view="progress" aria-pressed="false">Aug → Nov Progress</button>
-          </div>
-          <div id="leaderboard" class="table-scroll"></div>
-          <p id="leaderboard-note" class="footnote"></p>
-        </article>
-
-        <article class="card">
-          <div class="card-heading">
-            <div>
-              <h2>Compatibility vs. Peak Memory</h2>
-              <p>Task success rate (%) plotted against median per-attempt peak process-tree PSS (MiB).</p>
-            </div>
-            <label class="inline-label">Resource period
-              <select id="scatter-period">
-                <option value="latest">Oct / Nov 2026 · indicative</option>
-                <option value="august">Aug 2026 · A/B eligible</option>
-              </select>
-            </label>
-          </div>
-          <div id="scatter" class="scatter"></div>
-          <p id="scatter-detail" class="chart-detail" role="status">Select any engine point to inspect its source archive and measurement population.</p>
-          <p id="scatter-note" class="footnote"></p>
-        </article>
-      </section>
-
-      <section id="capabilities" role="tabpanel" aria-labelledby="tab-capabilities" hidden>
-        <div class="section-intro">
-          <p class="eyebrow">Control Paths &amp; Observable Semantics</p>
-          <h2>Drivers &amp; Page Semantics</h2>
-          <p>Per-subset and capability verdicts below come from the August v0.4.1 four-engine run and do not represent the November Moli 1.1.28 refresh.</p>
-        </div>
-
-        <article class="card">
-          <div class="card-heading">
-            <div>
-              <h2>Subset Matrix (18 Subsets)</h2>
-              <p>All-attempts-pass task counts from the August report; pooled attempt counts from scores.json.</p>
-            </div>
-          </div>
-          <div class="filters">
-            <label>Layer
-              <select id="matrix-layer">
-                <option value="">All layers</option>
-                <option>L1</option>
-                <option>L2</option>
-              </select>
-            </label>
-            <label>Display
-              <select id="matrix-unit">
-                <option value="tasks">Task pass / total · per engine</option>
-                <option value="rates">Task success % · per engine</option>
-                <option value="attempts">Attempt pass / total · engines pooled</option>
-              </select>
-            </label>
-          </div>
-          <div id="subset-matrix" class="table-scroll"></div>
-          <p class="footnote">Select any subset to browse its task definitions. Individual task verdicts live in the release archives. <a data-repo="docs/reports/four-engine-report-20260812.md">August report ↗</a> · <a data-repo="docs/evidence/four_engine_full_20260812/scores.json">scores.json ↗</a></p>
-        </article>
-
-        <article class="card">
-          <div class="card-heading">
-            <div>
-              <h2>Pinned Driver Stacks (13 Ecosystems)</h2>
-              <p id="driver-note"></p>
-            </div>
-            <label>Ecosystem
-              <select id="ecosystem"><option value="">All ecosystems</option></select>
-            </label>
-          </div>
-          <div id="driver-table" class="table-scroll"></div>
-          <p class="footnote">Control paths are pinned in harness_pins.json and config/browser_driver_bindings.json. ChromeDriver is pinned separately.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-heading">
-            <div>
-              <h2>L2 Semantic Capabilities (72 Capabilities)</h2>
-              <p id="semantic-note"></p>
-            </div>
-            <span id="capability-count" class="pill" role="status"></span>
-          </div>
-          <div class="filters">
-            <label class="grow">Find a capability
-              <input id="capability-search" type="search" placeholder="e.g. IndexedDB, :has(), CSS, WebCrypto" autocomplete="off">
-            </label>
-            <label>Category
-              <select id="category"><option value="">All categories</option></select>
-            </label>
-            <label>Engine
-              <select id="capability-engine"></select>
-            </label>
-            <label>Verdict
-              <select id="verdict">
-                <option value="">All verdicts</option>
-                <option value="pass">All attempts pass</option>
-                <option value="partial">Some attempts pass</option>
-                <option value="fail">No attempts pass</option>
-                <option value="unscored">Unscored / diagnostic only</option>
-              </select>
-            </label>
-          </div>
-          <div id="capability-list" class="capability-list"></div>
-          <details class="diagnostics">
-            <summary>August failure attribution (attempt rows)</summary>
-            <div id="failure-tables" class="split-grid"></div>
-          </details>
-        </article>
-      </section>
-
-      <section id="corpus" role="tabpanel" aria-labelledby="tab-corpus" hidden>
-        <div class="section-intro">
-          <p class="eyebrow">Checked-in Task Corpus</p>
-          <h2>1,928-Task Corpus &amp; CLI Runner</h2>
-          <p>Filter task metadata across all 18 subsets, inspect fixture and grader contracts, and copy exact pinned CLI commands to run locally.</p>
-        </div>
-
-        <article class="card command-card">
-          <div class="card-heading">
-            <div>
-              <h2>Runnable Command Builder</h2>
-              <p>Execute from a local checkout after installing engine binaries and pinned drivers.</p>
-            </div>
-            <a data-repo="docs/RUNNING.md">Setup guide ↗</a>
-          </div>
-          <div class="filters">
-            <label>Scope
-              <select id="command-scope">
-                <option value="smoke">Raw CDP smoke test</option>
-                <option value="task">Selected task</option>
-                <option value="subset">Selected subset</option>
-                <option value="full">Full suite</option>
-              </select>
-            </label>
-            <label>Engines
-              <select id="command-engine">
-                <option value="chrome">Chrome</option>
-                <option value="moli">Moli</option>
-                <option value="lightpanda">Lightpanda</option>
-                <option value="obscura">Obscura</option>
-                <option value="all">All four local engines</option>
-              </select>
-            </label>
-            <label>Moli layout
-              <select id="command-layout">
-                <option value="realtime">Realtime</option>
-                <option value="on">On-demand</option>
-                <option value="off">Mock geometry</option>
-              </select>
-            </label>
-          </div>
-          <div class="code-box">
-            <pre id="run-command"></pre>
-            <button data-copy="run-command">Copy command</button>
-          </div>
-          <p id="command-note" class="footnote"></p>
-        </article>
-
-        <article class="card">
-          <div class="filters corpus-filters">
-            <label class="grow">Search tasks
-              <input id="task-search" type="search" placeholder="Task ID, description, tag, step or check…" autocomplete="off">
-            </label>
-            <label>Layer
-              <select id="task-layer">
-                <option value="">All layers</option>
-                <option>L1</option>
-                <option>L2</option>
-              </select>
-            </label>
-            <label>Subset
-              <select id="task-subset"><option value="">All subsets</option></select>
-            </label>
-            <label>Driver
-              <select id="task-driver"><option value="">All drivers</option></select>
-            </label>
-            <button id="clear-filters" class="secondary">Reset</button>
-          </div>
-          <div class="results-heading">
-            <p id="task-count" role="status"></p>
-            <p>Compact previews · linked GitHub JSON files define full contracts</p>
-          </div>
-          <div id="task-table" class="table-scroll"></div>
-          <div class="pagination">
-            <button id="previous-page">← Previous</button>
-            <span id="page-label"></span>
-            <button id="next-page">Next →</button>
-          </div>
-        </article>
-      </section>
-
-      <section id="resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
-        <div class="section-intro">
-          <p class="eyebrow">Measurement Populations &amp; Cryptographic Audit Trail</p>
-          <h2>Calibrated Resource Cost &amp; Provenance</h2>
-          <p>Functional compatibility and resource profiling never share a run. Each resource population carries explicit A/B observer calibration and host telemetry gates.</p>
-        </div>
-        <div id="resource-cards"></div>
-
-        <article class="card">
-          <div class="card-heading">
-            <div>
-              <h2>Source Fingerprints</h2>
-              <p>SHA-256 digests identify the exact repository files compiled into this explorer.</p>
-            </div>
-            <a href="SHA256SUMS" download>Site checksums ↓</a>
-          </div>
-          <div id="source-table" class="table-scroll"></div>
-          <details>
-            <summary>Verify repository inputs</summary>
-            <div class="code-box">
-              <pre id="verify-sources"></pre>
-              <button data-copy="verify-sources">Copy verification</button>
-            </div>
-          </details>
-          <details>
-            <summary>November run and binary fingerprints</summary>
-            <div id="november-hashes"></div>
-          </details>
-          <details>
-            <summary>August release archives (evidence-20260812)</summary>
-            <p class="footnote">Archive digests remain those published with evidence-20260812. <a data-repo="docs/EVIDENCE.md">Release audit and download index ↗</a></p>
-            <div id="release-table" class="table-scroll"></div>
-            <div class="code-box">
-              <pre id="verify-releases"></pre>
-              <button data-copy="verify-releases">Copy archive checks</button>
-            </div>
-          </details>
-          <p class="footnote" id="corpus-digest"></p>
-        </article>
-      </section>
-    </main>
   </div>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>Lexbench-Headless-Browser</strong> · Built by Lexmount · Apache-2.0
-        <span class="footer-sub">Self-contained static build. Zero external CDNs, analytics, or network calls.</span>
-      </div>
-      <div class="footer-links">
-        <a data-repo="docs/REPRODUCE.md">Reproduce ↗</a>
-        <a data-repo="docs/EVIDENCE.md">Evidence ↗</a>
-        <a href="data.json">data.json</a>
-      </div>
-    </div>
-  </footer>
-
+  <!-- Slide-over Task Inspector Drawer -->
   <dialog id="task-detail" aria-labelledby="detail-title">
     <div class="drawer-heading">
       <p class="eyebrow" id="detail-subset"></p>
-      <button id="close-detail" aria-label="Close task details">Close ×</button>
+      <button id="close-detail" type="button" class="icon-btn" aria-label="Close task details">
+        <svg class="icon sm"><use href="#icon-close"/></svg>
+        <span>Close</span>
+      </button>
     </div>
     <h2 id="detail-title"></h2>
     <p id="detail-summary"></p>
     <div id="detail-tags" class="tag-list"></div>
-    <p><a id="detail-source">Open full task on GitHub ↗</a></p>
+    <p>
+      <a id="detail-source" class="action-link">
+        <svg class="icon sm"><use href="#icon-github"/></svg>
+        <span>Open full task JSON on GitHub</span>
+        <svg class="icon xs"><use href="#icon-arrow-up-right"/></svg>
+      </a>
+    </p>
     <h3>Fixture &amp; grader contract</h3>
     <pre id="detail-contract" class="contract"></pre>
     <h3>Step &amp; check preview</h3>
     <div id="detail-preview"></div>
     <h3>Run this task</h3>
     <p class="footnote">Uses the engine and Moli layout selected in the command builder.</p>
-    <div class="code-box">
-      <pre id="detail-command"></pre>
-      <button data-copy="detail-command">Copy CLI command</button>
+    <div class="terminal-window compact">
+      <div class="terminal-bar">
+        <span class="terminal-title">bash · single task</span>
+        <button type="button" class="copy-btn" data-copy="detail-command">
+          <svg class="icon xs"><use href="#icon-copy"/></svg>
+          <span>Copy CLI command</span>
+        </button>
+      </div>
+      <div class="code-box"><pre id="detail-command"></pre></div>
     </div>
     <h3>Verify the task file</h3>
-    <div class="code-box">
-      <pre id="detail-verify"></pre>
-      <button data-copy="detail-verify">Copy SHA-256 check</button>
+    <div class="terminal-window compact">
+      <div class="terminal-bar">
+        <span class="terminal-title">sha256sum · task contract</span>
+        <button type="button" class="copy-btn" data-copy="detail-verify">
+          <svg class="icon xs"><use href="#icon-copy"/></svg>
+          <span>Copy SHA-256 check</span>
+        </button>
+      </div>
+      <div class="code-box"><pre id="detail-verify"></pre></div>
     </div>
   </dialog>
 

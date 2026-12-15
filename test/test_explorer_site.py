@@ -73,23 +73,37 @@ class Document(HTMLParser):
 
 def test_output_is_deterministic_and_self_contained(sites):
     first, second = sites
-    expected = {"index.html", "app.js", "styles.css", "data.json", "SHA256SUMS"}
-    assert {p.name for p in first.iterdir()} == expected
-    assert {p.name for p in second.iterdir()} == expected
-    for name in expected:
-        assert (first / name).read_bytes() == (second / name).read_bytes(), name
+    expected_top = {"index.html", "app.js", "styles.css", "data.json", "assets", "SHA256SUMS"}
+    expected_assets = {"favicon.png", "lexmount-mark.png", "chrome.png", "moli.png",
+                       "lightpanda.png", "obscura.png", "kitesurf.png"}
+    assert {p.name for p in first.iterdir()} == expected_top
+    assert {p.name for p in second.iterdir()} == expected_top
+    assert {p.name for p in (first / "assets").iterdir()} == expected_assets
+    assert {p.name for p in (second / "assets").iterdir()} == expected_assets
+    first_files = {p.relative_to(first).as_posix() for p in first.rglob("*") if p.is_file()}
+    second_files = {p.relative_to(second).as_posix() for p in second.rglob("*") if p.is_file()}
+    assert first_files == second_files
+    for rel in sorted(first_files):
+        assert (first / rel).read_bytes() == (second / rel).read_bytes(), rel
     document = Document((first / "index.html").read_text(encoding="utf-8"))
     assert len(document.ids) == len(set(document.ids))
     assert json.loads("".join(document.embedded)) == json.loads((first / "data.json").read_text())
     assert document.assets == ["styles.css", "app.js"]
     assert len(document.scripts) == 2
     assert document.scripts[1]["type"] == "application/json"
+    for link in document.links:
+        parsed = urlsplit(link)
+        if not parsed.scheme and not parsed.netloc and parsed.path:
+            assert (first / unquote(parsed.path)).is_file(), link
     assert not re.search(r"@import|https?://", (first / "styles.css").read_text())
     assert not re.search(r"\bfetch\s*\(|XMLHttpRequest|https?://", (first / "app.js").read_text())
     assert (first / "data.json").stat().st_size < 1_200_000
+    recorded_files = set()
     for line in (first / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split("  ")
+        recorded_files.add(name)
         assert hashlib.sha256((first / name).read_bytes()).hexdigest() == digest
+    assert recorded_files == (first_files - {"SHA256SUMS"})
 
 
 def test_embedded_json_cannot_terminate_the_script(monkeypatch, tmp_path):
