@@ -19,6 +19,8 @@ AUGUST_MANIFEST = "docs/evidence/four_engine_full_20260812/run_manifest.json"
 RESULTS = "docs/evidence/readme-results.json"
 BINDINGS = "config/browser_driver_bindings.json"
 ENGINES = ("chrome", "moli", "lightpanda", "obscura")
+STATIC_ASSETS = ("favicon.png", "lexmount-mark.png", "chrome.png", "moli.png",
+                 "lightpanda.png", "obscura.png", "kitesurf.png")
 SUMMARY_LIMIT = 128
 PREVIEW_LIMIT = 3
 
@@ -209,10 +211,16 @@ def build_site(out: Path, root: Path = ROOT) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     files = {"data.json": payload, "index.html": template.replace("@@EXPLORER_DATA@@", embedded)}
     files.update({name: (ASSETS / name).read_text(encoding="utf-8") for name in ("app.js", "styles.css")})
-    for name, content in files.items():
-        (out / name).write_bytes(content.encode("utf-8"))
-    checksums = "".join(f"{hashlib.sha256(content.encode('utf-8')).hexdigest()}  {name}\n"
-                        for name, content in sorted(files.items()))
+    emitted: dict[str, bytes] = {name: content.encode("utf-8") for name, content in files.items()}
+    asset_dir = ASSETS / "assets"
+    for asset_name in STATIC_ASSETS:
+        emitted[f"assets/{asset_name}"] = (asset_dir / asset_name).read_bytes()
+    for rel_path, raw in sorted(emitted.items()):
+        target = out / rel_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+    checksums = "".join(f"{hashlib.sha256(raw).hexdigest()}  {rel_path}\n"
+                        for rel_path, raw in sorted(emitted.items()))
     (out / "SHA256SUMS").write_bytes(checksums.encode("utf-8"))
     return data
 
