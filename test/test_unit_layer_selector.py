@@ -72,7 +72,7 @@ def test_current_manifest_layer_counts():
     assert len(unfiltered) == 1928
     assert {task.layer for task in unfiltered} == {"L1", "L2"}
     _suite, l3 = runner_run.expand_tasks(runner_run.DEFAULT_MANIFEST, requested_layers=["L3"])
-    assert (len({task.subset_id for task in l3}), len(l3)) == (4, 1099)
+    assert (len({task.subset_id for task in l3}), len(l3)) == (3, 719)
     # `list` is an inventory, so it still enumerates the withheld layer.
     _suite, listed = runner_run.expand_tasks(runner_run.DEFAULT_MANIFEST, for_list=True)
     assert len(listed) == 1928 + len(l3)

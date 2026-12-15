@@ -223,11 +223,8 @@ def test_replay_grade_requires_native_gold_and_server_request(tmp_path, monkeypa
 
 
 def test_checked_in_replay_specs_validate_and_are_recipes_only():
-    for path in (l3.ROOT / "tasks/L3/real_replay").glob("*.episode.json"):
-        spec = json.loads(path.read_text())
-        assert l3.validate_episode(spec, path) == []
-        assert spec["drivers"] == list(l3.DRIVERS) or spec["driver_skips"]
-        load_recipe(l3.ROOT / spec["env"]["archive"]["recipe"])
+    # Public L3 peels copyright-restricted real_replay episodes onto experiment/l3-private.
+    assert not list((l3.ROOT / "tasks/L3/real_replay").glob("*.episode.json"))
     assert not list((l3.ROOT / "fixtures/l3/real_replay").rglob("*.html"))
 
 

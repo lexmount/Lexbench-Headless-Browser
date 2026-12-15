@@ -151,11 +151,6 @@
       "default_selected": false,
       "subsets": [
         {
-          "subset_id": "l3.real_replay",
-          "chrome_gate": "required",
-          "task_glob": "tasks/L3/real_replay/*.episode.json"
-        },
-        {
           "subset_id": "l3.miniwob",
           "chrome_gate": "required",
           "task_glob": "tasks/L3/miniwob/*.episode.json"

@@ -278,12 +278,12 @@ def test_experimental_layer_is_opt_in_and_still_fully_runnable():
     assert len(default) == 1928
     _suite, explicit = run.expand_tasks(run.DEFAULT_MANIFEST, requested_layers=["L3"])
     assert {t.layer for t in explicit} == {"L3"}
-    assert (len({t.subset_id for t in explicit}), len(explicit)) == (4, 1099)
+    assert (len({t.subset_id for t in explicit}), len(explicit)) == (3, 719)
     # The frozen v4 configuration: 5 engines x 1,099 bindings x k=3.
     v4_engines = ["chrome", "moli", "lightpanda", "obscura", "kitesurf"]
-    assert run.expected_result_rows(explicit, 3, v4_engines) == 16485
+    assert run.expected_result_rows(explicit, 3, v4_engines) == 10785
     _suite, inventory = run.expand_tasks(run.DEFAULT_MANIFEST, for_list=True)
-    assert len(inventory) == 1928 + 1099
+    assert len(inventory) == 1928 + 719
     # A subset or task named directly stays selectable without `--layer`.
     _suite, by_subset = run.expand_tasks(run.DEFAULT_MANIFEST, requested_subsets=["l3.apps"])
     assert len(by_subset) == 163

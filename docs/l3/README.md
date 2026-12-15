@@ -1,5 +1,7 @@
 # L3: frozen interactive environments
 
+> **Public L3 (`experiment/l3`) vs. `L3-private` (`experiment/l3-private`):** This branch registers the **3 publicly reproducible, self-hosted L3 subsets** (`l3.apps`, `l3.miniwob`, `l3.webshop`: **216 episodes / 719 driver-bound tasks**, bringing the open suite with L1+L2 to **2,647 tasks**). Copyright-restricted frozen real-site replay (`L3-private` / `l3.real_replay`, 95 episodes / 380 tasks) is separated onto `experiment/l3-private`.
+
 L3 measures whether an **engine** can complete a deterministic interactive
 episode through a real agent-facing driver. The unit is a binary episode.
 There is no model, planner, or LLM judge in the execution or grading path.

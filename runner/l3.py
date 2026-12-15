@@ -21,7 +21,7 @@ from runner.scenario import DRIVER_REGISTRY
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "config/l3_episode.schema.json"
 DRIVERS = ("cdp_use", "agent_browser", "chrome_devtools_mcp", "playwright")
-SUBSETS = ("l3.real_replay", "l3.miniwob", "l3.webshop", "l3.apps")
+SUBSETS = ("l3.miniwob", "l3.webshop", "l3.apps")
 K = 3
 
 
@@ -53,7 +53,7 @@ def validate_registry(suite: dict[str, Any]) -> list[str]:
             continue
         ids = [s.get("subset_id") for s in subsets]
         if not all(isinstance(sid, str) for sid in ids) or len(ids) != len(SUBSETS) or set(ids) != set(SUBSETS):
-            errors.append("L3 must register all four subsets exactly once")
+            errors.append("L3 must register all three public subsets exactly once")
         for subset in subsets:
             sid = subset.get("subset_id", "")
             if subset.get("chrome_gate") != "required" or subset.get("enabled", True) is not True:
