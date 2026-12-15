@@ -1,0 +1,97 @@
+{
+  "attempts": 16485,
+  "bindings": 1099,
+  "by_lane": {
+    "L3-a": {
+      "chrome": {
+        "episodes": 719,
+        "gradable_episodes": 719,
+        "passed_3": 719,
+        "scored_episodes": 0,
+        "scored_passed_3": 0
+      },
+      "kitesurf": {
+        "episodes": 719,
+        "gradable_episodes": 715,
+        "passed_3": 123,
+        "scored_episodes": 715,
+        "scored_passed_3": 123
+      },
+      "lightpanda": {
+        "episodes": 719,
+        "gradable_episodes": 718,
+        "passed_3": 330,
+        "scored_episodes": 718,
+        "scored_passed_3": 330
+      },
+      "moli": {
+        "episodes": 719,
+        "gradable_episodes": 718,
+        "passed_3": 469,
+        "scored_episodes": 718,
+        "scored_passed_3": 469
+      },
+      "obscura": {
+        "episodes": 719,
+        "gradable_episodes": 716,
+        "passed_3": 182,
+        "scored_episodes": 716,
+        "scored_passed_3": 182
+      }
+    },
+    "L3-b": {
+      "chrome": {
+        "episodes": 380,
+        "gradable_episodes": 380,
+        "passed_3": 380,
+        "scored_episodes": 0,
+        "scored_passed_3": 0
+      },
+      "kitesurf": {
+        "episodes": 380,
+        "gradable_episodes": 0,
+        "passed_3": 0,
+        "scored_episodes": 0,
+        "scored_passed_3": 0
+      },
+      "lightpanda": {
+        "episodes": 380,
+        "gradable_episodes": 380,
+        "passed_3": 157,
+        "scored_episodes": 380,
+        "scored_passed_3": 157
+      },
+      "moli": {
+        "episodes": 380,
+        "gradable_episodes": 380,
+        "passed_3": 264,
+        "scored_episodes": 380,
+        "scored_passed_3": 264
+      },
+      "obscura": {
+        "episodes": 380,
+        "gradable_episodes": 0,
+        "passed_3": 0,
+        "scored_episodes": 0,
+        "scored_passed_3": 0
+      }
+    }
+  },
+  "chrome_qualified_episodes": 311,
+  "engine_sha256": {
+    "chrome": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+    "kitesurf": "2565f611eca5dea77d5173fc0709c897346172b3b19e9a94d60f7cb3be34f376",
+    "lightpanda": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+    "moli": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+    "obscura": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da"
+  },
+  "fixtures_sha256": "b4ab42c886f1bc81e6ebcb8aa257f7cac6eabeaa0bcee850a299edff8d96d668",
+  "input_sha256": {
+    "results.jsonl": "0f3f4128f52706fa38a0c77f8cbc7f7882d93755453acae58491ec1fa0e3c896",
+    "run_manifest.json": "0612e7ccb198ab5c78ca969854e8f08c97aff16f64ba07126005325c95a5d0cc"
+  },
+  "run": "l3_full_five_engine_v4",
+  "runner_sha256": "e229af91cc37e1cb84c270098a6d98dd30c6b4882d3cf9f6a8010552889b4c76",
+  "unique_chrome_websockets": 3297,
+  "unique_storage_roots": 16485
+}

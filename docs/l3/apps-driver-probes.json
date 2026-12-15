@@ -1,0 +1,1448 @@
+{
+  "k": 3,
+  "purpose": "Native-driver diagnostics with temporary bindings; not corpus qualification",
+  "runs": [
+    {
+      "engines": {
+        "chrome": {
+          "binary": "build_artifacts/chrome-for-testing/bin/chrome",
+          "cdp_port": 9224,
+          "expected_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+          "expected_sha256_12": "e357836ae85a",
+          "launch_profile_args": {
+            "browser_automation": [
+              "--enable-automation"
+            ]
+          },
+          "mode": "headless=new",
+          "role": "gold_baseline",
+          "sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+          "sha256_12": "e357836ae85a",
+          "version": "159.0.8154.59"
+        },
+        "lightpanda": {
+          "binary": "build_artifacts/lightpanda/zig-out/bin/lightpanda",
+          "cdp_port": 9223,
+          "expected_sha256": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+          "expected_sha256_12": "955491863b0e",
+          "role": "native_candidate",
+          "serve_args": [
+            "--load-resources",
+            "iframe",
+            "--load-resources",
+            "worker",
+            "--protocol",
+            "cdp",
+            "--protocol",
+            "webdriver"
+          ],
+          "sha256": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+          "sha256_12": "955491863b0e",
+          "version": "1.0.7"
+        },
+        "moli": {
+          "binary": "build_artifacts/moli/bin/moli",
+          "cdp_port": 9222,
+          "expected_sha256": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+          "expected_sha256_12": "f1acf19fba0f",
+          "launch_profile_args": {
+            "all_resources": [
+              "--resource"
+            ]
+          },
+          "layout_mode": "realtime",
+          "resource_fetch_policy": "task_scoped_launch_profile",
+          "role": "native_candidate",
+          "serve_args": [
+            "--realtime"
+          ],
+          "sha256": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+          "sha256_12": "f1acf19fba0f",
+          "version": "moli 1.1.31"
+        },
+        "obscura": {
+          "binary": "build_artifacts/obscura/bin/obscura",
+          "cdp_port": 9225,
+          "expected_sha256": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da",
+          "expected_sha256_12": "608541485891",
+          "file_access": false,
+          "network_policy": "loopback_fixture_only",
+          "persistent_storage": false,
+          "release_archive_sha256": "757e7b597ba5cdd53af9fc701e0a9b80f0a8d788f545d4f82ec9ad32db77f000",
+          "role": "native_candidate",
+          "serve_args": [
+            "--allow-private-network"
+          ],
+          "sha256": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da",
+          "sha256_12": "608541485891",
+          "stealth": false,
+          "upstream_commit": "1fccab2c1ecd0f7eadc16d7a520ba227f9e7f782",
+          "upstream_tag": "v0.2.4",
+          "version": "obscura 0.2.9"
+        }
+      },
+      "results": [
+        {
+          "attempt": 1,
+          "driver": "agent_browser",
+          "episode_id": "apps_calendar_reschedule_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "agent_browser",
+          "episode_id": "apps_calendar_reschedule_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "agent_browser",
+          "episode_id": "apps_calendar_reschedule_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "agent_browser",
+          "episode_id": "apps_forum_publish_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "agent_browser",
+          "episode_id": "apps_forum_publish_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "agent_browser",
+          "episode_id": "apps_forum_publish_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "agent_browser",
+          "episode_id": "apps_helpdesk_resolve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "agent_browser",
+          "episode_id": "apps_helpdesk_resolve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "agent_browser",
+          "episode_id": "apps_helpdesk_resolve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "agent_browser",
+          "episode_id": "apps_inventory_restock_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "agent_browser",
+          "episode_id": "apps_inventory_restock_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "agent_browser",
+          "episode_id": "apps_inventory_restock_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "agent_browser",
+          "episode_id": "apps_mail_reply_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "agent_browser",
+          "episode_id": "apps_mail_reply_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "agent_browser",
+          "episode_id": "apps_mail_reply_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "agent_browser",
+          "episode_id": "apps_shop_purchase_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "agent_browser",
+          "episode_id": "apps_shop_purchase_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "agent_browser",
+          "episode_id": "apps_shop_purchase_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "agent_browser",
+          "episode_id": "apps_travel_reserve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "agent_browser",
+          "episode_id": "apps_travel_reserve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "agent_browser",
+          "episode_id": "apps_travel_reserve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        }
+      ],
+      "run": "runs/l3_apps_other_drivers_probe_b",
+      "run_manifest_sha256": "2299c2413ba333d124dad8b1a7bb0444e943cbdd8a829cfd6f4782bd981c786c"
+    },
+    {
+      "engines": {
+        "chrome": {
+          "binary": "build_artifacts/chrome-for-testing/bin/chrome",
+          "cdp_port": 9224,
+          "expected_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+          "expected_sha256_12": "e357836ae85a",
+          "launch_profile_args": {
+            "browser_automation": [
+              "--enable-automation"
+            ]
+          },
+          "mode": "headless=new",
+          "role": "gold_baseline",
+          "sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+          "sha256_12": "e357836ae85a",
+          "version": "159.0.8154.59"
+        },
+        "lightpanda": {
+          "binary": "build_artifacts/lightpanda/zig-out/bin/lightpanda",
+          "cdp_port": 9223,
+          "expected_sha256": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+          "expected_sha256_12": "955491863b0e",
+          "role": "native_candidate",
+          "serve_args": [
+            "--load-resources",
+            "iframe",
+            "--load-resources",
+            "worker",
+            "--protocol",
+            "cdp",
+            "--protocol",
+            "webdriver"
+          ],
+          "sha256": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+          "sha256_12": "955491863b0e",
+          "version": "1.0.7"
+        },
+        "moli": {
+          "binary": "build_artifacts/moli/bin/moli",
+          "cdp_port": 9222,
+          "expected_sha256": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+          "expected_sha256_12": "f1acf19fba0f",
+          "launch_profile_args": {
+            "all_resources": [
+              "--resource"
+            ]
+          },
+          "layout_mode": "realtime",
+          "resource_fetch_policy": "task_scoped_launch_profile",
+          "role": "native_candidate",
+          "serve_args": [
+            "--realtime"
+          ],
+          "sha256": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+          "sha256_12": "f1acf19fba0f",
+          "version": "moli 1.1.31"
+        },
+        "obscura": {
+          "binary": "build_artifacts/obscura/bin/obscura",
+          "cdp_port": 9225,
+          "expected_sha256": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da",
+          "expected_sha256_12": "608541485891",
+          "file_access": false,
+          "network_policy": "loopback_fixture_only",
+          "persistent_storage": false,
+          "release_archive_sha256": "757e7b597ba5cdd53af9fc701e0a9b80f0a8d788f545d4f82ec9ad32db77f000",
+          "role": "native_candidate",
+          "serve_args": [
+            "--allow-private-network"
+          ],
+          "sha256": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da",
+          "sha256_12": "608541485891",
+          "stealth": false,
+          "upstream_commit": "1fccab2c1ecd0f7eadc16d7a520ba227f9e7f782",
+          "upstream_tag": "v0.2.4",
+          "version": "obscura 0.2.9"
+        }
+      },
+      "results": [
+        {
+          "attempt": 1,
+          "driver": "cdp_use",
+          "episode_id": "apps_calendar_reschedule_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "cdp_use",
+          "episode_id": "apps_calendar_reschedule_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "cdp_use",
+          "episode_id": "apps_calendar_reschedule_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "cdp_use",
+          "episode_id": "apps_forum_publish_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "TimeoutError",
+            "index": 12,
+            "op": "click"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "cdp_use",
+          "episode_id": "apps_forum_publish_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "TimeoutError",
+            "index": 12,
+            "op": "click"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "cdp_use",
+          "episode_id": "apps_forum_publish_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "TimeoutError",
+            "index": 12,
+            "op": "click"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "cdp_use",
+          "episode_id": "apps_helpdesk_resolve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "cdp_use",
+          "episode_id": "apps_helpdesk_resolve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "cdp_use",
+          "episode_id": "apps_helpdesk_resolve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "cdp_use",
+          "episode_id": "apps_inventory_restock_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "cdp_use",
+          "episode_id": "apps_inventory_restock_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "cdp_use",
+          "episode_id": "apps_inventory_restock_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "cdp_use",
+          "episode_id": "apps_mail_reply_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "cdp_use",
+          "episode_id": "apps_mail_reply_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "cdp_use",
+          "episode_id": "apps_mail_reply_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "cdp_use",
+          "episode_id": "apps_shop_purchase_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "Accessibility.getFullAXTree: {'code': -32602, 'message': 'Frame with the given frameId is not found.'}",
+            "index": 28,
+            "op": "wait_for"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "cdp_use",
+          "episode_id": "apps_shop_purchase_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "Accessibility.getFullAXTree: {'code': -32602, 'message': 'Frame with the given frameId is not found.'}",
+            "index": 28,
+            "op": "wait_for"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "cdp_use",
+          "episode_id": "apps_shop_purchase_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "Accessibility.getFullAXTree: {'code': -32602, 'message': 'Frame with the given frameId is not found.'}",
+            "index": 28,
+            "op": "wait_for"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "cdp_use",
+          "episode_id": "apps_travel_reserve_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "cdp_use",
+          "episode_id": "apps_travel_reserve_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "Accessibility.getFullAXTree: {'code': -32602, 'message': 'Frame with the given frameId is not found.'}",
+            "index": 30,
+            "op": "wait_for"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "cdp_use",
+          "episode_id": "apps_travel_reserve_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "Accessibility.getFullAXTree: {'code': -32602, 'message': 'Frame with the given frameId is not found.'}",
+            "index": 30,
+            "op": "wait_for"
+          },
+          "status": "fail"
+        }
+      ],
+      "run": "runs/l3_apps_latest_core_probes",
+      "run_manifest_sha256": "935acbfdea871de712d98636ecf71154528a639615a097d8dd83418a2e891e20"
+    },
+    {
+      "engines": {
+        "chrome": {
+          "binary": "build_artifacts/chrome-for-testing/bin/chrome",
+          "cdp_port": 9224,
+          "expected_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+          "expected_sha256_12": "e357836ae85a",
+          "launch_profile_args": {
+            "browser_automation": [
+              "--enable-automation"
+            ]
+          },
+          "mode": "headless=new",
+          "role": "gold_baseline",
+          "sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+          "sha256_12": "e357836ae85a",
+          "version": "159.0.8154.59"
+        },
+        "lightpanda": {
+          "binary": "build_artifacts/lightpanda/zig-out/bin/lightpanda",
+          "cdp_port": 9223,
+          "expected_sha256": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+          "expected_sha256_12": "955491863b0e",
+          "role": "native_candidate",
+          "serve_args": [
+            "--load-resources",
+            "iframe",
+            "--load-resources",
+            "worker",
+            "--protocol",
+            "cdp",
+            "--protocol",
+            "webdriver"
+          ],
+          "sha256": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+          "sha256_12": "955491863b0e",
+          "version": "1.0.7"
+        },
+        "moli": {
+          "binary": "build_artifacts/moli/bin/moli",
+          "cdp_port": 9222,
+          "expected_sha256": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+          "expected_sha256_12": "f1acf19fba0f",
+          "launch_profile_args": {
+            "all_resources": [
+              "--resource"
+            ]
+          },
+          "layout_mode": "realtime",
+          "resource_fetch_policy": "task_scoped_launch_profile",
+          "role": "native_candidate",
+          "serve_args": [
+            "--realtime"
+          ],
+          "sha256": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+          "sha256_12": "f1acf19fba0f",
+          "version": "moli 1.1.31"
+        },
+        "obscura": {
+          "binary": "build_artifacts/obscura/bin/obscura",
+          "cdp_port": 9225,
+          "expected_sha256": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da",
+          "expected_sha256_12": "608541485891",
+          "file_access": false,
+          "network_policy": "loopback_fixture_only",
+          "persistent_storage": false,
+          "release_archive_sha256": "757e7b597ba5cdd53af9fc701e0a9b80f0a8d788f545d4f82ec9ad32db77f000",
+          "role": "native_candidate",
+          "serve_args": [
+            "--allow-private-network"
+          ],
+          "sha256": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da",
+          "sha256_12": "608541485891",
+          "stealth": false,
+          "upstream_commit": "1fccab2c1ecd0f7eadc16d7a520ba227f9e7f782",
+          "upstream_tag": "v0.2.4",
+          "version": "obscura 0.2.9"
+        }
+      },
+      "results": [
+        {
+          "attempt": 1,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_calendar_meeting_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "fill"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_calendar_meeting_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "fill"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_calendar_meeting_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "fill"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_calendar_reschedule_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_calendar_reschedule_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_calendar_reschedule_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_forum_publish_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_forum_publish_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_forum_publish_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_helpdesk_resolve_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_helpdesk_resolve_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_helpdesk_resolve_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_inventory_restock_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_inventory_restock_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_inventory_restock_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 6,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_mail_compose_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 5,
+            "op": "click"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_mail_compose_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 5,
+            "op": "click"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_mail_compose_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 5,
+            "op": "click"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_mail_reply_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 13,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_mail_reply_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 13,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_mail_reply_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 13,
+            "op": "scroll"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_shop_purchase_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 19,
+            "op": "fill"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_shop_purchase_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 19,
+            "op": "fill"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_shop_purchase_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 19,
+            "op": "fill"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 1,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_travel_reserve_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 7,
+            "op": "fill"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_travel_reserve_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 7,
+            "op": "fill"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 3,
+          "driver": "chrome_devtools_mcp",
+          "episode_id": "apps_travel_reserve_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 7,
+            "op": "fill"
+          },
+          "status": "fail"
+        }
+      ],
+      "run": "runs/l3_apps_mcp_bounded_text_probes",
+      "run_manifest_sha256": "cbbb73c22d38ba16bae874f422581e724acaa641625cc6ee0a399741a33e9f08"
+    },
+    {
+      "engines": {
+        "chrome": {
+          "binary": "build_artifacts/chrome-for-testing/bin/chrome",
+          "cdp_port": 9224,
+          "expected_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+          "expected_sha256_12": "e357836ae85a",
+          "launch_profile_args": {
+            "browser_automation": [
+              "--enable-automation"
+            ]
+          },
+          "mode": "headless=new",
+          "role": "gold_baseline",
+          "sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+          "sha256_12": "e357836ae85a",
+          "version": "159.0.8154.59"
+        },
+        "lightpanda": {
+          "binary": "build_artifacts/lightpanda/zig-out/bin/lightpanda",
+          "cdp_port": 9223,
+          "expected_sha256": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+          "expected_sha256_12": "955491863b0e",
+          "role": "native_candidate",
+          "serve_args": [
+            "--load-resources",
+            "iframe",
+            "--load-resources",
+            "worker",
+            "--protocol",
+            "cdp",
+            "--protocol",
+            "webdriver"
+          ],
+          "sha256": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+          "sha256_12": "955491863b0e",
+          "version": "1.0.7"
+        },
+        "moli": {
+          "binary": "build_artifacts/moli/bin/moli",
+          "cdp_port": 9222,
+          "expected_sha256": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+          "expected_sha256_12": "f1acf19fba0f",
+          "launch_profile_args": {
+            "all_resources": [
+              "--resource"
+            ]
+          },
+          "layout_mode": "realtime",
+          "resource_fetch_policy": "task_scoped_launch_profile",
+          "role": "native_candidate",
+          "serve_args": [
+            "--realtime"
+          ],
+          "sha256": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+          "sha256_12": "f1acf19fba0f",
+          "version": "moli 1.1.31"
+        },
+        "obscura": {
+          "binary": "build_artifacts/obscura/bin/obscura",
+          "cdp_port": 9225,
+          "expected_sha256": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da",
+          "expected_sha256_12": "608541485891",
+          "file_access": false,
+          "network_policy": "loopback_fixture_only",
+          "persistent_storage": false,
+          "release_archive_sha256": "757e7b597ba5cdd53af9fc701e0a9b80f0a8d788f545d4f82ec9ad32db77f000",
+          "role": "native_candidate",
+          "serve_args": [
+            "--allow-private-network"
+          ],
+          "sha256": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da",
+          "sha256_12": "608541485891",
+          "stealth": false,
+          "upstream_commit": "1fccab2c1ecd0f7eadc16d7a520ba227f9e7f782",
+          "upstream_tag": "v0.2.4",
+          "version": "obscura 0.2.9"
+        }
+      },
+      "purpose": "Window-close CLI failure found by interrupted qualification; not passing gate evidence",
+      "results": [
+        {
+          "attempt": 1,
+          "driver": "agent_browser",
+          "episode_id": "apps_forum_moderate_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 26,
+            "op": "click"
+          },
+          "status": "fail"
+        },
+        {
+          "attempt": 2,
+          "driver": "agent_browser",
+          "episode_id": "apps_forum_moderate_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "agent_browser",
+          "episode_id": "apps_forum_moderate_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 1,
+          "driver": "agent_browser",
+          "episode_id": "apps_helpdesk_escalate_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 3,
+          "driver": "agent_browser",
+          "episode_id": "apps_helpdesk_escalate_01",
+          "failure": null,
+          "oracle_break": null,
+          "status": "pass"
+        },
+        {
+          "attempt": 2,
+          "driver": "agent_browser",
+          "episode_id": "apps_helpdesk_escalate_01",
+          "failure": {
+            "class": "cdp_semantic",
+            "detail": "episode server-state checks failed",
+            "kernel_workitem": false,
+            "origin": "l3_state"
+          },
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 27,
+            "op": "click"
+          },
+          "status": "fail"
+        }
+      ],
+      "run": "runs/l3_apps_review_final",
+      "run_manifest_sha256": "2fcd7ec271c67252ef5cff08bf5324cdcc14ee188a34e8681f011d6f9c03099d"
+    },
+    {
+      "affected_attempts": [
+        {
+          "artifact_dir": "runs/l3_phase_b_chrome_v6/artifacts/L3/l3.apps/l3_apps_shop_purchase_01__agent_browser/chrome/3",
+          "attempt": 3,
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 37,
+            "op": "wait_for"
+          },
+          "server_state_status": "pass",
+          "task_id": "l3_apps_shop_purchase_01__agent_browser"
+        },
+        {
+          "artifact_dir": "runs/l3_phase_b_chrome_v6/artifacts/L3/l3.apps/l3_apps_shop_purchase_04__agent_browser/chrome/3",
+          "attempt": 3,
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 37,
+            "op": "wait_for"
+          },
+          "server_state_status": "pass",
+          "task_id": "l3_apps_shop_purchase_04__agent_browser"
+        },
+        {
+          "artifact_dir": "runs/l3_phase_b_chrome_v6/artifacts/L3/l3.apps/l3_apps_shop_revise_01__agent_browser/chrome/2",
+          "attempt": 2,
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 41,
+            "op": "wait_for"
+          },
+          "server_state_status": "pass",
+          "task_id": "l3_apps_shop_revise_01__agent_browser"
+        },
+        {
+          "artifact_dir": "runs/l3_phase_b_chrome_v6/artifacts/L3/l3.apps/l3_apps_shop_revise_02__agent_browser/chrome/1",
+          "attempt": 1,
+          "oracle_break": {
+            "detail": "oracle step timeout",
+            "index": 41,
+            "op": "wait_for"
+          },
+          "server_state_status": "pass",
+          "task_id": "l3_apps_shop_revise_02__agent_browser"
+        }
+      ],
+      "binding_decision": "Skip agent_browser for all ten shop workflows sharing this lifecycle. Keep every episode and its Playwright/CDP bindings. Remove the ineffective universal frame-main command.",
+      "chrome_attempts": 3339,
+      "chrome_passed": 3339,
+      "driver": "agent_browser",
+      "driver_version": "0.31.1",
+      "engine": "chrome",
+      "kind": "integrated_native_snapshot_lifecycle",
+      "normal_gate_passed": true,
+      "observation": "Native snapshot after payment iframe removal times out; subsequent native close also hangs. Main-frame reselection succeeds before the same snapshot hangs. The two isolated 30-attempt pilots did not expose this recurrence.",
+      "purpose": "Native terminal-observation diagnostics; server-state grading is unchanged",
+      "run_id": "l3_phase_b_chrome_v6",
+      "source_tree_sha256": "72358626bec024da6088029df13eb6229941e36b0af6e75f70467643885b3158"
+    }
+  ],
+  "schema_version": 2,
+  "integration_rechecks": [
+    {
+      "run_dir": "runs/l3_apps_cdp_reprobe",
+      "purpose": "Integration native CDP binding diagnostic; partial bound-driver selection, not corpus qualification",
+      "scored": false,
+      "results_by_task": {
+        "l3_apps_forum_publish_01__cdp_use": {
+          "timeout": 3
+        },
+        "l3_apps_shop_purchase_01__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_reserve_01__cdp_use": {
+          "pass": 3
+        }
+      }
+    },
+    {
+      "run_dir": "runs/l3_apps_cdp_modes_reprobe",
+      "purpose": "Integration native CDP binding diagnostic; partial bound-driver selection, not corpus qualification",
+      "scored": false,
+      "results_by_task": {
+        "l3_apps_shop_revise_01__cdp_use": {
+          "fail": 3
+        },
+        "l3_apps_travel_change_01__cdp_use": {
+          "pass": 3
+        }
+      }
+    },
+    {
+      "run_dir": "runs/l3_apps_cdp_select_reprobe",
+      "purpose": "Integration native CDP binding diagnostic; partial bound-driver selection, not corpus qualification",
+      "scored": false,
+      "results_by_task": {
+        "l3_apps_shop_revise_01__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_change_01__cdp_use": {
+          "pass": 3
+        }
+      }
+    },
+    {
+      "run_dir": "runs/l3_apps_cdp_promoted_gate",
+      "purpose": "Integration native CDP binding diagnostic; partial bound-driver selection, not corpus qualification",
+      "scored": false,
+      "results_by_task": {
+        "l3_apps_shop_purchase_01__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_shop_purchase_02__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_shop_purchase_03__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_shop_purchase_04__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_shop_purchase_05__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_shop_revise_01__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_shop_revise_02__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_shop_revise_03__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_shop_revise_04__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_shop_revise_05__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_change_01__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_change_02__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_change_03__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_change_04__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_change_05__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_reserve_01__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_reserve_02__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_reserve_03__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_reserve_04__cdp_use": {
+          "pass": 3
+        },
+        "l3_apps_travel_reserve_05__cdp_use": {
+          "pass": 3
+        }
+      }
+    }
+  ]
+}

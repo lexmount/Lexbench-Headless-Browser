@@ -1,0 +1,303 @@
+{
+  "description": "Reschedule in Teamweek, case 2. Save and commit these business fields: {\"attendee\": \"planner2@example.test\", \"confirmed\": true, \"date\": \"2026-12-16\", \"duration\": 60, \"hour\": 11, \"id\": \"r42\", \"reminder\": \"15\", \"room\": \"cedar\", \"title\": \"Zone 2 planning\", \"video\": true}. [difficulty.long_horizon] [difficulty.dom_complexity] [difficulty.network_async] [difficulty.layout_dependence]",
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "driver_skips": {
+    "chrome_devtools_mcp": "Chrome 159 / chrome-devtools-mcp 1.6.0: Event results keyboard scrolling in apps_calendar_reschedule_01 (step 6) exceeds the step budget; all three pilot attempts time out. The pinned native UID/readiness/keyboard-scroll path needs support for this workflow. See docs/l3/apps-driver-probes.json."
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "playwright"
+  ],
+  "env": {
+    "kind": "fixture",
+    "seed": "apps-frozen-1729",
+    "url": "/fixtures/l3/apps/calendar/production/index.html"
+  },
+  "episode_id": "apps_calendar_reschedule_02",
+  "perf": {
+    "memory": false,
+    "step_latency": true,
+    "wall_time": true
+  },
+  "schema_version": 1,
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "name": "Dismiss onboarding",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Collapse workspace banner",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Live sync ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Search events",
+        "role": "searchbox"
+      },
+      "value": "Planning"
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results ready for Planning",
+        "role": "status"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results stable for Planning: 80 records",
+        "role": "status"
+      }
+    },
+    {
+      "amount": 2240,
+      "direction": "down",
+      "op": "scroll",
+      "target": {
+        "name": "Event results",
+        "role": "region"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Reschedule Planning event 042",
+        "role": "button"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Meeting title",
+        "role": "textbox"
+      },
+      "value": "Zone 2 planning"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Choose meeting date",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "December 16, 2026",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Meeting hour",
+        "role": "slider"
+      }
+    },
+    {
+      "key": "Home",
+      "op": "press",
+      "target": {
+        "name": "Meeting hour",
+        "role": "slider"
+      }
+    },
+    {
+      "key": "ArrowRight",
+      "op": "press",
+      "target": {
+        "name": "Meeting hour",
+        "role": "slider"
+      }
+    },
+    {
+      "key": "ArrowRight",
+      "op": "press",
+      "target": {
+        "name": "Meeting hour",
+        "role": "slider"
+      }
+    },
+    {
+      "key": "ArrowRight",
+      "op": "press",
+      "target": {
+        "name": "Meeting hour",
+        "role": "slider"
+      }
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Meeting duration",
+        "role": "combobox"
+      },
+      "value": "60 minutes"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Attendee email",
+        "role": "textbox"
+      },
+      "value": "planner2@example.test"
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Meeting room",
+        "role": "combobox"
+      },
+      "value": "Cedar"
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Reminder",
+        "role": "combobox"
+      },
+      "value": "15 minutes before"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Include video link",
+        "role": "checkbox"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Confirm attendee availability",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Save draft",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Draft saved",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Refresh workspace",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Workspace ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Review invitation",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Send invitation",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Send invitation",
+        "role": "dialog"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Confirm and commit",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Record committed",
+        "role": "status"
+      }
+    }
+  ],
+  "subset": "l3.apps",
+  "success": [
+    {
+      "collection": "events",
+      "kind": "record_exists",
+      "name": "server_commit_acknowledged",
+      "where": {
+        "action": "commit"
+      }
+    },
+    {
+      "collection": "submissions",
+      "kind": "record_exists",
+      "name": "server_validated_business_record",
+      "where": {
+        "app": "calendar",
+        "episode_id": "apps_calendar_reschedule_02",
+        "record": {
+          "attendee": "planner2@example.test",
+          "confirmed": true,
+          "date": "2026-12-16",
+          "duration": 60,
+          "hour": 11,
+          "id": "r42",
+          "reminder": "15",
+          "room": "cedar",
+          "title": "Zone 2 planning",
+          "video": true
+        },
+        "validated": true
+      }
+    },
+    {
+      "collection": "submissions",
+      "equals": 1,
+      "kind": "record_count",
+      "name": "exactly_one_commit",
+      "where": {}
+    }
+  ],
+  "timeouts": {
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000,
+    "step_ms": 10000
+  },
+  "title": "Teamweek: reschedule 02"
+}

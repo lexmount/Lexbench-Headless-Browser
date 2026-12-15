@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import base64
 import concurrent.futures
+import contextlib
 import datetime as dt
 import errno
 import glob
@@ -11,6 +12,7 @@ import http.server
 import json
 import os
 import pathlib
+import posixpath
 import re
 import secrets
 import select
@@ -27,12 +29,17 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
 
 if __package__:
     from runner import bindings as binding_catalog
     from runner import layout
+    from runner import l3 as episode_model
+    from runner import l3_report
+    from runner import l3_isolation
+    from runner.l3_fixture import EpisodeStore
     from runner import resources as resource_metrics
     from runner import semantics as semantic_model
     from runner.launch_profiles import DEFAULT_LAUNCH_PROFILE, LAUNCH_PROFILES
@@ -40,8 +47,13 @@ if __package__:
 else:
     # Keep the historical direct-script entry point (`python3 runner/run.py`)
     # working as well as the preferred module form (`python3 -m runner.run`).
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
     import bindings as binding_catalog
     import layout
+    import l3 as episode_model
+    import l3_report
+    import l3_isolation
+    from l3_fixture import EpisodeStore
     import resources as resource_metrics
     import semantics as semantic_model
     from launch_profiles import DEFAULT_LAUNCH_PROFILE, LAUNCH_PROFILES
@@ -79,12 +91,19 @@ FAILURE_CLASSES = {
 ARTIFACT_PROFILES = {
     "l1_standard": ["run.json", "cdp.jsonl", "grader.json", "stdout.log", "stderr.log"],
     "l2_standard": ["run.json", "cdp.jsonl", "grader.json", "stdout.log", "stderr.log"],
+    "l3_standard": ["run.json", "cdp.jsonl", "grader.json", "stdout.log", "stderr.log", "oracle.jsonl", "state.json"],
 }
 ENGINE_ORDER = ("chrome", "moli", "lightpanda", "obscura")
+# Engines a machine may opt into through its active engine set. They are
+# selectable with --engines and checked by doctor when the active set declares
+# them, but they are not part of the formal roster: ENGINE_ORDER (and with it
+# manifest validation, the browser catalog and score eligibility) is unchanged.
+EXTRA_ENGINES = ("kitesurf",)
+KNOWN_ENGINES = ENGINE_ORDER + EXTRA_ENGINES
 NATIVE_CANDIDATES = ("moli", "lightpanda", "obscura")
 GATE_POLICIES = {"required", "best_effort", "off"}
 TAG_NAMESPACES = {"version", "purpose", "coverage", "family"}
-VERSION_TAGS = {"version.v0_1", "version.v0_2", "version.v0_3", "version.v0_4"}
+VERSION_TAGS = {"version.v0_1", "version.v0_2", "version.v0_3", "version.v0_4", "version.v0_5"}
 # Retired feature spellings include merged duplicates and error-mode suffixes.
 # Error modes live in tags/checks, not in the feature name.
 RETIRED_FEATURES = {
@@ -248,6 +267,22 @@ ENGINE_DEFS = {
         # address class unless the narrow permission is explicit.
         "serve_args": ("--allow-private-network",),
     },
+    "kitesurf": {
+        # Local Kitesurf: the engine bundle on workerd, the runtime its Docker
+        # image uses. bin/kitesurf is a launcher that verifies the sha256 of
+        # workerd, the workerd config and the bundle manifest before exec, so
+        # pinning the launcher pins the whole tree.
+        "binary": REPO_ROOT / "build_artifacts/kitesurf/bin/kitesurf",
+        "version": "kitesurf 0.0.1+37751df86276 workerd 1.20261123.1",
+        "sha256": "2565f611eca5dea77d5173fc0709c897346172b3b19e9a94d60f7cb3be34f376",
+        "sha256_12": "2565f611eca5",
+        "upstream_commit": "37751df86276f428887c723b5a94dbd7b8dab8f7",
+        "cdp_port": 9226,
+        "role": "experimental_candidate",
+        "version_argv": ["{binary}", "--version"],
+        # Same narrow loopback permission as Obscura: fixtures are runner-owned.
+        "serve_args": ("--allow-private-network",),
+    },
 }
 ACTIVE_ENGINE_SET_PATH = pathlib.Path(
     os.environ.get("LEXBENCH_ENGINE_SET", REPO_ROOT / "build_artifacts/active-set.json")
@@ -255,7 +290,14 @@ ACTIVE_ENGINE_SET_PATH = pathlib.Path(
 ACTIVE_ENGINE_SET: dict[str, Any] = {}
 
 
-def apply_active_engine_set() -> None:
+def active_engine_set_root() -> pathlib.Path:
+    # An external checkout's immutable set uses paths relative to that
+    # checkout, not to the worktree running the benchmark.
+    return next((p.parent for p in ACTIVE_ENGINE_SET_PATH.absolute().parents
+                 if p.name == "build_artifacts"), REPO_ROOT)
+
+
+def apply_active_engine_set(*, l3: bool = False) -> None:
     """Overlay local, untracked engine identities for a deployed workbench.
 
     The repository defaults remain the historical evidence-run pins. A machine
@@ -279,12 +321,17 @@ def apply_active_engine_set() -> None:
     for engine, override in engines.items():
         if engine not in ENGINE_DEFS or not isinstance(override, dict):
             raise RuntimeError(f"invalid active engine override: {engine}")
-        for key in ("version", "sha256", "sha256_12", "cdp_port"):
+        for key in ("version", "sha256", "sha256_12", "cdp_port",
+                    "upstream_commit", "upstream_tag", "release_archive_sha256"):
             if key in override:
                 ENGINE_DEFS[engine][key] = override[key]
         if "binary" in override:
             path = pathlib.Path(str(override["binary"]))
-            ENGINE_DEFS[engine]["binary"] = path if path.is_absolute() else REPO_ROOT / path
+            root = active_engine_set_root() if l3 else REPO_ROOT
+            resolved = path if path.is_absolute() else root / path
+            if l3 and not path.is_absolute() and root != REPO_ROOT and not resolved.is_file():
+                raise RuntimeError(f"external L3 engine set {ACTIVE_ENGINE_SET_PATH}: binary {path} resolves to missing file {resolved}")
+            ENGINE_DEFS[engine]["binary"] = resolved
     ACTIVE_ENGINE_SET = payload
 
 
@@ -323,6 +370,7 @@ class ResolvedTask:
     artifact_profile: str
     task: dict[str, Any]
     semantic_capability: dict[str, Any] | None = None
+    bench_root: pathlib.Path | None = None
 
     def to_run_manifest(
         self,
@@ -355,6 +403,12 @@ class ResolvedTask:
         if self.layer == "L2" and semantic_capability:
             payload["evaluation_axis"] = "web_platform_workflow_semantic_correctness"
             payload["semantic_capability"] = semantic_capability
+        if self.layer == "L3":
+            payload["evaluation_axis"] = "frozen_interactive_environments"
+            spec = self.task["l3_episode"]
+            payload["l3"] = {"episode_id": spec["episode_id"], "driver": self.task["l3_driver"],
+                             "bound_drivers": spec["drivers"], "env": spec["env"], "k": episode_model.K,
+                             "perf": spec["perf"], "spec_sha256": self.sha256}
         return payload
 
 
@@ -386,6 +440,8 @@ class BrowserProcess:
     # attempt can be replayed with its actual predecessor rather than with the
     # global task order.
     prev_task_id: str | None = None
+    l3_storage: dict[str, Any] | None = None
+    l3_port_lease: Any = None
 
     @property
     def base_url(self) -> str:
@@ -704,12 +760,12 @@ def port_is_open(port: int) -> bool:
 
 def parse_engines(value: str) -> list[str]:
     engines = [item.strip() for item in value.split(",") if item.strip()]
-    bad = [item for item in engines if item not in ENGINE_ORDER]
+    bad = [item for item in engines if item not in KNOWN_ENGINES]
     if bad:
-        raise BenchError(f"unknown engine(s): {', '.join(bad)}; expected {', '.join(ENGINE_ORDER)}")
+        raise BenchError(f"unknown engine(s): {', '.join(bad)}; expected {', '.join(KNOWN_ENGINES)}")
     seen: set[str] = set()
     ordered: list[str] = []
-    for engine in ENGINE_ORDER:
+    for engine in KNOWN_ENGINES:
         if engine in engines and engine not in seen:
             ordered.append(engine)
             seen.add(engine)
@@ -801,6 +857,10 @@ def subset_index(suite: dict[str, Any]) -> dict[str, dict[str, Any]]:
             item["_layer_id"] = layer_id
             # Manifest semantics are opt-out: omitted `enabled` means enabled.
             item["_layer_enabled"] = layer.get("enabled", True) is not False
+            # An enabled layer may still be withheld from the default selection:
+            # `default_selected: false` keeps it runnable only when a caller asks
+            # for it by name (`--layer`/`--subset`/`--task`). Omitted means in.
+            item["_layer_default_selected"] = layer.get("default_selected", True) is not False
             item["_layer_name"] = layer.get("name")
             result[subset_id] = item
     return result
@@ -829,7 +889,19 @@ def selected_subset_ids(
     elif requested_tasks:
         subset_ids = list(index.keys())
     else:
-        subset_ids = [sid for sid, subset in index.items() if subset.get("_layer_enabled") and subset.get("enabled", True)]
+        enabled = [
+            sid
+            for sid, subset in index.items()
+            if subset.get("_layer_enabled") and subset.get("enabled", True)
+        ]
+        # A layer marked `default_selected: false` is experimental: it stays out
+        # of the default selection, so the published commands keep resolving the
+        # task set they were written for, but naming it with `--layer` still
+        # selects it. `for_list` enumerates it too, because `list` is inventory.
+        if requested_layers or for_list:
+            subset_ids = enabled
+        else:
+            subset_ids = [sid for sid in enabled if index[sid].get("_layer_default_selected")]
     if requested_layers:
         wanted = set(requested_layers)
         subset_ids = [sid for sid in subset_ids if index[sid].get("_layer_id") in wanted]
@@ -845,7 +917,7 @@ def task_paths_for_subset(bench_root: pathlib.Path, subset: dict[str, Any]) -> l
     return [pathlib.Path(p).resolve() for p in sorted(glob.glob(str(bench_root / pattern)))]
 
 
-def task_to_resolved(path: pathlib.Path, task: dict[str, Any], subset: dict[str, Any]) -> ResolvedTask:
+def task_to_resolved(path: pathlib.Path, task: dict[str, Any], subset: dict[str, Any], bench_root: pathlib.Path | None = None) -> ResolvedTask:
     return ResolvedTask(
         layer=str(task.get("layer", "")),
         subset_id=str(task.get("subset_id", "")),
@@ -865,7 +937,14 @@ def task_to_resolved(path: pathlib.Path, task: dict[str, Any], subset: dict[str,
         launch_profile=str(task.get("launch_profile", DEFAULT_LAUNCH_PROFILE)),
         artifact_profile=str(task.get("artifact_profile", "")),
         task=task,
+        bench_root=bench_root if task.get("layer") == "L3" else None,
     )
+
+
+def task_variants(path: pathlib.Path, subset: dict[str, Any], root: pathlib.Path) -> list[dict[str, Any]]:
+    if subset.get("_layer_id") == "L3":
+        return episode_model.expand_episode(episode_model.load_episode(path, subset["subset_id"], root))
+    return [load_json(path)]
 
 
 def expand_tasks(
@@ -888,13 +967,14 @@ def expand_tasks(
         subset = index[subset_id]
         for path in task_paths_for_subset(bench_root, subset):
             try:
-                task = load_json(path)
+                variants = task_variants(path, subset, bench_root)
             except Exception as exc:
                 errors.append(f"{path}: cannot parse task JSON: {exc}")
                 continue
-            if requested_tasks and task.get("task_id") not in requested_tasks:
-                continue
-            resolved.append(task_to_resolved(path, task, subset))
+            for task in variants:
+                if requested_tasks and task.get("task_id") not in requested_tasks:
+                    continue
+                resolved.append(task_to_resolved(path, task, subset, bench_root))
 
     if requested_tasks:
         found = {task.task_id for task in resolved}
@@ -922,11 +1002,12 @@ def expand_tasks(
         raise BenchError("\n".join(errors))
 
     deduped: list[ResolvedTask] = []
-    seen: set[pathlib.Path] = set()
+    seen: set[tuple[pathlib.Path, str]] = set()
     for task in resolved:
-        if task.path not in seen:
+        identity = (task.path, task.task_id if task.layer == "L3" else "")
+        if identity not in seen:
             deduped.append(task)
-            seen.add(task.path)
+            seen.add(identity)
     if any(task.layer == "L2" for task in deduped):
         _semantic_path, _semantic_map, semantic_index = semantic_task_index(
             manifest_path, suite
@@ -1685,7 +1766,7 @@ def resolve_unavailable_runtime_bindings(
         CATALOG_DRIVER_BY_TASK_KIND[kind]
         for task in tasks
         for kind in [str(task.driver.get("kind") or "")]
-        if kind in CATALOG_DRIVER_BY_TASK_KIND
+        if getattr(task, "layer", None) != "L3" and kind in CATALOG_DRIVER_BY_TASK_KIND
     }
     if not driver_ids:
         return {}
@@ -1839,7 +1920,13 @@ def validate_framework_scene_url(rel_path: str, scene: dict[str, Any]) -> list[s
     return []
 
 
-def validate_task(task: ResolvedTask, subset: dict[str, Any]) -> list[str]:
+def validate_task(task: ResolvedTask, subset: dict[str, Any], bench_root: pathlib.Path = BENCH_ROOT) -> list[str]:
+    if task.layer == "L3":
+        # These tasks are pure expansions of schema-validated episode files.
+        errors = episode_model.validate_episode(task.task.get("l3_episode"), task.path, bench_root)
+        if task.chrome_gate != "required" or subset.get("chrome_gate") != "required":
+            errors.append(f"{task.rel_path}: L3 requires chrome_gate required")
+        return errors
     errors: list[str] = []
     task_obj = task.task
     errors.extend(validate_task_host_paths(task.rel_path, task_obj))
@@ -1978,6 +2065,8 @@ def validate_manifest(
     requested_subsets: list[str] | None = None,
     requested_tasks: list[str] | None = None,
     requested_layers: list[str] | None = None,
+    *,
+    default_run_selection: bool = False,
 ) -> tuple[dict[str, Any], list[ResolvedTask], list[str]]:
     errors: list[str] = []
     try:
@@ -1994,7 +2083,7 @@ def validate_manifest(
     # MINOR: additive, existing subsets unchanged. PATCH: descriptions and other
     # non-executable metadata. See docs/RESULTS.md.
     bench_version = suite.get("bench_version")
-    if "bench_version" in suite and not re.fullmatch(r"\d+\.\d+\.\d+", str(bench_version)):
+    if "bench_version" in suite and not (re.fullmatch(r"\d+\.\d+\.\d+", str(bench_version)) or bench_version == "0.5.0-exp"):
         errors.append(
             f"{manifest_path}: bench_version must be MAJOR.MINOR.PATCH, got `{bench_version}`"
         )
@@ -2017,7 +2106,22 @@ def validate_manifest(
                     f"{manifest_path}: engines.{engine}.role must be `{expected_role}`"
                 )
 
-    index = subset_index(suite)
+    registry_errors = episode_model.validate_registry(suite)
+    errors.extend(registry_errors)
+    validation_suite = suite
+    if registry_errors:
+        # A broken L3 registry must not suppress legacy task diagnostics.
+        validation_suite = {**suite, "layers": [
+            {**layer, "subsets": [sub for sub in (layer.get("subsets") or [])
+                                  if isinstance(sub, dict) and isinstance(sub.get("subset_id"), str)]}
+            if layer.get("layer_id") == "L3" else layer
+            for layer in suite.get("layers", []) if isinstance(layer, dict)
+        ]}
+    index = subset_index(validation_suite)
+    errors.extend(episode_model.episode_identity_errors([
+        path for subset in index.values() if subset.get("_layer_id") == "L3" and not registry_errors
+        for path in task_paths_for_subset(manifest_path.parent, subset)
+    ]))
     for layer in suite.get("layers", []) if isinstance(suite.get("layers"), list) else []:
         if "score_policy" in layer:
             errors.append(f"{manifest_path}: obsolete field `score_policy` is not allowed")
@@ -2026,9 +2130,12 @@ def validate_manifest(
                 sid = subset.get("subset_id", "<unknown>")
                 errors.append(f"{manifest_path}: subset `{sid}` uses obsolete field `status`")
     try:
-        subset_ids = selected_subset_ids(suite, requested_subsets, requested_tasks, requested_layers)
+        subset_ids = selected_subset_ids(
+            validation_suite, requested_subsets, requested_tasks, requested_layers,
+            for_list=not default_run_selection,
+        )
     except BenchError as exc:
-        return suite, [], [str(exc)]
+        return suite, [], errors + [str(exc)]
 
     resolved: list[ResolvedTask] = []
     for subset_id in subset_ids:
@@ -2036,19 +2143,25 @@ def validate_manifest(
         if not subset:
             errors.append(f"{manifest_path}: unknown subset `{subset_id}`")
             continue
+        if subset.get("_layer_id") == "L3" and registry_errors:
+            continue
         if subset.get("chrome_gate", "off") not in GATE_POLICIES:
             errors.append(f"{manifest_path}: subset `{subset_id}` has invalid chrome_gate `{subset.get('chrome_gate')}`")
+        if subset.get("_layer_id") == "L3" and (subset_id not in episode_model.SUBSETS or subset.get("chrome_gate") != "required"):
+            errors.append(f"{manifest_path}: L3 subsets must use a registered id and chrome_gate required")
         paths = task_paths_for_subset(manifest_path.parent, subset)
         if not paths and not subset.get("allow_empty"):
             errors.append(f"{manifest_path}: enabled subset `{subset_id}` expands to no tasks")
         for path in paths:
             try:
-                task_obj = load_json(path)
-                task = task_to_resolved(path, task_obj, subset)
-                if requested_tasks and task.task_id not in requested_tasks:
-                    continue
-                resolved.append(task)
-                errors.extend(validate_task(task, subset))
+                for task_obj in task_variants(path, subset, manifest_path.parent):
+                    task = task_to_resolved(path, task_obj, subset, manifest_path.parent)
+                    if requested_tasks and task.task_id not in requested_tasks:
+                        continue
+                    if task.layer == "L3" and any(t.task_id == task.task_id for t in resolved):
+                        errors.append(f"{path}: duplicate L3 task id `{task.task_id}`")
+                    resolved.append(task)
+                    errors.extend(validate_task(task, subset, manifest_path.parent))
             except Exception as exc:
                 errors.append(f"{path}: cannot validate task: {exc}")
 
@@ -2061,7 +2174,7 @@ def validate_manifest(
         semantic_map_path, semantic_map = None, None
     if semantic_map_path is not None and semantic_map is not None:
         l2_task_objects, l2_load_errors = all_layer_task_objects(
-            manifest_path, suite, "L2"
+            manifest_path, validation_suite, "L2"
         )
         errors.extend(l2_load_errors)
         errors.extend(
@@ -2097,6 +2210,8 @@ def validate_manifest(
 
 
 def resolve_gate_policy(task: ResolvedTask, cli_policy: str | None, suite: dict[str, Any]) -> str:
+    if task.layer == "L3":
+        return "required"
     policy = cli_policy or task.chrome_gate or task.subset_chrome_gate or suite.get("chrome_gate") or "off"
     if policy not in GATE_POLICIES:
         raise BenchError(f"{task.task_id}: invalid Chrome baseline policy `{policy}`")
@@ -2122,6 +2237,8 @@ def score_eligible_for_run(
     # for reusing the already-stable Chrome evidence without rerunning Chrome.
     selected_set = set(selected_engines)
     complete = selected_set == set(ENGINE_ORDER)
+    if tasks and all(task.layer == "L3" for task in tasks) and score_mode == "independent":
+        complete = set(ENGINE_ORDER) <= selected_set <= set(KNOWN_ENGINES)
     if (
         tasks
         and score_mode != "independent"
@@ -2167,7 +2284,11 @@ def visible_len(text: str) -> int:
 
 
 def expected_result_rows(tasks: list[ResolvedTask], k_runs: int, selected_engines: list[str]) -> int:
-    return len(tasks) * max(0, int(k_runs)) * len(selected_engines)
+    return sum(attempt_count(task, k_runs) for task in tasks) * len(selected_engines)
+
+
+def attempt_count(task: ResolvedTask, k_runs: int) -> int:
+    return episode_model.K if task.layer == "L3" else max(0, int(k_runs))
 
 
 def gate_policy_counts(tasks: list[ResolvedTask], cli_policy: str | None, suite: dict[str, Any]) -> dict[str, int]:
@@ -2180,7 +2301,9 @@ def gate_policy_counts(tasks: list[ResolvedTask], cli_policy: str | None, suite:
 
 def enabled_task_count(manifest_path: pathlib.Path) -> int | None:
     try:
-        _, all_tasks = expand_tasks(manifest_path, for_list=True)
+        # The run log's `enabled=` denominator is the default selection, which
+        # excludes a `default_selected: false` layer, not the full inventory.
+        _, all_tasks = expand_tasks(manifest_path)
     except Exception:
         return None
     return len(all_tasks)
@@ -2213,7 +2336,7 @@ def run_manifest_payload(
             sha256=semantic_model.sha256_file(semantic_map_path),
         )
     engines: dict[str, Any] = {}
-    for engine in ENGINE_ORDER:
+    for engine in ENGINE_ORDER + tuple(e for e in EXTRA_ENGINES if e in selected_engines):
         meta = ENGINE_DEFS[engine]
         binary = pathlib.Path(meta["binary"])
         actual_sha256 = sha256_file(binary) if binary.exists() else None
@@ -2254,6 +2377,8 @@ def run_manifest_payload(
                     "file_access": False,
                 }
             )
+        if "upstream_commit" in ACTIVE_ENGINE_SET.get("engines", {}).get(engine, {}):
+            item["upstream_commit"] = meta["upstream_commit"]
         engines[engine] = item
 
     chrome_baseline_policy = {
@@ -2273,6 +2398,19 @@ def run_manifest_payload(
     return {
         "run_id": run_id,
         "started_at": now_iso(),
+        **({"l3_policy": {"k": episode_model.K, "chrome_gate": "required", "no_llm": True,
+                           "attempt_isolation": "fresh_engine_process_and_storage",
+                           "engine_processes_per_l3_worker": 1,
+                           "port_ownership": "exclusive_os_file_lease; Linux listener inode belongs to engine process tree",
+                           "profiles": {engine: l3_isolation.policy(engine) for engine in selected_engines},
+                           "attempt_order": getattr(args, "l3_order", "source"),
+                           "debug": bool(getattr(args, "debug", False)),
+                           "data": [{"episode_id": t.task["l3_episode"]["episode_id"],
+                                     **episode_model.data_status(t.task["l3_episode"], manifest_path.parent)} for t in tasks
+                                    if t.layer == "L3" and "data" in t.task["l3_episode"]["env"]],
+                           "archives": [episode_model.archive_status(t.task["l3_episode"], manifest_path.parent) for t in tasks
+                                        if t.layer == "L3" and t.task["l3_episode"]["env"]["kind"] == "replay_archive"]}}
+           if any(t.layer == "L3" for t in tasks) else {}),
         "argv": [sanitize_launch_part(part) for part in sys.argv],
         "bench_id": suite.get("bench_id"),
         "bench_version": suite.get("bench_version"),
@@ -2284,7 +2422,9 @@ def run_manifest_payload(
         "selected_layers": sorted({task.layer for task in tasks}),
         "enabled_subsets": sorted({task.subset_id for task in tasks}),
         "score_mode": getattr(args, "score_mode", "baseline_checked") or "baseline_checked",
-        "scored_engines": list(scored_engines(getattr(args, "score_mode", "baseline_checked") or "baseline_checked")),
+        "scored_engines": ([engine for engine in selected_engines if engine != "chrome"]
+                           if tasks and all(task.layer == "L3" for task in tasks)
+                           else list(scored_engines(getattr(args, "score_mode", "baseline_checked") or "baseline_checked"))),
         "chrome_baseline_policy": chrome_baseline_policy,
         # Legacy schema key retained for older tooling and existing artifacts.
         "chrome_gate_policy": chrome_baseline_policy,
@@ -2352,7 +2492,7 @@ def run_manifest_payload(
             "node": node_version(),
             "harness_pins": harness_pins_summary(),
             "source": runner_source_provenance(),
-            "fixtures": fixtures_provenance(),
+            "fixtures": fixtures_provenance({task.layer for task in tasks}),
             "compiled_adapters": compiled_adapter_provenance(),
             "jobs": max(1, int(getattr(args, "jobs", 1) or 1)),
             "browser_reuse": "per_worker_process_per_engine" if int(getattr(args, "jobs", 1) or 1) > 1 else "per_run_process_per_engine",
@@ -2417,14 +2557,36 @@ def runner_source_provenance() -> dict[str, Any]:
     }
 
 
-def fixtures_provenance() -> dict[str, Any]:
-    """Hash the fixture tree so a run proves which fixture bytes it served."""
+# Fixture roots that only one layer can ever serve. A run that selects no task
+# from such a layer serves none of those bytes, so they stay out of its digest:
+# adding a layer's fixtures must not move another layer's report fingerprint.
+LAYER_FIXTURE_ROOTS = {"L3": "fixtures/l3"}
+
+
+def fixtures_provenance(layers: Iterable[str] | None = None) -> dict[str, Any]:
+    """Hash the fixture tree so a run proves which fixture bytes it served.
+
+    `layers` is the set of layers a run selected. A layer-exclusive fixture root
+    is hashed only when that layer is present; `None` hashes the whole tree.
+    No scope key is recorded because an unscoped digest and a digest whose
+    exclusions are all absent from disk are the same value, and `file_count`
+    already distinguishes the scopes.
+    """
+    selected = None if layers is None else {str(layer) for layer in layers}
+    excluded = tuple(
+        root
+        for layer, root in sorted(LAYER_FIXTURE_ROOTS.items())
+        if selected is not None and layer not in selected
+    )
     digest = hashlib.sha256()
     count = 0
     for path in sorted((BENCH_ROOT / "fixtures").rglob("*")):
-        if not path.is_file():
+        if not path.is_file() or "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}:
             continue
-        digest.update(path.relative_to(BENCH_ROOT).as_posix().encode("utf-8"))
+        relative = path.relative_to(BENCH_ROOT).as_posix()
+        if any(relative == root or relative.startswith(root + "/") for root in excluded):
+            continue
+        digest.update(relative.encode("utf-8"))
         digest.update(b"\0")
         digest.update(sha256_file(path).encode("ascii"))
         digest.update(b"\n")
@@ -2576,6 +2738,7 @@ def chrome_launch_command(
     port: int,
     profile_dir: pathlib.Path,
     launch_profile: str = DEFAULT_LAUNCH_PROFILE,
+    replay_proxy: tuple[str, ...] | None = None,
 ) -> list[str]:
     """Build Chrome's pinned launch command, including task-scoped flags."""
     return [
@@ -2583,7 +2746,10 @@ def chrome_launch_command(
         "--headless=new",
         "--no-sandbox",
         "--disable-gpu",
-        "--no-proxy-server",
+        *([f"--proxy-server={replay_proxy[0]}",
+           "--proxy-bypass-list=127.0.0.1;localhost",
+           f"--ignore-certificate-errors-spki-list={replay_proxy[1]}",
+           "--window-size=1280,987"] if replay_proxy else ["--no-proxy-server"]),
         f"--user-data-dir={profile_dir}",
         "--no-first-run",
         "--no-default-browser-check",
@@ -2619,6 +2785,8 @@ class BrowserManager:
         self._last_task: dict[str, str] = {}
         self._lock = threading.RLock()
         self._closed = False
+        self._isolate_next_launch = False
+        self.replay_proxy: tuple[str, ...] | None = None
 
     def note_task(self, engine: str, task_id: str) -> str | None:
         """Record this worker's task order per engine, returning the predecessor."""
@@ -2631,11 +2799,40 @@ class BrowserManager:
         self,
         engine: str,
         launch_profile: str = DEFAULT_LAUNCH_PROFILE,
+        *,
+        fresh: bool = False,
+        replay_proxy: tuple[str, ...] | None = None,
     ) -> BrowserProcess:
         with self._lock:
             if self._closed:
                 raise BenchError("browser manager is closed")
-            return self._launch_locked(engine, launch_profile)
+            if fresh or replay_proxy != self.replay_proxy:
+                # L3 workers keep only the current attempt's engine alive.
+                # Idle pages from other engines must not compete with it.
+                for browser in list(self.processes.values()):
+                    self._kill_process(browser.process)
+                    if browser.cgroup is not None:
+                        browser.cgroup.cleanup()
+                    self._release_l3_storage(browser)
+                self.processes.clear()
+            self.replay_proxy = replay_proxy
+            self._isolate_next_launch = fresh
+            try:
+                return self._launch_locked(engine, launch_profile)
+            finally:
+                self._isolate_next_launch = False
+
+    def _release_l3_storage(self, browser: BrowserProcess) -> None:
+        lease = getattr(browser, "l3_port_lease", None)
+        if lease is not None:
+            lease.close()
+            browser.l3_port_lease = None
+        receipt = getattr(browser, "l3_storage", None)
+        if receipt:
+            root = pathlib.Path(receipt["root"])
+            shutil.rmtree(root, ignore_errors=True)
+            if root in self._profile_dirs:
+                self._profile_dirs.remove(root)
 
     def _launch_locked(self, engine: str, launch_profile: str) -> BrowserProcess:
         desired_serve_args = engine_serve_args(engine, launch_profile)
@@ -2662,6 +2859,7 @@ class BrowserManager:
                     pass
             if browser.cgroup is not None:
                 browser.cgroup.cleanup()
+            self._release_l3_storage(browser)
             del self.processes[engine]
         meta = ENGINE_DEFS[engine]
         binary = pathlib.Path(meta["binary"])
@@ -2671,9 +2869,21 @@ class BrowserManager:
         last_error: Exception | None = None
         for _ in range(attempts):
             port = find_free_port() if self.dynamic_ports else int(meta["cdp_port"])
+            lease = None
             try:
-                return self._launch_on_port(engine, binary, port, launch_profile)
-            except BenchError as exc:
+                if self._isolate_next_launch:
+                    try:
+                        lease = l3_isolation.acquire_port(port)
+                    except OSError as exc:
+                        raise BenchError(f"{engine}: port {port} is already in use (exclusive L3 lease)") from exc
+                browser = self._launch_on_port(engine, binary, port, launch_profile)
+                browser.l3_port_lease = lease
+                return browser
+            except BaseException as exc:
+                if lease is not None:
+                    lease.close()
+                if not isinstance(exc, BenchError):
+                    raise
                 last_error = exc
                 if "already in use" not in str(exc):
                     raise
@@ -2689,22 +2899,41 @@ class BrowserManager:
         if port_is_open(port):
             raise BenchError(f"{engine}: port {port} is already in use")
         serve_args = engine_serve_args(engine, launch_profile)
+        isolation_root = None
+        storage_receipt = None
+        env = subprocess_env()
+        extra_args = []
+        if self._isolate_next_launch:
+            isolation_root = pathlib.Path(tempfile.mkdtemp(prefix=f"abb-l3-{engine}-{port}-"))
+            self._profile_dirs.append(isolation_root)
+            extra_args, storage_receipt = l3_isolation.configure(engine, isolation_root, env)
         if engine == "chrome":
-            profile_dir = pathlib.Path(tempfile.mkdtemp(prefix=f"abb-chrome-{port}-"))
-            self._profile_dirs.append(profile_dir)
+            profile_dir = isolation_root / "profile" if isolation_root else pathlib.Path(tempfile.mkdtemp(prefix=f"abb-chrome-{port}-"))
+            if isolation_root is None:
+                self._profile_dirs.append(profile_dir)
             cmd = chrome_launch_command(
-                binary, port, profile_dir, launch_profile
+                binary, port, profile_dir, launch_profile, self.replay_proxy
             )
         else:
-            cmd = serve_engine_launch_command(engine, binary, port, launch_profile)
+            cmd = serve_engine_launch_command(engine, binary, port, launch_profile) + extra_args
+            if self.replay_proxy and engine in {"moli", "lightpanda"}:
+                cmd += ["--http-proxy", self.replay_proxy[0], "--ca-cert", self.replay_proxy[2],
+                        "--insecure-disable-tls-host-verification"]
+        if self.replay_proxy:
+            # Explicit offline routing must win over ambient proxy bypasses.
+            for name in list(env):
+                if name.upper() in {"NO_PROXY", "HTTP_NO_PROXY", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "WS_PROXY", "WSS_PROXY"}:
+                    del env[name]
 
         # Browser output goes to spool files: PIPE would deadlock the engine
         # once the 64 KiB pipe buffer fills (nobody drains it during a run).
-        log_dir = pathlib.Path(tempfile.mkdtemp(prefix=f"abb-{engine}-log-"))
-        self._profile_dirs.append(log_dir)
+        log_dir = isolation_root / "logs" if isolation_root else pathlib.Path(tempfile.mkdtemp(prefix=f"abb-{engine}-log-"))
+        if isolation_root:
+            log_dir.mkdir()
+        else:
+            self._profile_dirs.append(log_dir)
         stdout_file = (log_dir / "stdout.log").open("w", encoding="utf-8")
         stderr_file = (log_dir / "stderr.log").open("w", encoding="utf-8")
-        env = subprocess_env()
         if engine == "chrome":
             # A hung session DBus makes Chrome's first navigation block on its
             # 25s DBus call timeout (observed on this host). Point both buses
@@ -2732,6 +2961,7 @@ class BrowserManager:
             text=True,
             start_new_session=True,
             env=env,
+            **({"cwd": str(isolation_root)} if isolation_root else {}),
         )
         stdout_file.close()
         stderr_file.close()
@@ -2743,13 +2973,23 @@ class BrowserManager:
             cold_sampler = resource_metrics.EngineProcessSampler(
                 proc.pid,
                 cgroup,
-                min(50, self.resource_runtime.sample_interval_ms),
+                # Fresh L3 launches occur on every attempt. Honor the selected
+                # cadence; an implicit 20 Hz sampler would dominate launch work
+                # across dozens of concurrent workers. Legacy startup stays 50ms.
+                (self.resource_runtime.sample_interval_ms if self._isolate_next_launch
+                 else min(50, self.resource_runtime.sample_interval_ms)),
                 reset_memory_peak=False,
                 cgroup_cpu_baseline=cgroup_cpu_baseline,
             )
             cold_sampler.start()
         try:
             version_info = wait_for_json_version(port, proc, stderr_path=log_dir / "stderr.log")
+            if storage_receipt is not None:
+                owned = l3_isolation.owns_listener(proc.pid, port)
+                if owned is False:
+                    raise BenchError(f"{engine}: port {port} is already in use by another process; endpoint ownership mismatch")
+                storage_receipt["port_ownership"] = "linux_socket_inode" if owned else "exclusive_os_file_lease"
+                storage_receipt["exclusive_port_lease"] = True
             if cgroup is not None:
                 # Children forked before the root was migrated are caught here;
                 # future descendants inherit the engine cgroup.
@@ -2773,6 +3013,9 @@ class BrowserManager:
             self._kill_process(proc)
             if cgroup is not None:
                 cgroup.cleanup()
+            if isolation_root is not None:
+                shutil.rmtree(isolation_root, ignore_errors=True)
+                self._profile_dirs.remove(isolation_root)
             raise
         self._generations[engine] = self._generations.get(engine, 0) + 1
         # The predecessor is only useful as same-process context. Carrying it
@@ -2791,6 +3034,7 @@ class BrowserManager:
             cgroup_error=cgroup_error,
             worker_slot=self.worker_slot,
             generation=self._generations[engine],
+            l3_storage=storage_receipt,
         )
         self._warm_up(browser)
         if cgroup is not None:
@@ -2836,6 +3080,7 @@ class BrowserManager:
                 self._kill_process(browser.process)
                 if browser.cgroup is not None:
                     browser.cgroup.cleanup()
+                self._release_l3_storage(browser)
             self.processes.clear()
             for profile_dir in self._profile_dirs:
                 shutil.rmtree(profile_dir, ignore_errors=True)
@@ -3355,6 +3600,12 @@ class FixtureServer:
         self.base_url: str | None = None
         self.traffic_tracker = traffic_tracker
         self.fixtures_dir = (fixtures_dir or (BENCH_ROOT / "fixtures")).resolve()
+        self._l3 = None
+        self._replays = None
+        self._l3_lock = threading.RLock()
+        self._l3_ipv6_server = None
+        self._l3_ipv6_thread = None
+        self._handler = None
         self.expected_answers = load_expected_answer_registry(
             self.fixtures_dir, base=expected_answers
         )
@@ -3367,6 +3618,43 @@ class FixtureServer:
                 self.routes.update({str(k): str(v) for k, v in load_json(frag).items()})
             except Exception as exc:
                 print(f"WARNING: skipping malformed fixture fragment {frag}: {exc}", file=sys.stderr)
+
+    @property
+    def l3(self) -> EpisodeStore:
+        with self._l3_lock:
+            if self._l3 is None:
+                self._l3 = EpisodeStore(self.fixtures_dir)
+            if self.server is not None and self._l3_ipv6_server is None:
+                self._enable_l3_ipv6()
+            return self._l3
+
+    @property
+    def replays(self):
+        with self._l3_lock:
+            if self._replays is None:
+                from runner.l3_replay import ReplayService
+                self._replays = ReplayService()
+            return self._replays
+
+    def _enable_l3_ipv6(self) -> None:
+        # L3 starts many fresh engines together. Keep fixture connection
+        # bursts out of the kernel SYN retry schedule; pure legacy stays at
+        # the stdlib listener's original backlog and never enters this path.
+        self.server.request_queue_size = 256
+        self.server.socket.listen(self.server.request_queue_size)
+        # The cross-site child uses localhost. Serve the same fixture identity
+        # on both loopback families instead of depending on resolver ordering.
+        class IPv6Server(http.server.ThreadingHTTPServer):
+            address_family = socket.AF_INET6
+            request_queue_size = 256
+
+            def server_bind(inner):
+                inner.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
+                super().server_bind()
+
+        self._l3_ipv6_server = IPv6Server(("::1", self.server.server_address[1]), self._handler)
+        self._l3_ipv6_thread = threading.Thread(target=self._l3_ipv6_server.serve_forever, daemon=True)
+        self._l3_ipv6_thread.start()
 
     def read_fixture_file(self, url_path: str) -> tuple[bytes, dict[str, str]] | None:
         if url_path in self.routes:
@@ -3497,6 +3785,11 @@ class FixtureServer:
             def do_GET(self) -> None:
                 parsed = urllib.parse.urlparse(self.path)
                 self._traffic_begin(self.path)
+                if posixpath.normpath(urllib.parse.unquote(parsed.path)).startswith(("/fixtures/l3/", "/__l3__/")) and fixture.l3.mounts.dispatch(self, parsed):
+                    return
+                if parsed.path.startswith("/__l3__/"):
+                    self._l3_request("GET", parsed)
+                    return
                 if parsed.path == "/favicon.ico":
                     self.send_response(204)
                     self.send_header("Content-Length", "0")
@@ -3703,6 +3996,11 @@ class FixtureServer:
 
             def do_POST(self) -> None:
                 parsed = urllib.parse.urlparse(self.path)
+                if posixpath.normpath(urllib.parse.unquote(parsed.path)).startswith(("/fixtures/l3/", "/__l3__/")) and fixture.l3.mounts.dispatch(self, parsed):
+                    return
+                if parsed.path.startswith("/__l3__/"):
+                    self._l3_request("POST", parsed)
+                    return
                 length = int(self.headers.get("Content-Length", "0"))
                 raw = self.rfile.read(length) if length else b"{}"
                 self._traffic_begin(self.path, raw if length else b"")
@@ -3817,6 +4115,39 @@ class FixtureServer:
                 self.send_header("Content-Length", "0")
                 self._finish_response()
 
+            def _l3_request(self, method: str, parsed: Any) -> None:
+                session = urllib.parse.parse_qs(parsed.query).get("session", [""])[0]
+                guard = fixture.l3.writing(session) if method == "POST" else contextlib.nullcontext()
+                with guard:
+                    self._l3_request_body(method, parsed, session)
+
+            def _l3_request_body(self, method: str, parsed: Any, session: str) -> None:
+                if method == "GET" and parsed.path == "/__l3__/state":
+                    try:
+                        settle_ms = max(0, min(1500, int(urllib.parse.parse_qs(parsed.query).get("settle_ms", ["1500"])[0])))
+                    except ValueError:
+                        self._json({"error": "invalid settle_ms"}, status=400)
+                        return
+                    if not fixture.l3.wait_for_writes(session, settle_ms / 1000):
+                        self._json({"error": "L3 state delivery did not settle within grace"}, status=503)
+                        return
+                payload = None
+                if method == "POST":
+                    raw = b""
+                    try:
+                        length = int(self.headers.get("Content-Length", "0"))
+                        if not 0 < length <= 65536:
+                            raise ValueError("L3 request size must be 1..65536 bytes")
+                        raw = self.rfile.read(length)
+                        payload = json.loads(raw, parse_constant=episode_model.reject_json_constant)
+                    except (ValueError, UnicodeDecodeError) as exc:
+                        self._traffic_begin(self.path, raw)
+                        self._json({"error": f"invalid L3 JSON: {exc}"}, status=400)
+                        return
+                    self._traffic_begin(self.path, raw)
+                status, body = fixture.l3.request(method, parsed.path[len("/__l3__/"):], session, payload)
+                self._json(body, status=status, extra_headers={"Cache-Control": "no-store"})
+
             def _json(self, payload: dict[str, Any], status: int = 200, extra_headers: dict[str, str] | None = None) -> None:
                 body = json.dumps(payload).encode("utf-8")
                 self.send_response(status)
@@ -3843,14 +4174,25 @@ class FixtureServer:
                     "items": [{"name": name, "qty": qty} for name, qty in sorted(cart.items())],
                 }
 
+        self._handler = Handler
         self.server = http.server.ThreadingHTTPServer((LOCAL_HOST, 0), Handler)
         port = int(self.server.server_address[1])
         self.base_url = f"http://{LOCAL_HOST}:{port}"
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
+        if self._l3 is not None:
+            self._enable_l3_ipv6()
         return self.base_url
 
     def stop(self) -> None:
+        if self._replays is not None:
+            self._replays.stop()
+        if self._l3 is not None:
+            self._l3.mounts.close()
+        if self._l3_ipv6_server is not None:
+            self._l3_ipv6_server.shutdown()
+            self._l3_ipv6_server.server_close()
+            self._l3_ipv6_thread.join(timeout=2)
         if self.server is not None:
             self.server.shutdown()
             self.server.server_close()
@@ -3966,6 +4308,8 @@ window.__ABB_RUN_IDB_TASK__ = async function() {{
 
 
 def seed_for_attempt(base_seed: str | None, task: ResolvedTask, attempt: int) -> str:
+    if task.layer == "L3":
+        return task.task["l3_episode"]["env"]["seed"]
     source = base_seed or secrets.token_hex(8)
     return hashlib.sha256(f"{source}:{task.task_id}:{attempt}".encode("utf-8")).hexdigest()[:12]
 
@@ -4179,6 +4523,11 @@ def attempt_base_result(
     }
     if task.layer == "L1":
         payload["evaluation_axis"] = "protocol_driver_compatibility"
+    elif task.layer == "L3":
+        payload["evaluation_axis"] = "frozen_interactive_environments"
+        spec = task.task["l3_episode"]
+        payload["l3"] = {"episode_id": spec["episode_id"], "driver": task.task["l3_driver"],
+                         "bound_drivers": spec["drivers"], "env_seed": spec["env"]["seed"]}
     elif task.semantic_capability:
         payload["evaluation_axis"] = "web_platform_workflow_semantic_correctness"
         payload["semantic_capability"] = task.semantic_capability
@@ -4207,6 +4556,8 @@ def engine_provenance(browser: BrowserProcess) -> dict[str, Any]:
         "browser_ws": browser.version_info.get("webSocketDebuggerUrl"),
         "http_identity": dict(browser.version_info),
     }
+    if browser.l3_storage is not None:
+        payload["l3_storage"] = dict(browser.l3_storage)
     if browser.engine == "moli":
         payload["layout_enabled"] = any(
             flag in browser.serve_args for flag in ("--layout", "--realtime")
@@ -4818,6 +5169,32 @@ def browser_cdp_product(browser: BrowserProcess) -> str:
     return browser.cdp_product
 
 
+def l3_navigator_identity(browser: BrowserProcess, trace_path: pathlib.Path) -> str:
+    """Read the native navigator identity from the runner-verified endpoint.
+
+    HTTP version metadata and navigator.userAgent need not be identical.
+    This probe is outside the episode and never resolves or acts on a target.
+    A failed reference read retains the existing strict HTTP-UA expectation.
+    """
+    client = None
+    target_id = None
+    try:
+        client, session_id, target_id = open_page_session(browser, trace_path, timeout_s=3.0)
+        result = client.command("Runtime.evaluate", {"expression": "navigator.userAgent", "returnByValue": True}, session_id=session_id)
+        value = result.get("result", {}).get("value")
+        return value if isinstance(value, str) and value else ""
+    except Exception:
+        return ""
+    finally:
+        if client is not None:
+            if target_id:
+                try:
+                    client.command("Target.closeTarget", {"targetId": target_id})
+                except Exception:
+                    pass
+            client.close()
+
+
 def run_framework_driver(
     task: ResolvedTask,
     browser: BrowserProcess,
@@ -4827,6 +5204,7 @@ def run_framework_driver(
     engine: str,
     attempt: int,
     seed: str,
+    l3_store: EpisodeStore | None = None,
 ) -> dict[str, Any]:
     """Drive the engine with a real pinned framework (Playwright / Puppeteer).
 
@@ -4840,6 +5218,9 @@ def run_framework_driver(
     url_template = task.scene["url"]
     path = url_template.format(seed=urllib.parse.quote(seed), session=urllib.parse.quote(session))
     task_url = fixture_base_url + path
+    oracle_steps = task.driver.get("steps") or []
+    if task.layer == "L3":
+        task_url, oracle_steps = episode_model.replay_driver_input(task, task_url, getattr(task, "bench_root", None) or BENCH_ROOT)
     browser_ws = browser.version_info.get("webSocketDebuggerUrl")
     if not browser_ws:
         raise BenchError(f"{engine}: no browser websocket endpoint for framework driver")
@@ -4850,6 +5231,8 @@ def run_framework_driver(
         "{artifact_dir}": str(artifact_dir),
     }
     env = subprocess_env()
+    if task.layer == "L3":
+        env["FW_ORACLE"] = json.dumps(task.driver["oracle"])
     env.update(
         {
             "FRAMEWORK": FRAMEWORK_DRIVER_KINDS[task.driver["kind"]],
@@ -4861,7 +5244,7 @@ def run_framework_driver(
             # Substitute on the object, then serialize: substituting into the
             # serialized text could produce invalid JSON if a replacement value
             # ever contained quotes or backslashes.
-            "FW_STEPS": json.dumps(substitute_params(task.driver.get("steps") or [], replacements)),
+            "FW_STEPS": json.dumps(substitute_params(oracle_steps, replacements)),
             "FW_CHECKS": json.dumps(substitute_params(task.driver.get("checks") or [], replacements)),
             "FW_CONNECT_OPTIONS": json.dumps(task.driver.get("connect_options") or {}),
             # The runner kills the probe at task_ms; the probe clamps per-op
@@ -4877,7 +5260,8 @@ def run_framework_driver(
             "ARTIFACT_DIR": str(artifact_dir),
         }
     )
-    return run_node_driver_process(task, FRAMEWORK_PROBE_SCRIPT, env, artifact_dir, fixture_base_url, run_id, engine, attempt, seed, session)
+    return run_node_driver_process(task, FRAMEWORK_PROBE_SCRIPT, env, artifact_dir, fixture_base_url, run_id, engine, attempt, seed, session,
+                                   **({"l3_store": l3_store} if task.layer == "L3" else {}))
 
 
 def run_scenario_adapter_driver(
@@ -4890,6 +5274,7 @@ def run_scenario_adapter_driver(
     attempt: int,
     seed: str,
     runtime_binding: dict[str, Any] | None = None,
+    l3_store: EpisodeStore | None = None,
 ) -> dict[str, Any]:
     """Drive the engine through a thin-client scenario adapter.
 
@@ -4906,6 +5291,9 @@ def run_scenario_adapter_driver(
     url_template = task.scene["url"]
     path = url_template.format(seed=urllib.parse.quote(seed), session=urllib.parse.quote(session))
     task_url = fixture_base_url + path
+    oracle_steps = task.driver.get("steps") or []
+    if task.layer == "L3":
+        task_url, oracle_steps = episode_model.replay_driver_input(task, task_url, getattr(task, "bench_root", None) or BENCH_ROOT)
     browser_ws = browser.version_info.get("webSocketDebuggerUrl")
     if not browser_ws:
         raise BenchError(f"{engine}: no browser websocket endpoint for scenario adapter driver")
@@ -4966,7 +5354,7 @@ def run_scenario_adapter_driver(
         "expect_product_live": expect_product_live,
         "transport_policy": task.driver.get("transport_policy"),
         "task_url": task_url,
-        "steps": substitute_params(task.driver.get("steps") or [], replacements),
+        "steps": substitute_params(oracle_steps, replacements),
         "checks": substitute_params(task.driver.get("checks") or [], replacements),
         "connect_timeout_ms": 15000,
         "action_timeout_ms": 8000,
@@ -4985,6 +5373,11 @@ def run_scenario_adapter_driver(
         payload["binding"] = runtime_binding
         if expect_browser_name is not None:
             payload["expect_browser_name"] = expect_browser_name
+    if task.layer == "L3" and spec["driver_key"] == "chrome_devtools_mcp":
+        payload["expect_navigator_ua"] = (l3_navigator_identity(browser, artifact_dir / "binding_reference.jsonl")
+                                           or payload["expect_ua"])
+    if task.layer == "L3":
+        payload["oracle"] = task.driver["oracle"]
     script_path = str(BENCH_ROOT / spec["script"])
     if any("{script}" in arg for arg in spec["argv"]):
         argv = [arg.replace("{script}", script_path) for arg in spec["argv"]]
@@ -5011,6 +5404,7 @@ def run_scenario_adapter_driver(
             seed,
             session,
             stdin_text=json.dumps(payload),
+            **({"l3_store": l3_store} if task.layer == "L3" else {}),
         )
     finally:
         if spec.get("env_setup") == "agent_browser":
@@ -5253,8 +5647,10 @@ def run_node_driver_process(
     attempt: int,
     seed: str,
     session: str,
+    l3_store: EpisodeStore | None = None,
 ) -> dict[str, Any]:
-    return run_driver_subprocess(task, ["node", str(script)], env, artifact_dir, fixture_base_url, run_id, engine, attempt, seed, session)
+    return run_driver_subprocess(task, ["node", str(script)], env, artifact_dir, fixture_base_url, run_id, engine, attempt, seed, session,
+                                 **({"l3_store": l3_store} if task.layer == "L3" else {}))
 
 
 def _terminate_driver_process_group(
@@ -5328,14 +5724,19 @@ class _DarwinDriverProcessIdentity:
 
 def _darwin_session_members(
     identity: _DarwinDriverProcessIdentity,
+    deadline: float | None = None,
 ) -> tuple[tuple[int, str, int], ...] | None:
     """Inspect the unreaped adapter session without Linux /proc or PID reuse."""
-    result = subprocess.run(
-        ["ps", "-A", "-o", "pid=,pgid=,stat="],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    if deadline is not None and time.monotonic() >= deadline:
+        return None
+    try:
+        result = subprocess.run(
+            ["ps", "-A", "-o", "pid=,pgid=,stat="],
+            capture_output=True, text=True, check=False,
+            **({"timeout": max(0.0, deadline - time.monotonic())} if deadline is not None else {}),
+        )
+    except subprocess.TimeoutExpired:
+        return None
     if result.returncode != 0:
         return None
     members: list[tuple[int, str, int]] = []
@@ -5494,6 +5895,7 @@ def _capture_driver_process_identity(
 
 def _driver_session_members(
     identity: _DriverProcessIdentity,
+    deadline: float | None = None,
 ) -> tuple[_DriverProcStat, ...] | None:
     """Return an anchored session snapshot, or None if identity was lost."""
     leader_before = _read_driver_proc_stat(identity.leader_pid)
@@ -5509,8 +5911,16 @@ def _driver_session_members(
     try:
         proc_entries = pathlib.Path("/proc").iterdir()
         for entry in proc_entries:
+            if deadline is not None and time.monotonic() >= deadline:
+                return None
             if not entry.name.isdecimal():
                 continue
+            if deadline is not None:
+                try:
+                    if os.getsid(int(entry.name)) != identity.session:
+                        continue
+                except OSError:
+                    continue
             stat = _read_driver_proc_stat(int(entry.name))
             if stat is not None and stat.session == identity.session:
                 members.append(stat)
@@ -5598,10 +6008,17 @@ def _driver_leader_is_terminal(identity: _DriverProcessIdentity) -> bool:
 def _wait_driver_without_reaping(
     identity: _DriverProcessIdentity | _DarwinDriverProcessIdentity,
     deadline: float,
+    *, bounded_session_scan: bool = False,
 ) -> bool:
     """Wait for terminal state while retaining the leader as a PID anchor."""
     while True:
-        if _driver_leader_is_terminal(identity):
+        if bounded_session_scan and isinstance(identity, _DarwinDriverProcessIdentity):
+            members = _darwin_session_members(identity, deadline)
+            terminal = members is not None and any(pid == identity.leader_pid and state.startswith("Z")
+                                                   for pid, state, _ in members)
+        else:
+            terminal = _driver_leader_is_terminal(identity)
+        if terminal:
             return True
         remaining = deadline - time.monotonic()
         if remaining <= 0:
@@ -5821,6 +6238,80 @@ def _cleanup_selenium_process_group(
     return clean
 
 
+def _cleanup_l3_process_group(
+    proc: subprocess.Popen[str],
+    identity: _DriverProcessIdentity | _DarwinDriverProcessIdentity,
+    hard_deadline: float,
+) -> bool:
+    """Signal the anchored group before spending any budget enumerating /proc.
+
+    Short L3 hard deadlines cannot afford full-machine scans before SIGKILL.
+    Keep the unreaped leader as the PID anchor while checking moved groups.
+    """
+    if isinstance(identity, _DarwinDriverProcessIdentity):
+        if os.getpgid(proc.pid) != identity.pgid or os.getsid(proc.pid) != identity.session:
+            return False
+        os.killpg(identity.pgid, signal.SIGTERM)
+        remaining = max(0.0, hard_deadline - time.monotonic())
+        _wait_driver_without_reaping(identity, min(hard_deadline, time.monotonic() + min(0.05, remaining / 4)), bounded_session_scan=True)
+        os.killpg(identity.pgid, signal.SIGKILL)
+        while time.monotonic() < hard_deadline:
+            members = _darwin_session_members(identity, hard_deadline)
+            if members is not None and all(state.startswith("Z") for _, state, _ in members):
+                proc.wait(timeout=max(0.0, hard_deadline - time.monotonic()))
+                return True
+            time.sleep(min(0.005, max(0.0, hard_deadline - time.monotonic())))
+        return False
+
+    def signal_group(sig: int) -> bool:
+        leader = _read_driver_proc_stat(identity.leader_pid)
+        if (leader is None or leader.start_ticks != identity.leader_start_ticks
+                or leader.pgrp != identity.pgid or leader.session != identity.session):
+            return False
+        try:
+            os.killpg(identity.pgid, sig)
+        except ProcessLookupError:
+            pass
+        return True
+
+    if not signal_group(signal.SIGTERM):
+        return False
+    remaining = max(0.0, hard_deadline - time.monotonic())
+    _wait_driver_without_reaping(identity, min(hard_deadline, time.monotonic() + min(0.05, remaining / 4)), bounded_session_scan=True)
+    signal_group(signal.SIGKILL)
+    # The original group is now killed even if a large /proc tree exhausts
+    # verification time. Enumerate once to cover descendants in moved groups.
+    members = _driver_session_members(identity, hard_deadline)
+    if members is not None:
+        for member in members:
+            if time.monotonic() >= hard_deadline:
+                break
+            if member.state in {"Z", "X"} or member.pgrp == identity.pgid:
+                continue
+            try:
+                pidfd = os.pidfd_open(member.pid)
+            except (AttributeError, OSError):
+                continue
+            try:
+                current = _read_driver_proc_stat(member.pid)
+                if (current and current.start_ticks == member.start_ticks
+                        and current.session == identity.session):
+                    signal.pidfd_send_signal(pidfd, signal.SIGKILL)
+            except (AttributeError, OSError):
+                pass
+            finally:
+                os.close(pidfd)
+    terminal = _wait_driver_without_reaping(identity, hard_deadline, bounded_session_scan=True)
+    verified = _driver_session_members(identity, hard_deadline)
+    while verified is not None and any(m.state not in {"Z", "X"} for m in verified) and time.monotonic() < hard_deadline:
+        time.sleep(min(0.005, max(0.0, hard_deadline - time.monotonic())))
+        verified = _driver_session_members(identity, hard_deadline)
+    clean = terminal and verified is not None and all(m.state in {"Z", "X"} for m in verified)
+    if terminal:
+        proc.wait(timeout=max(0.0, hard_deadline - time.monotonic()))
+    return clean
+
+
 def run_driver_subprocess(
     task: ResolvedTask,
     argv: list[str],
@@ -5833,6 +6324,7 @@ def run_driver_subprocess(
     seed: str,
     session: str,
     stdin_text: str | None = None,
+    l3_store: EpisodeStore | None = None,
 ) -> dict[str, Any]:
     timeout_s = task.task.get("timeouts", {}).get("task_ms", 30000) / 1000
     hard_kill_s = task.task.get("timeouts", {}).get(
@@ -5842,6 +6334,10 @@ def run_driver_subprocess(
     started = time.monotonic()
     hard_deadline = started + hard_kill_s
     is_selenium = task.driver.get("kind") == "webdriver_selenium"
+    contained_driver = is_selenium or task.layer == "L3"
+    driver_label = "Selenium" if is_selenium else "L3"
+    cleanup_key = "selenium_cleanup" if is_selenium else "l3_cleanup"
+    cleanup_process = _cleanup_selenium_process_group if is_selenium else _cleanup_l3_process_group
     proc = subprocess.Popen(
         argv,
         text=True,
@@ -5853,13 +6349,13 @@ def run_driver_subprocess(
     )
     identity = (
         _capture_driver_process_identity(proc)
-        if is_selenium
+        if contained_driver
         else None
     )
     logs_written = False
     cleanup_error: BaseException | None = None
     cleanup_complete = True
-    if is_selenium:
+    if contained_driver:
         capture = _DriverPipeCapture(proc, stdin_text)
         if identity is None:
             try:
@@ -5897,7 +6393,7 @@ def run_driver_subprocess(
             ):
                 raise cleanup_error
             detail = (
-                "Selenium adapter process identity could not be captured; "
+                f"{driver_label} adapter process identity could not be captured; "
                 "the attempt was aborted before execution"
             )
             if not cleanup_complete:
@@ -5908,7 +6404,7 @@ def run_driver_subprocess(
                 "failure": failure_obj("script_error", detail),
                 "answer": None,
                 "observations": {
-                    "selenium_cleanup": {
+                    cleanup_key: {
                         "confirmed": cleanup_complete,
                         "diagnostic": (
                             str(cleanup_error)
@@ -5922,7 +6418,7 @@ def run_driver_subprocess(
                     "checks": [],
                     "failure": failure_obj(
                         "script_error",
-                        "Selenium adapter containment setup failed",
+                        f"{driver_label} adapter containment setup failed",
                     ),
                 },
                 "metrics": {
@@ -5945,7 +6441,7 @@ def run_driver_subprocess(
 
         cleanup_complete = False
         try:
-            cleanup_complete = _cleanup_selenium_process_group(
+            cleanup_complete = cleanup_process(
                 proc,
                 identity,
                 hard_deadline,
@@ -5954,7 +6450,7 @@ def run_driver_subprocess(
             cleanup_error = exc
             if time.monotonic() < hard_deadline:
                 try:
-                    cleanup_complete = _cleanup_selenium_process_group(
+                    cleanup_complete = cleanup_process(
                         proc,
                         identity,
                         hard_deadline,
@@ -5977,7 +6473,7 @@ def run_driver_subprocess(
                 cleanup_error is not None or not cleanup_complete
             ) and hasattr(original_error, "add_note"):
                 original_error.add_note(
-                    "Selenium cleanup: "
+                    f"{driver_label} cleanup: "
                     + (
                         str(cleanup_error)
                         if cleanup_error is not None
@@ -6001,7 +6497,7 @@ def run_driver_subprocess(
                 cleanup_error is not None or not cleanup_complete
             ) and hasattr(timeout_error, "add_note"):
                 timeout_error.add_note(
-                    "Selenium cleanup: "
+                    f"{driver_label} cleanup: "
                     + (
                         str(cleanup_error)
                         if cleanup_error is not None
@@ -6022,7 +6518,9 @@ def run_driver_subprocess(
             )
         except subprocess.TimeoutExpired as exc:
             try:
-                stdout_text, stderr_text = _terminate_driver_process_group(proc)
+                stdout_text, stderr_text = _terminate_driver_process_group(
+                    proc, grace_s=min(2.0, max(0.0, hard_deadline - time.monotonic()) / 3)
+                )
             except BaseException:
                 stdout_text = stderr_text = None
             timeout_error = subprocess.TimeoutExpired(
@@ -6048,7 +6546,7 @@ def run_driver_subprocess(
         (artifact_dir / "stdout.log").write_text(stdout_text, encoding="utf-8")
         (artifact_dir / "stderr.log").write_text(stderr_text, encoding="utf-8")
     cleanup_diagnostic = None
-    if is_selenium and (cleanup_error is not None or not cleanup_complete):
+    if contained_driver and (cleanup_error is not None or not cleanup_complete):
         cleanup_diagnostic = {
             "confirmed": cleanup_complete,
             "diagnostic": (
@@ -6069,7 +6567,7 @@ def run_driver_subprocess(
             nonzero_observations = {}
         if cleanup_diagnostic is not None:
             nonzero_observations = dict(nonzero_observations)
-            nonzero_observations["selenium_cleanup"] = cleanup_diagnostic
+            nonzero_observations[cleanup_key] = cleanup_diagnostic
         return {
             "ok": False,
             "status": "infra",
@@ -6097,17 +6595,17 @@ def run_driver_subprocess(
                 "ws_disconnect_count": 0,
             },
         }
-    if is_selenium and returncode is None:
+    if contained_driver and returncode is None:
         return {
             "ok": False,
             "status": "infra",
             "failure": failure_obj(
                 "script_error",
-                "Selenium adapter process-group cleanup was not confirmed",
+                f"{driver_label} adapter process-group cleanup was not confirmed",
             ),
             "answer": None,
             "observations": {
-                "selenium_cleanup": cleanup_diagnostic
+                cleanup_key: cleanup_diagnostic
                 or {
                     "confirmed": False,
                     "diagnostic": "adapter return code is unavailable",
@@ -6118,7 +6616,7 @@ def run_driver_subprocess(
                 "checks": [],
                 "failure": failure_obj(
                     "script_error",
-                    "Selenium adapter cleanup failed",
+                    f"{driver_label} adapter cleanup failed",
                 ),
             },
             "metrics": {
@@ -6136,14 +6634,14 @@ def run_driver_subprocess(
             "failure": failure_obj("script_error", f"script stdout is not a single JSON object: {exc}"),
             "answer": None,
             "observations": (
-                {"selenium_cleanup": cleanup_diagnostic}
+                {cleanup_key: cleanup_diagnostic}
                 if cleanup_diagnostic is not None
                 else {}
             ),
             "grader": {"ok": False, "checks": [], "failure": failure_obj("script_error", "invalid script stdout")},
             "metrics": {"cdp_call_count": 0, "cdp_error_count": 0, "ws_disconnect_count": 0},
         }
-    if is_selenium and not isinstance(output, dict):
+    if contained_driver and not isinstance(output, dict):
         return {
             "ok": False,
             "status": "infra",
@@ -6153,7 +6651,7 @@ def run_driver_subprocess(
             ),
             "answer": None,
             "observations": (
-                {"selenium_cleanup": cleanup_diagnostic}
+                {cleanup_key: cleanup_diagnostic}
                 if cleanup_diagnostic is not None
                 else {}
             ),
@@ -6177,11 +6675,11 @@ def run_driver_subprocess(
         klass = "engine_unsupported" if err.get("class") == "engine_unsupported" else "script_error"
         status = "unsupported" if klass == "engine_unsupported" else "infra"
         failure_observations = output.get("observations") or {}
-        if is_selenium and not isinstance(failure_observations, dict):
+        if contained_driver and not isinstance(failure_observations, dict):
             failure_observations = {}
         if cleanup_diagnostic is not None:
             failure_observations = dict(failure_observations)
-            failure_observations["selenium_cleanup"] = cleanup_diagnostic
+            failure_observations[cleanup_key] = cleanup_diagnostic
         return {
             "ok": False,
             "status": status,
@@ -6191,18 +6689,18 @@ def run_driver_subprocess(
             "grader": {"ok": False, "checks": [], "failure": failure_obj(klass, str(err.get("message") or "script reported failure"))},
             "metrics": metrics,
         }
-    if is_selenium and not cleanup_complete:
+    if contained_driver and not cleanup_complete:
         cleanup_observations = output.get("observations") or {}
         if not isinstance(cleanup_observations, dict):
             cleanup_observations = {}
         cleanup_observations = dict(cleanup_observations)
-        cleanup_observations["selenium_cleanup"] = cleanup_diagnostic
+        cleanup_observations[cleanup_key] = cleanup_diagnostic
         return {
             "ok": False,
             "status": "infra",
             "failure": failure_obj(
                 "script_error",
-                "Selenium adapter process-group cleanup was not confirmed",
+                f"{driver_label} adapter process-group cleanup was not confirmed",
             ),
             "answer": output.get("answer"),
             "observations": cleanup_observations,
@@ -6211,14 +6709,28 @@ def run_driver_subprocess(
                 "checks": [],
                 "failure": failure_obj(
                     "script_error",
-                    "Selenium adapter cleanup failed",
+                    f"{driver_label} adapter cleanup failed",
                 ),
             },
             "metrics": metrics,
         }
 
     observations = output.get("observations") or {}
-    if task.grader.get("kind") == "server_side":
+    if task.layer == "L3":
+        def fetch_state(remaining):
+            # The fixture server and runner own the same receipt store. Keep
+            # grading off the browser-facing HTTP listener: connection/thread
+            # scheduling must not erase an already-committed server receipt.
+            # This retains the delivery deadline and never dispatches input.
+            if l3_store is None:
+                raise RuntimeError("L3 server-owned receipt store is missing")
+            if not l3_store.wait_for_writes(session, remaining):
+                raise TimeoutError("L3 state delivery did not settle within grace")
+            return l3_store.state(session)
+        state, grader = episode_model.grade_after_delivery(task.task["l3_episode"], fetch_state, observations,
+                                                         root=getattr(task, "bench_root", None) or BENCH_ROOT)
+        write_json(artifact_dir / "state.json", state)
+    elif task.grader.get("kind") == "server_side":
         grader_payload = {
             "run_id": run_id,
             "task_id": task.task_id,
@@ -6266,6 +6778,7 @@ def run_driver_subprocess(
         }
     return {
         "ok": bool(grader.get("ok")),
+        **(episode_model.oracle_verdict(grader, observations) if task.layer == "L3" else {}),
         "answer": output.get("answer"),
         "observations": observations,
         "grader": grader,
@@ -6360,8 +6873,31 @@ def run_driver_attempt(
     stdout_text = ""
     stderr_text = ""
     observed_engine_process: dict[str, Any] | None = None
+    driver_out: dict[str, Any] = {}
     try:
-        if unavailable_reason:
+        l3_preflight = None
+        if task.layer == "L3":
+            session = f"{run_id}-{task.task_id}-{engine}-{attempt}-{seed}"
+            spec = task.task["l3_episode"]
+            archive_root = fixture_server.fixtures_dir.parent if fixture_server else (getattr(task, "bench_root", None) or BENCH_ROOT)
+            archive = episode_model.archive_status(spec, archive_root)
+            if (archive and archive["available"] and engine not in {"chrome", "moli", "lightpanda"}
+                    and not episode_model.archive_problem(spec, archive, archive_root)):
+                from runner.l3_replay import UNSUPPORTED
+                fault = failure_obj("infra", UNSUPPORTED.get(engine, "No verified offline proxy/trust launch profile"), origin="l3_replay_transport")
+                l3_preflight = {"ok": False, "status": "infra", "failure": fault,
+                    "observations": {"archive": archive}, "grader": {"ok": False, "checks": [], "failure": fault}}
+            elif spec["env"].get("storage_isolation") and not (browser.l3_storage or {}).get("supported"):
+                failure = {"class": "engine_unsupported", "origin": "l3_storage", "detail": "engine launch has no verified storage isolation method", "kernel_workitem": False}
+                l3_preflight = {"ok": False, "status": "unsupported", "failure": failure,
+                                "grader": {"ok": False, "checks": [], "failure": failure}}
+            else:
+                l3_preflight = episode_model.prepare_attempt(
+                    task.task["l3_episode"], fixture_server.l3 if fixture_server else None,
+                    session, archive_root)
+        if l3_preflight:
+            driver_out = l3_preflight
+        elif unavailable_reason:
             incompatibility = failure_obj(
                 "engine_unsupported",
                 unavailable_reason,
@@ -6401,7 +6937,8 @@ def run_driver_attempt(
         elif driver_kind in FRAMEWORK_DRIVER_KINDS:
             if not fixture_base_url:
                 raise BenchError("self-hosted fixture server is not running")
-            driver_out = run_framework_driver(task, browser, tmp_dir, fixture_base_url, run_id, engine, attempt, seed)
+            driver_out = run_framework_driver(task, browser, tmp_dir, fixture_base_url, run_id, engine, attempt, seed,
+                **({"l3_store": fixture_server.l3} if task.layer == "L3" else {}))
         elif driver_kind in SCENARIO_ADAPTER_KINDS:
             if not fixture_base_url:
                 raise BenchError("self-hosted fixture server is not running")
@@ -6415,6 +6952,7 @@ def run_driver_attempt(
                 attempt,
                 seed,
                 runtime_binding=scenario_binding,
+                **({"l3_store": fixture_server.l3} if task.layer == "L3" else {}),
             )
         else:
             driver_out = {
@@ -6431,7 +6969,7 @@ def run_driver_attempt(
         status = driver_out.get("status")
         if not status:
             status = "pass" if driver_out.get("ok") else "fail"
-        if status == "fail" and grader.get("failure"):
+        if status == "fail" and grader.get("failure") and not (task.layer == "L3" and failure):
             failure = grader.get("failure")
         elif status == "fail" and not failure:
             failure = failure_obj("cdp_semantic", "grader checks failed")
@@ -6705,6 +7243,47 @@ def run_driver_attempt(
         observed_engine_process,
     )
 
+    if task.layer == "L3":
+        observations = driver_out.get("observations") or {}
+        session = f"{run_id}-{task.task_id}-{engine}-{attempt}-{seed}"
+        state = fixture_server.l3.state(session) if fixture_server else None
+        if not (tmp_dir / "state.json").exists():
+            write_json(tmp_dir / "state.json", state)
+        result["l3"].update({"diagnostics": grader.get("diagnostics", {}),
+                              "state_sha256": grader.get("state_sha256"),
+                              "archive": observations.get("archive"),
+                              "oracle_break": observations.get("oracle_break"),
+                              "observation_surface": observations.get("observation_surface")})
+        if task.task["l3_episode"]["env"]["kind"] == "replay_archive":
+            result["l3"]["archive"] = episode_model.archive_status(task.task["l3_episode"], getattr(task, "bench_root", None) or BENCH_ROOT)
+            proxy = fixture_server.replays.proxies.get(session) if fixture_server else None
+            if proxy:
+                receipt = proxy.receipt()
+                write_json(tmp_dir / "replay.json", receipt)
+                result["l3"]["replay"] = {k: receipt[k] for k in ("served", "missed", "misses")}
+                fixture_server.replays.close(session)
+        if result.get("failure") and not result["failure"].get("origin"):
+            binding = observations.get("binding") or {}
+            origin = ("l3_binding" if binding and not binding.get("verified") else
+                      "l3_harness" if result["failure"].get("class") == "infra" else "l3_adapter")
+            result["failure"] = {**result["failure"], "origin": origin}
+        flags = task.task["l3_episode"]["perf"]
+        result["l3"]["perf"] = {"scored": False, "crash": result["status"] == "crash",
+            "memory_requested": flags["memory"],
+            "memory_artifact": "resource.jsonl" if result.get("resource") else None,
+            "memory_unavailable_reason": None if result.get("resource") else "profiler off; use calibrated baseline/engine A/B rounds",
+            **({"step_latency_ms": [s.get("latency_ms") for s in observations.get("step_results", []) if not s.get("skipped")]} if flags["step_latency"] else {}),
+            **({"wall_time_ms": observations.get("wall_time_ms"), "oracle_wall_time_ms": observations.get("wall_time_ms"),
+                "attempt_duration_ms": result["duration_ms"],
+                "harness_overhead_ms": max(0, result["duration_ms"] - observations["wall_time_ms"])
+                    if isinstance(observations.get("wall_time_ms"), (int, float)) else None} if flags["wall_time"] else {})}
+        if task.task["l3_driver"] == "playwright":
+            for key in ("cdp_call_count", "cdp_error_count", "ws_disconnect_count"):
+                if key not in (driver_out.get("metrics") or {}):
+                    result.pop(key, None)
+        if fixture_server:
+            fixture_server.l3.discard(session)
+
     result["score_included"] = should_include_score(result, task, engine, score_eligible, score_mode)
     if engine == "chrome" and result.get("chrome_gate", {}).get("chrome_attempt_ref"):
         result["chrome_gate"]["status"] = result["status"]
@@ -6776,6 +7355,9 @@ def should_include_score(
     score_eligible: bool,
     score_mode: str = "baseline_checked",
 ) -> bool:
+    if task.layer == "L3":
+        # Finalized only after all three Chrome trials on every bound driver.
+        return False
     if not score_eligible:
         return False
     if engine not in scored_engines(score_mode):
@@ -7032,11 +7614,11 @@ def run_attempts(args: argparse.Namespace, suite: dict[str, Any], tasks: list[Re
         browser_engines.add("chrome")
     selenium_bindings = resolve_selenium_runtime_bindings(
         tasks,
-        [engine for engine in ENGINE_ORDER if engine in browser_engines],
+        [engine for engine in KNOWN_ENGINES if engine in browser_engines],
     )
     unavailable_bindings = resolve_unavailable_runtime_bindings(
         tasks,
-        [engine for engine in ENGINE_ORDER if engine in browser_engines],
+        [engine for engine in KNOWN_ENGINES if engine in browser_engines],
     )
 
     score_eligible, score_reasons = score_eligible_for_run(
@@ -7142,11 +7724,24 @@ def run_attempts(args: argparse.Namespace, suite: dict[str, Any], tasks: list[Re
             initial_task: ResolvedTask,
         ) -> None:
             self.manager = manager
-            for engine in engines:
-                manager.launch(engine, initial_task.launch_profile)
+            if initial_task.layer != "L3":
+                for engine in engines:
+                    manager.launch(engine, initial_task.launch_profile)
 
-        def for_task(self, engine: str, task: ResolvedTask) -> BrowserProcess:
-            browser = self.manager.launch(engine, task.launch_profile)
+        def for_task(self, engine: str, task: ResolvedTask, attempt: int = 0) -> BrowserProcess:
+            # A fresh process gives every L3 path a fresh default context,
+            # including all popups, workers and storage partitions. L1/L2
+            # retain their pooled process lifecycle.
+            replay_proxy = None
+            if task.layer == "L3" and task.task["l3_episode"]["env"]["kind"] == "replay_archive" and engine in {"chrome", "moli", "lightpanda"}:
+                session = f"{run_id}-{task.task_id}-{engine}-{attempt}-{seed_for_attempt(args.seed, task, attempt)}"
+                try:
+                    proxy = fixture_server.replays.open(session, task.task["l3_episode"], getattr(task, "bench_root", None) or manifest_path.parent)
+                    fixture_server.l3.bind_replay(session, proxy)
+                    replay_proxy = (proxy.url, fixture_server.replays.spki, fixture_server.replays.cert_path)
+                except (ValueError, KeyError, OSError, subprocess.SubprocessError):
+                    pass  # Preflight records infra; no driver can reach a live URL.
+            browser = self.manager.launch(engine, task.launch_profile, fresh=task.layer == "L3", replay_proxy=replay_proxy)
             browser.prev_task_id = self.manager.note_task(engine, task.task_id)
             return browser
 
@@ -7167,7 +7762,7 @@ def run_attempts(args: argparse.Namespace, suite: dict[str, Any], tasks: list[Re
             managers.append(local_manager)
         return EngineHandles(
             local_manager,
-            [engine for engine in ENGINE_ORDER if engine in browser_engines],
+            [engine for engine in KNOWN_ENGINES if engine in browser_engines],
             initial_task,
         )
 
@@ -7191,6 +7786,10 @@ def run_attempts(args: argparse.Namespace, suite: dict[str, Any], tasks: list[Re
         return ordered[offset:] + ordered[:offset]
 
     def scenario_binding_for(engine: str, task: ResolvedTask) -> dict[str, Any] | None:
+        if task.layer == "L3":
+            # L3 uses its episode bindings and each native adapter identity
+            # gate. The frozen four-engine L1 catalog does not describe L3.
+            return None
         driver_kind = str(task.driver.get("kind") or "")
         driver_id = CATALOG_DRIVER_BY_TASK_KIND.get(driver_kind)
         if driver_id is None:
@@ -7212,10 +7811,12 @@ def run_attempts(args: argparse.Namespace, suite: dict[str, Any], tasks: list[Re
         seed = seed_for_attempt(args.seed, task, attempt)
         gate_result: dict[str, Any]
 
-        if not gating_active:
+        if not gating_active or task.layer == "L3":
             # Independent mode: no Chrome oracle. Every selected engine runs and
             # is scored on its own merits (Chrome included, via should_include_score).
             gate_result = {"required": False, "status": "independent", "chrome_attempt_ref": None}
+            if task.layer == "L3":
+                gate_result = {"required": True, "status": "pending_l3_episode_gate", "chrome_attempt_ref": None}
             engines_to_run = resource_engine_order(task, attempt)
             for engine in engines_to_run:
                 rows.append(
@@ -7227,7 +7828,7 @@ def run_attempts(args: argparse.Namespace, suite: dict[str, Any], tasks: list[Re
                         engine,
                         attempt,
                         seed,
-                        browsers.for_task(engine, task),
+                        browsers.for_task(engine, task, attempt),
                         gate_result,
                         score_eligible=score_eligible,
                         fixture_base_url=fixture_base_url,
@@ -7328,14 +7929,14 @@ def run_attempts(args: argparse.Namespace, suite: dict[str, Any], tasks: list[Re
     run_completed = False
     try:
         if jobs == 1:
-            reporter.phase(f"Launching browsers: {', '.join(engine for engine in ENGINE_ORDER if engine in browser_engines)}")
-            browsers = make_browsers(dynamic_ports=False, initial_task=tasks[0])
-            reporter.phase(f"Running {len(tasks) * args.k} task attempts")
+            reporter.phase(f"Launching browsers: {', '.join(engine for engine in KNOWN_ENGINES if engine in browser_engines)}")
+            browsers = make_browsers(dynamic_ports=any(task.layer == "L3" for task in tasks), initial_task=tasks[0])
+            reporter.phase(f"Running {sum(attempt_count(task, args.k) for task in tasks)} task attempts")
             for task in tasks:
-                for attempt in range(1, args.k + 1):
+                for attempt in range(1, attempt_count(task, args.k) + 1):
                     reporter.advance(run_one(task, attempt, browsers))
         else:
-            items = [(task, attempt) for task in tasks for attempt in range(1, args.k + 1)]
+            items = [(task, attempt) for task in tasks for attempt in range(1, attempt_count(task, args.k) + 1)]
             reporter.phase(f"Running {len(items)} task attempts with {jobs} workers")
 
             def worker(item: tuple[ResolvedTask, int]) -> list[dict[str, Any]]:
@@ -7415,6 +8016,8 @@ def run_attempts(args: argparse.Namespace, suite: dict[str, Any], tasks: list[Re
         for signum, previous in previous_signal_handlers.items():
             signal.signal(signum, previous)
 
+    if any(task.layer == "L3" for task in tasks):
+        l3_report.finalize_run(run_dir, run_manifest, read_jsonl(results_path))
     return run_dir
 
 
@@ -7423,9 +8026,16 @@ def command_doctor(args: argparse.Namespace) -> int:
     manager = BrowserManager()
     ok = True
     try:
-        for engine in ENGINE_ORDER:
+        declared = (ACTIVE_ENGINE_SET.get("engines") or {}) if ACTIVE_ENGINE_SET else {}
+        for engine in KNOWN_ENGINES:
             meta = ENGINE_DEFS[engine]
             binary = pathlib.Path(meta["binary"])
+            if engine in EXTRA_ENGINES and engine not in declared:
+                print(
+                    f"{engine},{rel_to_repo(binary)},{meta['version']},,"
+                    f"{meta['cdp_port']},skipped_not_in_active_set"
+                )
+                continue
             sha12 = ""
             launch_status = "not_run"
             if not binary.exists():
@@ -8001,6 +8611,7 @@ def command_list(args: argparse.Namespace) -> int:
                 "evaluation_axis": (
                     "protocol_driver_compatibility"
                     if task.layer == "L1"
+                    else "frozen_interactive_environments" if task.layer == "L3"
                     else "web_platform_workflow_semantic_correctness"
                 ),
                 "semantic_capability": semantic_index.get(task.task_id),
@@ -8020,10 +8631,23 @@ def command_run(args: argparse.Namespace) -> int:
     suite, tasks = expand_tasks(manifest_path, args.subset, args.task, args.feature, args.tag, args.layer)
     if not tasks:
         raise BenchError("resolved task set is empty")
-    _, _, errors = validate_manifest(manifest_path, args.subset, args.task, args.layer)
+    _, _, errors = validate_manifest(
+        manifest_path, args.subset, args.task, args.layer, default_run_selection=True,
+    )
     if errors:
         raise BenchError("validate failed before run:\n" + "\n".join(errors))
+    tasks = episode_model.order_tasks(tasks, getattr(args, "l3_order", "source"))
     selected_engines = parse_engines(args.engines)
+    if any(task.layer == "L3" for task in tasks):
+        apply_active_engine_set(l3=True)
+        if "chrome" not in selected_engines:
+            raise BenchError("L3 requires Chrome on every bound driver; select --engines chrome,...")
+        if args.chrome_gate not in (None, "required"):
+            raise BenchError("L3 has no Chrome waivers: --chrome-baseline must be required")
+        if getattr(args, "k_explicit", False) and args.k != episode_model.K:
+            raise BenchError("L3 requires exactly --k 3")
+        if any(task.task["l3_episode"]["perf"]["memory"] for task in tasks if task.layer == "L3") and getattr(args, "resource_profile", "off") == "off":
+            raise BenchError("L3 perf.memory requires --resource-profile baseline or engine (A/B rounds)")
     score_mode = getattr(args, "score_mode", "baseline_checked") or "baseline_checked"
     gating_active = score_mode != "independent"
     if gating_active and any(resolve_gate_policy(task, args.chrome_gate, suite) == "required" for task in tasks) and "chrome" not in selected_engines:
@@ -8056,7 +8680,8 @@ def command_run(args: argparse.Namespace) -> int:
             "run_id_conflict": args.run_id_conflict,
             "auto_report": bool(getattr(args, "report", True)),
             "score_mode": score_mode,
-            "scored_engines": list(scored_engines(score_mode)),
+            "scored_engines": ([engine for engine in selected_engines if engine != "chrome"]
+                               if tasks and all(task.layer == "L3" for task in tasks) else list(scored_engines(score_mode))),
             "chrome_baseline_policy": chrome_baseline_policy,
             "chrome_gate_policy": chrome_baseline_policy,
             "host_telemetry": {
@@ -8081,10 +8706,15 @@ def command_run(args: argparse.Namespace) -> int:
     if getattr(args, "report", True):
         generate_report_files(run_dir)
     print(f"run_dir={run_dir}")
+    if any(task.layer == "L3" for task in tasks) and not load_json(run_dir / "l3_gate.json")["passed"]:
+        print("L3 Chrome qualification failed: task defect; see l3_gate.json", file=sys.stderr)
+        return 1
     return 0
 
 
 def summarize_results(run_manifest: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
+    l3_rows = [r for r in rows if r.get("layer") == "L3"]
+    rows = [r for r in rows if r.get("layer") != "L3"]
     layers: dict[str, Any] = {
         "L1": {"by_subset": {}, "by_engine": {}},
         "L2": {"by_subset": {}, "by_engine": {}},
@@ -8188,6 +8818,9 @@ def summarize_results(run_manifest: dict[str, Any], rows: list[dict[str, Any]]) 
             **semantic_correctness,
         },
     }
+    if l3_rows or any(t.get("layer") == "L3" for t in run_manifest.get("resolved_tasks", [])):
+        layers["L3"] = l3_report.summarize(run_manifest, l3_rows)
+        evaluation_axes["frozen_interactive_environments"] = {"source_layer": "L3", **layers["L3"]}
 
     return {
         "run_id": run_manifest.get("run_id"),
@@ -8226,7 +8859,7 @@ def write_scorecard(run_dir: pathlib.Path, run_manifest: dict[str, Any], rows: l
     lines.append("| task | attempt | status |")
     lines.append("|---|---:|---|")
     for row in rows:
-        if row["engine"] == "chrome" and row.get("chrome_gate", {}).get("required"):
+        if row["layer"] != "L3" and row["engine"] == "chrome" and row.get("chrome_gate", {}).get("required"):
             lines.append(f"| {row['task_id']} | {row['attempt']} | {display_status(row['status'])} |")
     lines.append("")
     lines.append("## Evaluation boundary")
@@ -8358,6 +8991,8 @@ def write_scorecard(run_dir: pathlib.Path, run_manifest: dict[str, Any], rows: l
         lines.append("")
         append_status_table(lines, negative)
         lines.append("")
+    if "L3" in scores["layers"]:
+        l3_report.append_scorecard(lines, scores["layers"]["L3"])
     (run_dir / "scorecard.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -8544,6 +9179,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Moli layout: realtime (default, requires --realtime support), on (on-demand), off (mock geometry)",
     )
     run.add_argument("--jobs", type=int, default=1, help="parallel task workers; each worker owns isolated browser processes on ephemeral ports")
+    run.add_argument("--l3-order", choices=["source", "reverse"], default="source", help="L3 task order for qualification/isolation checks; leaves L1/L2 positions unchanged")
     run.add_argument(
         "--k",
         type=int,
@@ -8637,7 +9273,7 @@ def build_parser() -> argparse.ArgumentParser:
     inspect = sub.add_parser("inspect", help="show one attempt summary")
     inspect.add_argument("--run", required=True)
     inspect.add_argument("--task", required=True)
-    inspect.add_argument("--engine", required=True, choices=ENGINE_ORDER)
+    inspect.add_argument("--engine", required=True, choices=KNOWN_ENGINES)
     inspect.add_argument("--attempt", type=int, required=True)
     inspect.add_argument("--json", action="store_true")
     inspect.set_defaults(func=command_inspect)
@@ -8648,6 +9284,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    args.k_explicit = getattr(args, "k", None) is not None
     if getattr(args, "k", None) is None:
         try:
             suite = load_suite(resolve_path(getattr(args, "manifest", None), DEFAULT_MANIFEST))

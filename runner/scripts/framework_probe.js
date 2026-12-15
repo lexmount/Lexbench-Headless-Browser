@@ -55,6 +55,7 @@ const { waitForDownloadProgress } = require("./lib/download_completion");
 
 const artifactDir = process.env.ARTIFACT_DIR || ".";
 const cdpPath = path.join(artifactDir, "cdp.jsonl");
+const oracleStartedAt = performance.now();
 
 let resultEmitted = false;
 
@@ -879,6 +880,17 @@ async function main() {
     // infra kill.
     const taskBudgetMs = Number(process.env.FW_TASK_TIMEOUT_MS || 0);
     const budgetDeadline = taskBudgetMs > 0 ? Date.now() + taskBudgetMs - 3000 : null;
+
+    if (process.env.FW_ORACLE) {
+      const { runOracle, oracleDeadline } = require("./lib/l3_oracle");
+      const { playwrightHooks } = require("./lib/l3_drivers");
+      if (fw.kind !== "playwright") throw new Error("L3 oracle requires the Playwright path");
+      const oracle = await runOracle(JSON.parse(process.env.FW_ORACLE), steps,
+        playwrightHooks(fw.browser, ensurePage, fixtureUrl), artifactDir,
+        oracleDeadline(taskBudgetMs, oracleStartedAt));
+      emit({ ok: true, observations: { ...oracle, binding }, metrics: {} });
+      return;
+    }
 
     for (let i = 0; i < steps.length; i += 1) {
       const step = steps[i];

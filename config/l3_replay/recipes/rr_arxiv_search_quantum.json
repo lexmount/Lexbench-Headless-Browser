@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "archive_id": "rr_arxiv_search_quantum",
+  "source_chain": "wv_arxiv_search_quantum",
+  "site": "arxiv",
+  "lang": "en",
+  "entry_url": "https://arxiv.org/",
+  "steps": [
+    {
+      "op": "fill",
+      "selector": "#ds-search-input",
+      "value": "quantum computing"
+    },
+    {
+      "op": "press",
+      "selector": "#ds-search-input",
+      "key": "Enter"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": "h1"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Native role/name conversion of prior WARC chain. Recording CSS is discovery only; no page rewriting or scripted clicks. The current desktop home exposes search directly; the old mobile overlay toggle no longer exists. robots disallow is a hard exclusion."
+}

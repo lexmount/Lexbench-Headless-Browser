@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "episode_id": "rr_hf_dataset_imdb",
+  "subset": "l3.real_replay",
+  "title": "Frozen huggingface workflow: rr_hf_dataset_imdb",
+  "description": "Replay the native interactions derived from wv_hf_model_minilm:dataset-imdb; verify the archived terminal document and recorded accessible answer.",
+  "env": {
+    "kind": "replay_archive",
+    "url": "/fixtures/l3/real_replay/rr_hf_dataset_imdb",
+    "seed": "replay-1",
+    "archive": {
+      "archive_id": "rr_hf_dataset_imdb",
+      "ref": "build_artifacts/l3_archives/rr_hf_dataset_imdb/archive.json.gz",
+      "sha256": "0d9b6ed8959efc74aa971c4d74b8a32bbb42424e01882f59e7f2edb211e3453a",
+      "recipe": "config/l3_replay/recipes/rr_hf_dataset_imdb.json"
+    }
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "{{gold:name_0}}"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "role": "combobox",
+        "name": "{{gold:name_1}}"
+      },
+      "value": "stanfordnlp/imdb"
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "option",
+        "name": "{{gold:name_2}}"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "button",
+        "name": "{{gold:name_3}}"
+      }
+    },
+    {
+      "op": "assert_observed",
+      "target": {
+        "role": "button",
+        "name": "{{gold:name_3}}"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "archived_terminal_document",
+      "collection": "events",
+      "where": {
+        "action": "replay_document",
+        "url": "{{gold:receipt_url}}",
+        "method": "{{gold:receipt_method}}",
+        "body_sha256": "{{gold:receipt_body_sha256}}"
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "timeouts": {
+    "step_ms": 15000,
+    "episode_ms": 90000,
+    "hard_kill_ms": 110000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

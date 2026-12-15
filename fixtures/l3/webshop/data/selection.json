@@ -1,0 +1,4858 @@
+{
+  "catalog_sha256": "f5ccad0bb5ca5b94ea61329d525dcd13ef67cbdfe478151a670cd99aaa5eaf7e",
+  "episodes": {
+    "webshop_001": {
+      "candidates": [
+        {
+          "asin": "B08GXD5MDG",
+          "sha256": "5914c57f600f8cd445d4a07ac587f91d845fc0f1d55fc9e567bf61f8152ea652"
+        },
+        {
+          "asin": "B07ZKCYT47",
+          "sha256": "9dffda67abf10c275c89dffb9744763711c2a35d4dac7150e39e1edb1b2af9ac"
+        },
+        {
+          "asin": "B004VMVLLU",
+          "sha256": "faa23167b525b26cbaeb6760eb7973f1408e5defe3fa1688ebad82852787bcb4"
+        }
+      ],
+      "goal_sha256": "d9972efc37f2f845382c88168377465e99e511c836b534dc2ff8e55732484e24"
+    },
+    "webshop_002": {
+      "candidates": [
+        {
+          "asin": "B08RCVFMQ7",
+          "sha256": "7517fa5dfdc42683f79b87db6ec148088f3384eedf99e714ffbd1e780b788422"
+        },
+        {
+          "asin": "B08N16XC83",
+          "sha256": "7cd8dddb2fe7c37e9a8f891153e0afd4dae36c50a345be665d8fe644f825c7e1"
+        },
+        {
+          "asin": "B07C8NSB75",
+          "sha256": "e8bb37d6609d72a1bece6844639d6c5a2ea48dd813e6474adf45b083b8ce3f59"
+        }
+      ],
+      "goal_sha256": "9aaa4b952e8f1be49d86e6d26748e31204f8a7fc7f108a1f1b572c1f4985aada"
+    },
+    "webshop_003": {
+      "candidates": [
+        {
+          "asin": "B07K6TCDR9",
+          "sha256": "b1e867bba043fdf4a91ea5afbc12bd1a17f4db5135dfc20fdaa67cba5dcf5bf2"
+        },
+        {
+          "asin": "B08SKT2TCH",
+          "sha256": "04a08f99460b6cc1470f82bd9c302ffdfd005b02c3094de6d9114f9c2bc8e730"
+        },
+        {
+          "asin": "B07CBFM96F",
+          "sha256": "bbac18d9a53c2342c739b6f3e42e4ad352e540249345e18905ce015fd0a241e7"
+        }
+      ],
+      "goal_sha256": "52d072be7dff1747f2ce5117a132682c934107a0bba9f7817d0217dbf5dde0a1"
+    },
+    "webshop_004": {
+      "candidates": [
+        {
+          "asin": "B08GXD5MDG",
+          "sha256": "5914c57f600f8cd445d4a07ac587f91d845fc0f1d55fc9e567bf61f8152ea652"
+        },
+        {
+          "asin": "B07ZKCYT47",
+          "sha256": "9dffda67abf10c275c89dffb9744763711c2a35d4dac7150e39e1edb1b2af9ac"
+        },
+        {
+          "asin": "B087Y28XLM",
+          "sha256": "61aaf1dedee6a18b86de520389500b634f328a94d0656531100fb8b0508cb0f4"
+        }
+      ],
+      "goal_sha256": "b1cd7356b4ff920bf68ae28e96b07388918036bdc469ae792677dc0e7fb3e7d1"
+    },
+    "webshop_005": {
+      "candidates": [
+        {
+          "asin": "B08G14B779",
+          "sha256": "48f972f18b2cd80296efb4e3e220d6ac420691313697cc973628ab54b2bc9dc8"
+        },
+        {
+          "asin": "B09SHRV5JW",
+          "sha256": "e2691a15fa8683904dbf4246ef21fa2624b08af7f6c56e2b32db4e05b5394966"
+        },
+        {
+          "asin": "B08DQWNJPQ",
+          "sha256": "e35cf42bdd3382b4d7bf6433389f25c177797ee00c14c900850748aad1d82097"
+        }
+      ],
+      "goal_sha256": "baf5e9130db8ff35768fc0b3a5c1f70f059358258db46007ee5a6da89b43e499"
+    },
+    "webshop_006": {
+      "candidates": [
+        {
+          "asin": "B08RCVFMQ7",
+          "sha256": "7517fa5dfdc42683f79b87db6ec148088f3384eedf99e714ffbd1e780b788422"
+        },
+        {
+          "asin": "B082T4FKHD",
+          "sha256": "4d315a3de2b3c79ffcccc927b4efe0e5123bd3c73394f2ad5f589c204382402e"
+        },
+        {
+          "asin": "B0927BXC6B",
+          "sha256": "20d12bacd2eac2219dfdd16d8fc288673550aca3c13d8588b467a08e9dc9c5dc"
+        }
+      ],
+      "goal_sha256": "9416589024616a0842c32f2981a02bbb5af2337319ef19e0bc7f0a1e5206d1ad"
+    },
+    "webshop_007": {
+      "candidates": [
+        {
+          "asin": "B09R4RJSFP",
+          "sha256": "73567ccfb5316dcd5a0d08f3536e6bb67794b0a4e9ae511f9743fc4d9ef07a4a"
+        },
+        {
+          "asin": "B09SHRV5JW",
+          "sha256": "e2691a15fa8683904dbf4246ef21fa2624b08af7f6c56e2b32db4e05b5394966"
+        },
+        {
+          "asin": "B09GP6G1MT",
+          "sha256": "096e897af105b44ee7a531cbb7185c9613503df17bb0d177dfeca5fa752b9667"
+        }
+      ],
+      "goal_sha256": "f9c5cbe9d84c8f1ab3baf9e676c9684c39e8aa2318db80ec3243d98b214e8bd2"
+    },
+    "webshop_008": {
+      "candidates": [
+        {
+          "asin": "B08GXD5MDG",
+          "sha256": "5914c57f600f8cd445d4a07ac587f91d845fc0f1d55fc9e567bf61f8152ea652"
+        },
+        {
+          "asin": "B07K23XNQN",
+          "sha256": "3e7c41cf0c4ff300db018b3da12c8be559b6e1f9831ca35de7a9734ddc7ae536"
+        },
+        {
+          "asin": "B09GXPBPLG",
+          "sha256": "d7bcc43b665ea6e954737998210993e9cad71631d3f03268f4564440476e9314"
+        }
+      ],
+      "goal_sha256": "659da5248a66118d23c5e0b1098e170d0488149befdccfa6dc597fdb631eeda7"
+    },
+    "webshop_009": {
+      "candidates": [
+        {
+          "asin": "B09MCF64RM",
+          "sha256": "0f5967cc4bfb95b87434d3f43e5d26717809b1ddf9a79acafe34dc3f177f3c2a"
+        },
+        {
+          "asin": "B09LLRSWF4",
+          "sha256": "e54cd8ad4938cfe41904e86382cc0ae6d9b7c2cc03b21e6768c57cb3a8d863d9"
+        },
+        {
+          "asin": "B09MM9NCQQ",
+          "sha256": "e0078a75dc64812124b31cedac1c5c2bb96466d4ee29df3ec8fe5736208833b1"
+        }
+      ],
+      "goal_sha256": "6993e7895979f961028fabef8f12be60ea1ffc76253295758f9128cf273c6e62"
+    },
+    "webshop_010": {
+      "candidates": [
+        {
+          "asin": "B00FR4V65M",
+          "sha256": "29c4d903d9bc31bcf7555bcbdb2cd5b80177b58501e58b3ac1340e46d029458f"
+        },
+        {
+          "asin": "B08SKT2TCH",
+          "sha256": "04a08f99460b6cc1470f82bd9c302ffdfd005b02c3094de6d9114f9c2bc8e730"
+        },
+        {
+          "asin": "B09SHRV5JW",
+          "sha256": "e2691a15fa8683904dbf4246ef21fa2624b08af7f6c56e2b32db4e05b5394966"
+        }
+      ],
+      "goal_sha256": "e174dbce4b8c93acc199a936ff3b45e337ae41155716c7f0eccf94462e3e668e"
+    },
+    "webshop_011": {
+      "candidates": [
+        {
+          "asin": "B06Y44FL9J",
+          "sha256": "d2290c41ce1e7d2119e06d1c996cf26c71e9ee766ac4dc6b982eef8a93678410"
+        },
+        {
+          "asin": "B07TPRMHFG",
+          "sha256": "eebd3276194f3851d9819b657a64fc96e20bd065c5733b3ebca1fa76c01b096f"
+        },
+        {
+          "asin": "B01MQH5VGR",
+          "sha256": "0ebf8ae6a050f66bc70257de6cf3a859ed56fad2a43cf2766978a4617063414d"
+        }
+      ],
+      "goal_sha256": "071e9f5bab4cb954d9cab2b1479cf63624729332c95c86f1518afe5f75eb9ca6"
+    },
+    "webshop_012": {
+      "candidates": [
+        {
+          "asin": "B06Y44FL9J",
+          "sha256": "d2290c41ce1e7d2119e06d1c996cf26c71e9ee766ac4dc6b982eef8a93678410"
+        },
+        {
+          "asin": "B00UN9GR8W",
+          "sha256": "1b0d71b663247fd6d41b973621724a89ea71bc7a88164380d6cd68986506067f"
+        },
+        {
+          "asin": "B083HXHG75",
+          "sha256": "89880b5c7762f2f43e29f2bda0197c75b11f42be6a862cb56a140744d9034ac2"
+        }
+      ],
+      "goal_sha256": "57426d2355858d23d413c9119f39c7858d211673b60383c51a09eb605d7849f1"
+    },
+    "webshop_013": {
+      "candidates": [
+        {
+          "asin": "B07H179NY3",
+          "sha256": "3dd46d94e179b522407fb401e710bbe71559befdce588e4a4d0ec40258c9e01c"
+        },
+        {
+          "asin": "B074J81XRB",
+          "sha256": "d9ca86f128344138cc371a0e79b6d520ff6c6dc93e1f16cb971e227e130dc381"
+        },
+        {
+          "asin": "B089ZJ7H1N",
+          "sha256": "2f948da7584b97a6e091e718c97af12948aa455acde669ec5ff52d58fc433c9f"
+        }
+      ],
+      "goal_sha256": "02d9846c0bfffcd942c29f9fe36f8b2e12baa49a73ceb91db5dcaa682d69da4f"
+    },
+    "webshop_014": {
+      "candidates": [
+        {
+          "asin": "B09CPZH548",
+          "sha256": "6230f5c0ea65051eb2bdc4290d8a6075a44dd0e0ff537228c056b6804a6fbb76"
+        },
+        {
+          "asin": "B07YCGBPRD",
+          "sha256": "42fc874064f3322591fd2656dbe2b862ac27b384b7ce6bd8b1112eb9703a4d4a"
+        },
+        {
+          "asin": "B08QRHVS6N",
+          "sha256": "da95ca749e53524b0a6b8f25078d4c1c31439abe0e2cc69f11de9dc462c36ae8"
+        }
+      ],
+      "goal_sha256": "1f07554b5377063d8fecefe89277d83040d45863568a900aec24ddd83397e485"
+    },
+    "webshop_015": {
+      "candidates": [
+        {
+          "asin": "B01LW6NN8T",
+          "sha256": "88e1590837f76c100315822184cb528466067fad564bfba29c8c76f880f06028"
+        },
+        {
+          "asin": "B09FXPRZN5",
+          "sha256": "cc0cdad20ef982a5dce18ca65e93c7e59f500ea7c2e2299ac060d8e9c59594a3"
+        },
+        {
+          "asin": "B08TGMZX1F",
+          "sha256": "4039b949eb0a1ba8a577ea722782181859c76dbfd7a4b75674c8b6e10655fb23"
+        }
+      ],
+      "goal_sha256": "7fba6f5f3658f86b811c310ba6ad51a510166eb5de7517f8faefe8de1c2c1fd9"
+    },
+    "webshop_016": {
+      "candidates": [
+        {
+          "asin": "B09J2QLPR1",
+          "sha256": "162046469d1cf9086ad6969efa05896c104f67ee82ec70d90314b8e225979705"
+        },
+        {
+          "asin": "B014C9KQLM",
+          "sha256": "b9aec632dd15ceef3ee1f0c3e7e6cb23fca112f3af838d2a6c9d892ac19fef27"
+        },
+        {
+          "asin": "B08ZNVVZ91",
+          "sha256": "03d2f1f8d0475d15a8c4af769836f3011a65d33231dadcf9915f8443ddf386c0"
+        }
+      ],
+      "goal_sha256": "ae0b266cc2b67f2a79e8aae2ca47c5c35609b858583cd87d882ed86b5ddb7e85"
+    },
+    "webshop_017": {
+      "candidates": [
+        {
+          "asin": "B07H179NY3",
+          "sha256": "3dd46d94e179b522407fb401e710bbe71559befdce588e4a4d0ec40258c9e01c"
+        },
+        {
+          "asin": "B074J81XRB",
+          "sha256": "d9ca86f128344138cc371a0e79b6d520ff6c6dc93e1f16cb971e227e130dc381"
+        },
+        {
+          "asin": "B09CPZH548",
+          "sha256": "6230f5c0ea65051eb2bdc4290d8a6075a44dd0e0ff537228c056b6804a6fbb76"
+        }
+      ],
+      "goal_sha256": "6f90916bf35d2fda2b76217a19c1853ad18d271ebe016a406ad1d142d57b03e1"
+    },
+    "webshop_018": {
+      "candidates": [
+        {
+          "asin": "B01LW6NN8T",
+          "sha256": "88e1590837f76c100315822184cb528466067fad564bfba29c8c76f880f06028"
+        },
+        {
+          "asin": "B09T2MW12R",
+          "sha256": "13afee2ba5b7c9c3f2cdc827c83639767e1cd9eeda84c9f23a527c819d47ca2b"
+        },
+        {
+          "asin": "B09LC67HYC",
+          "sha256": "b4931b6d03e14a643e28fbf55eaea44cade9b6da17011829d58cc0d58eeddd3a"
+        }
+      ],
+      "goal_sha256": "e9bd0974d2ff3c25e1ef5f884432770bc46de173b3076a81dcb743d59c7d7aa1"
+    },
+    "webshop_019": {
+      "candidates": [
+        {
+          "asin": "B094Q7B3SS",
+          "sha256": "3a89e6b8e42b558f02e833b55ca833a5af5f4f5976061e910c19a573611e8713"
+        },
+        {
+          "asin": "B097RK2B2Q",
+          "sha256": "8343c128b7b974da4f4e6503a691d4b5925e8300c38f84b6f013488a595eb278"
+        },
+        {
+          "asin": "B00V6AB796",
+          "sha256": "0d6b68d75820a0fc44edc4f9d105fd9fe0bf022f400ca5143a2891e2aa21d00c"
+        }
+      ],
+      "goal_sha256": "563aee0ddb875883eae3da8ccd6f2ba9229c2760e42697eae20c34069a7217a0"
+    },
+    "webshop_020": {
+      "candidates": [
+        {
+          "asin": "B09Q67H373",
+          "sha256": "c59905c7231ccb55809864659b4b85454dc3c92789052a79dc976e54ba0bb381"
+        },
+        {
+          "asin": "B09PYSKD7H",
+          "sha256": "1b8584b03aef17701c335b509e9701b0059cf06bbd179f48c5e0754d4478f380"
+        },
+        {
+          "asin": "B01DJGWDBA",
+          "sha256": "98eb02572e1fcf94c25ab34a447e48503c3255d986b57bfcf6041748d15c105d"
+        }
+      ],
+      "goal_sha256": "2bd4f96e2bc50623e3840af00ba4bb0b0cfc838af14657ac364476b8b395013e"
+    },
+    "webshop_021": {
+      "candidates": [
+        {
+          "asin": "B09Q67H373",
+          "sha256": "c59905c7231ccb55809864659b4b85454dc3c92789052a79dc976e54ba0bb381"
+        },
+        {
+          "asin": "B09PYSKD7H",
+          "sha256": "1b8584b03aef17701c335b509e9701b0059cf06bbd179f48c5e0754d4478f380"
+        },
+        {
+          "asin": "B074FMTQNC",
+          "sha256": "54b22d0ec25fb2e9614c6bd761137c7402893c392ef5aaa3610abe1a566b6f9f"
+        }
+      ],
+      "goal_sha256": "da0229070fb9b8f43b75db47f793781d1eba091b2137a186a17edd3ca46ae9fe"
+    },
+    "webshop_022": {
+      "candidates": [
+        {
+          "asin": "B09KLQLLT2",
+          "sha256": "cf0fed29a791f8351e5f13983bbe7f93950b2b7cfb02e6cdb75e396f28ca30d1"
+        },
+        {
+          "asin": "B09PVPYWHB",
+          "sha256": "6139420fa2b9cfaac21c327bd5e4b13daf5fdf5309cc1a60d975c42a328b3068"
+        },
+        {
+          "asin": "B074Z315KK",
+          "sha256": "8849077fac71631e7ca6b24e0c9eeba239b2f20df7c78f244c278acdeff283a6"
+        }
+      ],
+      "goal_sha256": "e027a8c5ee0feac28c996f4d610c1b747e12fea5d25fe49b544204b0caf41567"
+    },
+    "webshop_023": {
+      "candidates": [
+        {
+          "asin": "B078WSND96",
+          "sha256": "5014bc5665f34ca5e92a465b1b429daf67b5f73301f2a27d67edc273061b8b0b"
+        },
+        {
+          "asin": "B094Q7B3SS",
+          "sha256": "3a89e6b8e42b558f02e833b55ca833a5af5f4f5976061e910c19a573611e8713"
+        },
+        {
+          "asin": "B079PH6955",
+          "sha256": "aeddc91cd1de45c54ad68667733ac5f4221e0d9a942a0ca44b21c3237584c807"
+        }
+      ],
+      "goal_sha256": "6296002b313c391f308620f3c6123eb571f2fbe0d0c7fe016e6460d79ca98e66"
+    },
+    "webshop_024": {
+      "candidates": [
+        {
+          "asin": "B09Q67H373",
+          "sha256": "c59905c7231ccb55809864659b4b85454dc3c92789052a79dc976e54ba0bb381"
+        },
+        {
+          "asin": "B09PYSKD7H",
+          "sha256": "1b8584b03aef17701c335b509e9701b0059cf06bbd179f48c5e0754d4478f380"
+        },
+        {
+          "asin": "B07F2G93BJ",
+          "sha256": "780858603c31c0268c6cb7f0e37d8369d1bb6a1aff188bfd5ff6b7ce7a90f607"
+        }
+      ],
+      "goal_sha256": "8fef382c4f1cb0432e95efd7ddeb99f1be64702360aa5e9b96f9ab9eefca463c"
+    },
+    "webshop_025": {
+      "candidates": [
+        {
+          "asin": "B09Q67H373",
+          "sha256": "c59905c7231ccb55809864659b4b85454dc3c92789052a79dc976e54ba0bb381"
+        },
+        {
+          "asin": "B09PYSKD7H",
+          "sha256": "1b8584b03aef17701c335b509e9701b0059cf06bbd179f48c5e0754d4478f380"
+        },
+        {
+          "asin": "B07HRFSNL4",
+          "sha256": "941d3dea41d866f94ff9a4ff1c29acc3569eee8a3440581f8fdb41c60451a562"
+        }
+      ],
+      "goal_sha256": "08f5a09fd44afd04e0e4e9e8c42e6ba2ba25c6fe62027c68b361e4ed0bab50a2"
+    },
+    "webshop_026": {
+      "candidates": [
+        {
+          "asin": "B09Q67H373",
+          "sha256": "c59905c7231ccb55809864659b4b85454dc3c92789052a79dc976e54ba0bb381"
+        },
+        {
+          "asin": "B09PYSKD7H",
+          "sha256": "1b8584b03aef17701c335b509e9701b0059cf06bbd179f48c5e0754d4478f380"
+        },
+        {
+          "asin": "B07L6DV555",
+          "sha256": "3e1379edc5a7565b50d45b21744048a29eec71a207606281c9baca2c4d3d4821"
+        }
+      ],
+      "goal_sha256": "e84fd8c7134dda0592bbe0d2f1ade3ab49586ed452e446cb747585f99de35fcd"
+    },
+    "webshop_027": {
+      "candidates": [
+        {
+          "asin": "B09Q67H373",
+          "sha256": "c59905c7231ccb55809864659b4b85454dc3c92789052a79dc976e54ba0bb381"
+        },
+        {
+          "asin": "B09PYSKD7H",
+          "sha256": "1b8584b03aef17701c335b509e9701b0059cf06bbd179f48c5e0754d4478f380"
+        },
+        {
+          "asin": "B07NZ173GY",
+          "sha256": "72aaa8542d8ce39881397a802fc94b441747dddcebb63405e7d7ad25d11be660"
+        }
+      ],
+      "goal_sha256": "643c8dfc908d1f43af16ec32971bfed35181d20bb81f1162dd7e5f8196fa1f16"
+    },
+    "webshop_028": {
+      "candidates": [
+        {
+          "asin": "B09Q67H373",
+          "sha256": "c59905c7231ccb55809864659b4b85454dc3c92789052a79dc976e54ba0bb381"
+        },
+        {
+          "asin": "B09PYSKD7H",
+          "sha256": "1b8584b03aef17701c335b509e9701b0059cf06bbd179f48c5e0754d4478f380"
+        },
+        {
+          "asin": "B07WMMYB6G",
+          "sha256": "54c487c534b6fe2815112edf10e8d937d6a1c4b353b55e4c2f2834aedd683c9b"
+        }
+      ],
+      "goal_sha256": "7ea7a61f64e5428096829a6d5c8f1f48edd7688a40a99f86bf740aed1915dc12"
+    },
+    "webshop_029": {
+      "candidates": [
+        {
+          "asin": "B09S3TWKSC",
+          "sha256": "a36495ef94b82916ff1d024da3835572811075673cfbfcbec35bd6fa97029899"
+        },
+        {
+          "asin": "B09RPRRNVP",
+          "sha256": "4ef5c0aa0abab9a7803c4467c51d30b02c171653ba530045be78005475f030e0"
+        },
+        {
+          "asin": "B08G8DXR5N",
+          "sha256": "c489a4fd1d47894d04f37bd51c8a85d4f2c4e82dca3322a35fa8244134719974"
+        }
+      ],
+      "goal_sha256": "6393cf2e54cb3bb1fa6d222d060d5ae037897dd0db247dad9f68be77762fc130"
+    },
+    "webshop_030": {
+      "candidates": [
+        {
+          "asin": "B09Q67H373",
+          "sha256": "c59905c7231ccb55809864659b4b85454dc3c92789052a79dc976e54ba0bb381"
+        },
+        {
+          "asin": "B09PYSKD7H",
+          "sha256": "1b8584b03aef17701c335b509e9701b0059cf06bbd179f48c5e0754d4478f380"
+        },
+        {
+          "asin": "B08HF132PN",
+          "sha256": "e02a7b51095b65254cdfa2878e9465e6fea3a0e2e382e7f1f3e67d94b6f8618c"
+        }
+      ],
+      "goal_sha256": "eaab2bbc72aa00ab3c5c47eab5ad736753996070f3518c430de328b441436796"
+    },
+    "webshop_031": {
+      "candidates": [
+        {
+          "asin": "B09QCVCYVY",
+          "sha256": "9398426a8e84b7d1dc6fae8575bd076050f0491c4105753cd13dfcc6db2e693c"
+        },
+        {
+          "asin": "B08Q43LJKJ",
+          "sha256": "9c6cd7ac9819b50f5e20044367b236c9a34da8a07fd411b0ea816cb791bc3166"
+        },
+        {
+          "asin": "B08KYBVQ46",
+          "sha256": "63653fd8b5637bd110f51607d3bc2caa5611ce2dae97161e088c30831c43aa2f"
+        }
+      ],
+      "goal_sha256": "fc1b5d1aaea569a3039f83b3086bf9563de97b61d37c43ed2747854f3ede8a44"
+    },
+    "webshop_032": {
+      "candidates": [
+        {
+          "asin": "B09RPRRNVP",
+          "sha256": "4ef5c0aa0abab9a7803c4467c51d30b02c171653ba530045be78005475f030e0"
+        },
+        {
+          "asin": "B08Q43LJKJ",
+          "sha256": "9c6cd7ac9819b50f5e20044367b236c9a34da8a07fd411b0ea816cb791bc3166"
+        },
+        {
+          "asin": "B099WX3CV5",
+          "sha256": "c48663e1b20a6418e6cc2dc357a36376830f4788b22bc9c1484c242e8d60791c"
+        }
+      ],
+      "goal_sha256": "0b768eeb0e078f6060cd60a27fcb777df904cb9bd08353e7e4fb2531ba3db12d"
+    },
+    "webshop_033": {
+      "candidates": [
+        {
+          "asin": "B09RPRRNVP",
+          "sha256": "4ef5c0aa0abab9a7803c4467c51d30b02c171653ba530045be78005475f030e0"
+        },
+        {
+          "asin": "B08Q43LJKJ",
+          "sha256": "9c6cd7ac9819b50f5e20044367b236c9a34da8a07fd411b0ea816cb791bc3166"
+        },
+        {
+          "asin": "B09C8YNWWB",
+          "sha256": "5a347bfca38d046436ff9b9eab901137662b1e2a7d451cb98d8da87d8acb058c"
+        }
+      ],
+      "goal_sha256": "011bd4d7655928de085fb6046b005edd38a31b7930437792038557e52f1bce28"
+    },
+    "webshop_034": {
+      "candidates": [
+        {
+          "asin": "B07Z9M6KH1",
+          "sha256": "d21dc507ed7d232504cb9788076f5da6d7b687f85f22745d30b03a1301dc6e69"
+        },
+        {
+          "asin": "B01DJGWDBA",
+          "sha256": "98eb02572e1fcf94c25ab34a447e48503c3255d986b57bfcf6041748d15c105d"
+        },
+        {
+          "asin": "B09KM7X1G4",
+          "sha256": "55321df59e151a6f2bf5a5ef051b83983fabedf4ed04aece21da7d89f630edc3"
+        }
+      ],
+      "goal_sha256": "82e45c65af1b3233ed7d2247586e98fad43451f9e3f9d757b3e3d344149beac7"
+    },
+    "webshop_035": {
+      "candidates": [
+        {
+          "asin": "B09S3TWKSC",
+          "sha256": "a36495ef94b82916ff1d024da3835572811075673cfbfcbec35bd6fa97029899"
+        },
+        {
+          "asin": "B09RPRRNVP",
+          "sha256": "4ef5c0aa0abab9a7803c4467c51d30b02c171653ba530045be78005475f030e0"
+        },
+        {
+          "asin": "B09NDS8F4V",
+          "sha256": "35165bb85a77f1fa939d7cb29f9d51c8b24515d4a1d8ee650330a0eee8fdede2"
+        }
+      ],
+      "goal_sha256": "695146d0712dae3fb2816da07d67bfa6843abf271757926a16a2578d298be03e"
+    },
+    "webshop_036": {
+      "candidates": [
+        {
+          "asin": "B09S3TWKSC",
+          "sha256": "a36495ef94b82916ff1d024da3835572811075673cfbfcbec35bd6fa97029899"
+        },
+        {
+          "asin": "B09RPRRNVP",
+          "sha256": "4ef5c0aa0abab9a7803c4467c51d30b02c171653ba530045be78005475f030e0"
+        },
+        {
+          "asin": "B09PBG3GYB",
+          "sha256": "f3cd3e603684e0d69fe80c1d0e305baf34a3bb4f7bb80c61f76be295bb8000b9"
+        }
+      ],
+      "goal_sha256": "e6f394bc7b33f75e4f1bcfe0bd40d8817f2a5a28048af51bcc3678036373b725"
+    },
+    "webshop_037": {
+      "candidates": [
+        {
+          "asin": "B09S3TWKSC",
+          "sha256": "a36495ef94b82916ff1d024da3835572811075673cfbfcbec35bd6fa97029899"
+        },
+        {
+          "asin": "B09RPRRNVP",
+          "sha256": "4ef5c0aa0abab9a7803c4467c51d30b02c171653ba530045be78005475f030e0"
+        },
+        {
+          "asin": "B09PL5W9PD",
+          "sha256": "fae81d1d6bec1243190d5ab41b4baf95620e9bd445ef94c234d8cf2e5694b0f2"
+        }
+      ],
+      "goal_sha256": "18baa4b3f44d7795ff92e5c3413a5fa1c5ff50915dc69fdb9d1d833b1e232ac9"
+    },
+    "webshop_038": {
+      "candidates": [
+        {
+          "asin": "B09RPRRNVP",
+          "sha256": "4ef5c0aa0abab9a7803c4467c51d30b02c171653ba530045be78005475f030e0"
+        },
+        {
+          "asin": "B08Q43LJKJ",
+          "sha256": "9c6cd7ac9819b50f5e20044367b236c9a34da8a07fd411b0ea816cb791bc3166"
+        },
+        {
+          "asin": "B09S6LZYHQ",
+          "sha256": "df1e4e74caccecaf4766f00bf9aa50c575e4fc280de7b43c2c885952a118ab20"
+        }
+      ],
+      "goal_sha256": "4dcabd1845b12554f622c0a206bc794c0e6144b2eb64b6c25e740c17df918134"
+    },
+    "webshop_039": {
+      "candidates": [
+        {
+          "asin": "B09DG3YTHY",
+          "sha256": "59873b57b5fa5f927dee45c5541f3793ffad0b18107a6b43b5889d9ec7f9b884"
+        },
+        {
+          "asin": "B09P65MG4G",
+          "sha256": "94c1c9fb056b4b355867d46338b29b127e7a0a9ff0275bf21b4d896876ff41a2"
+        },
+        {
+          "asin": "B079N3VLRJ",
+          "sha256": "12f049f19f14cca610214cbf59d86f60f28f94a49075683e3a084db0d8c96fdb"
+        }
+      ],
+      "goal_sha256": "60054b55b10eabcddea12d7bd2522cddb84e15773ae6b8afcac7ec1dbe2b8338"
+    },
+    "webshop_040": {
+      "candidates": [
+        {
+          "asin": "B07DRFDWVT",
+          "sha256": "27e1e163ea76fc2155789e134b4bae19aa35792e20de1bd7f651c17b1ef2a4e4"
+        },
+        {
+          "asin": "B08TGV7SP2",
+          "sha256": "216b343057067300d6143c6c9b53f8a0ab1b0a0494b180991ed27489fb09c2f7"
+        },
+        {
+          "asin": "B07G4HJR5V",
+          "sha256": "c409098e97dfaedfdfd25e80da50be3aaaab86f5ef902d35f901eb977ebb90f8"
+        }
+      ],
+      "goal_sha256": "aed1278be3e87ba57b695ec0a93bca4b4cf58843006e265948172df47b77d87f"
+    },
+    "webshop_041": {
+      "candidates": [
+        {
+          "asin": "B09DYFZM1X",
+          "sha256": "d18145d362a542df54298185bba2ad327bc71416c7f8ee54724d6c0a7379b16b"
+        },
+        {
+          "asin": "B07V5WMYXS",
+          "sha256": "d2851c99ac6ae904bf044e4800484efea9ad7da962a70bfab140615cc833ec50"
+        },
+        {
+          "asin": "B07P24ZMXK",
+          "sha256": "a4053496247618b974bb3ed39203350c6a0610db0fb0cbe8bd97c41dc27df2c9"
+        }
+      ],
+      "goal_sha256": "cbe60a9f96d64f547b2978de05b1e792bfe019550783917abc845217934e5867"
+    },
+    "webshop_042": {
+      "candidates": [
+        {
+          "asin": "B09LHM4WQS",
+          "sha256": "f583119a7d888525973e40fa0c343dab5e11dc348cb77192dd1a3ac4aa7f4d1b"
+        },
+        {
+          "asin": "B0784G74Z9",
+          "sha256": "d9545f0bb2927db628d6a7235e3ee8fbda93c183c79f1acbae821ba69fbc75b3"
+        },
+        {
+          "asin": "B07ZBCF88X",
+          "sha256": "06c3ea9c77a5ddf8b55a3929ffa752f474bbc3d927de4a4124c59c4ba7eeef4f"
+        }
+      ],
+      "goal_sha256": "dc60f76bc6c96a1d015c8ea161f021aedb304f9b8afe4f4c06388944975313f1"
+    },
+    "webshop_043": {
+      "candidates": [
+        {
+          "asin": "B09LHM4WQS",
+          "sha256": "f583119a7d888525973e40fa0c343dab5e11dc348cb77192dd1a3ac4aa7f4d1b"
+        },
+        {
+          "asin": "B06Y3VLDFB",
+          "sha256": "fff7e466eaa21ba813748ae462205825420fc3a97674dfebba0548973041ffe4"
+        },
+        {
+          "asin": "B09688C4XM",
+          "sha256": "48e3397368c7531e97f7d74e42624697a64b06a649ff14aea321803dcc7cff10"
+        }
+      ],
+      "goal_sha256": "b38a2c4fe015f1ae7e2b6f5e28429c223505a4f2bf4752418c339fe9747be262"
+    },
+    "webshop_044": {
+      "candidates": [
+        {
+          "asin": "B09LHM4WQS",
+          "sha256": "f583119a7d888525973e40fa0c343dab5e11dc348cb77192dd1a3ac4aa7f4d1b"
+        },
+        {
+          "asin": "B0784G74Z9",
+          "sha256": "d9545f0bb2927db628d6a7235e3ee8fbda93c183c79f1acbae821ba69fbc75b3"
+        },
+        {
+          "asin": "B09B77K9YQ",
+          "sha256": "50c1386b2251bc64ba78dd1616dd00e4cbc42fd8fc193549791d1a8e6ad8ee08"
+        }
+      ],
+      "goal_sha256": "0a3f23d6029017c375d9960e3bbb56c0a41a4847041aa14acd1251664b798660"
+    },
+    "webshop_045": {
+      "candidates": [
+        {
+          "asin": "B09S5KV1MY",
+          "sha256": "3d54d2f0376c8049e6a36bc6c7b0b5e0da23b735a2c3c7432bccfbdfa6d61083"
+        },
+        {
+          "asin": "B06XDG8XFX",
+          "sha256": "8f20c28c5280254814eeecb72fb555b946dbb1ae6df2ac45ac8a6c6ff0085b74"
+        },
+        {
+          "asin": "B09C8FZ9YS",
+          "sha256": "77b50541c7d58af28dbad830fcba104bccb311758f7c54060899fa43a963ebbe"
+        }
+      ],
+      "goal_sha256": "a616abfe0efc51884d0181c25ecf5ab4676744576e5282636a8f253da824b64a"
+    },
+    "webshop_046": {
+      "candidates": [
+        {
+          "asin": "B073P9Z1K9",
+          "sha256": "b43476d7be826e9cb350379f3e733ddfa8ef635461fcd61a780ad725a477fbe0"
+        },
+        {
+          "asin": "B08XZ58NCK",
+          "sha256": "303edfd9f2872d393d5582660f852982c7a49495429c0bc6c85bb30380b8e003"
+        },
+        {
+          "asin": "B09P58VY9G",
+          "sha256": "8514802311d6e071a667670d39c7f30198f801b4feb8a4bd20b0f3676e212bd0"
+        }
+      ],
+      "goal_sha256": "0a4a6c86d8c036d3721933930dee940092a54c22b4d905004f4975916e5347b9"
+    },
+    "webshop_047": {
+      "candidates": [
+        {
+          "asin": "B003I567W4",
+          "sha256": "70014c64c1f1bee3d8981dcae81fc741fb3622504cc5d6a51ce91347012979de"
+        },
+        {
+          "asin": "B08WKT3X4Z",
+          "sha256": "05a3f4dd3e76eacda93cb64cb6b1be93ecf6b75914f5cedbffeb0e081e9cc1ab"
+        },
+        {
+          "asin": "B0017WNF34",
+          "sha256": "6e36d7b3e0aea16c18a560df591145d118dc75f922121f4122ace7c300ddcb8e"
+        }
+      ],
+      "goal_sha256": "9dcaa580ef1b0dc1c4447d0741f928beabd42cb1c428f20527d6ab58a5a316d0"
+    },
+    "webshop_048": {
+      "candidates": [
+        {
+          "asin": "B097DSB79F",
+          "sha256": "7ec29693e283a281ed5d59b8ead1b8135b4152e349e11ed6445fe3a7e469d2ca"
+        },
+        {
+          "asin": "B000YG3DWC",
+          "sha256": "a7bcf1418b184cb20fc8879a5b9ced222280b1a2aa87f1e1326e38eae823d028"
+        },
+        {
+          "asin": "B07FM9K5S3",
+          "sha256": "71113d2a9e1fc6817aef00168cd7b27190c5f907b17ebbd0a44f550b81c50a14"
+        }
+      ],
+      "goal_sha256": "c72911f7f21181ea39df675bbc91b003f20a2fec4608627bd5d8bf198d752e08"
+    },
+    "webshop_049": {
+      "candidates": [
+        {
+          "asin": "B08P28NXH3",
+          "sha256": "402f875d0e667f0ba703f371f531da4a03e5286d47fb831e7f3ae93d5b724d84"
+        },
+        {
+          "asin": "B09KRL9W5C",
+          "sha256": "55c60e2b424538c02a906d58cf2901356a2b79d29121eae2ac67205651ae106a"
+        },
+        {
+          "asin": "B085W9G2QY",
+          "sha256": "8935f88b4b54826a68eb0477d78a3cd4970db1a8ac363f19634541b3459b9059"
+        }
+      ],
+      "goal_sha256": "0a0437713974f3f2264f7c992663c4484eb674f55b836b6e850b19a073b9b250"
+    },
+    "webshop_050": {
+      "candidates": [
+        {
+          "asin": "B08P28NXH3",
+          "sha256": "402f875d0e667f0ba703f371f531da4a03e5286d47fb831e7f3ae93d5b724d84"
+        },
+        {
+          "asin": "B09KRL9W5C",
+          "sha256": "55c60e2b424538c02a906d58cf2901356a2b79d29121eae2ac67205651ae106a"
+        },
+        {
+          "asin": "B097DSB79F",
+          "sha256": "7ec29693e283a281ed5d59b8ead1b8135b4152e349e11ed6445fe3a7e469d2ca"
+        }
+      ],
+      "goal_sha256": "be70436216dec4b71bba5af7770d68f16b48d19c97dcba54c4bc3bba0386f326"
+    }
+  },
+  "products": [
+    {
+      "asin": "B0002J1HOC",
+      "sha256": "db71747921aef29c6e18005d8ac59c5cbbd868ea620c4dbd678e5e0b7d641177"
+    },
+    {
+      "asin": "B00062IG3A",
+      "sha256": "fa087ee9101d6001ccc4c25c52c417ef5f483c49fc40c998c3dc0353a913831e"
+    },
+    {
+      "asin": "B000EMWBV0",
+      "sha256": "41cf5be462dacc1c301bf68bc0cc17b8912db947dfc47f4e190487a57f499c83"
+    },
+    {
+      "asin": "B000GLTJ3M",
+      "sha256": "997823f8dfed79ee2dd27a2a3af8e76b18e5c4f4671fac624d24066a3b3917b9"
+    },
+    {
+      "asin": "B000GQ4KX6",
+      "sha256": "0c272a7f5a38b169e8bf75b2344ea67938dc7e7c5cc060106179adea46c17051"
+    },
+    {
+      "asin": "B000J3HZXS",
+      "sha256": "f8a104fa533f6d1ebd20bf94a5dc3280ae772efbf15d6c5673bdb9f2fe092a48"
+    },
+    {
+      "asin": "B000JS0V70",
+      "sha256": "688083d0a6fca6b71134cb7e37848682a69896d2d8f010282e089c6145cbcbcb"
+    },
+    {
+      "asin": "B000SKM4CE",
+      "sha256": "ddcb739512d3793c5cad6d705bff0e8e22d769f64fd0676e075d026540c7e2a0"
+    },
+    {
+      "asin": "B000V53HHC",
+      "sha256": "b23a35e3840b0201f983674948090b80d6622a5a6c137a7e0b17f3abb94f997d"
+    },
+    {
+      "asin": "B000VDV2F8",
+      "sha256": "f76548983615ab5d6558975dafc573716e20a31566bf0e80407331bfef25fb81"
+    },
+    {
+      "asin": "B000YG3DWC",
+      "sha256": "a7bcf1418b184cb20fc8879a5b9ced222280b1a2aa87f1e1326e38eae823d028"
+    },
+    {
+      "asin": "B0015DH8AQ",
+      "sha256": "ff4550fc8db14d912fad31f9765a029fc34d938922ad0fc31b6cd7030caf7c8a"
+    },
+    {
+      "asin": "B0017WNF34",
+      "sha256": "6e36d7b3e0aea16c18a560df591145d118dc75f922121f4122ace7c300ddcb8e"
+    },
+    {
+      "asin": "B001B4NFV0",
+      "sha256": "f38d5caf3af338b54440e0274660a1fbff3e2e74115382917858b90c63402fad"
+    },
+    {
+      "asin": "B001C6JXJU",
+      "sha256": "068d304243962694b922a42cad54ec6021b5922701eaac1135b8ef084784560d"
+    },
+    {
+      "asin": "B001E77OCU",
+      "sha256": "adec8abc23ee3a57f07130c72763c68f60b03016a8cdac2557ae86b18c9cf973"
+    },
+    {
+      "asin": "B001EHF3KK",
+      "sha256": "56ecb5d5f91dbac8b071f8e649eb08b820ca0d4b6c3aa52a88f924607caef3d3"
+    },
+    {
+      "asin": "B001GCVA0U",
+      "sha256": "92f8f2fcde6d0442049ce047abb36c507b9001fb7e816e736fe9a7fe7c6a98ee"
+    },
+    {
+      "asin": "B001IGMS28",
+      "sha256": "14715dd3014ace9bb872af99725c00c8c319406e452bd34e336556cc4d1fc230"
+    },
+    {
+      "asin": "B001J6NXFS",
+      "sha256": "7ea79a7be1f7fcf5f33213407f2452a1c55281e72d29ffd1c1ee51566d3074e0"
+    },
+    {
+      "asin": "B001JEPWD6",
+      "sha256": "064441da8d59b2bb1447f57a6616611d00ed7eca793f87e9026f874b74c460c1"
+    },
+    {
+      "asin": "B001LDRMVU",
+      "sha256": "da376a6af7ec346ae7f2e6c8901c4ff6ff43bc611a01b05eaf24e3c5e29cd668"
+    },
+    {
+      "asin": "B001P06Q0W",
+      "sha256": "238de3e26a1179c60775c2bf7b1e77855da24a770d84fee31690cfd1b2f09696"
+    },
+    {
+      "asin": "B001PTGCD4",
+      "sha256": "0518bcb5491272a7b948681e6444218f9b3868b98c5f9916dcb76a1a46152e00"
+    },
+    {
+      "asin": "B00272NBN2",
+      "sha256": "746265344c4c0e7d4c3531efe1a8d010b9e05d52238676e231315b4bd799bef0"
+    },
+    {
+      "asin": "B0029LHT7A",
+      "sha256": "1a209f1ab492ece59bd280edddbde520ec3b7de2501c43fdb0438fc91b3e12ed"
+    },
+    {
+      "asin": "B002AO9GSG",
+      "sha256": "37b3498a84d3c28b2488c1f2342372ab765d845732ee55479bbba6e43316fe3a"
+    },
+    {
+      "asin": "B002C56QX6",
+      "sha256": "82916432c3c1b986f6f871c3432d6ddea65a992ab3e3ed15bab7570f04fb49ca"
+    },
+    {
+      "asin": "B002RRT0NM",
+      "sha256": "958fdc6883d9098172cf92780b225f4642517cc78da173f1be006339a899f62c"
+    },
+    {
+      "asin": "B00390ALA2",
+      "sha256": "a00953bb69f2e2b755ffb50ca595a79ab3273e69c5fa6b5508aa6a179d2a0f49"
+    },
+    {
+      "asin": "B003FPD3IS",
+      "sha256": "075e75845f2e35977f721a82273a51298a0b536ac4c56b12d544840b93c9f79c"
+    },
+    {
+      "asin": "B003HBR86S",
+      "sha256": "c5857da5f52cecb0de22a341c6641dd25bea90b5e22d00b675b407fc560b0229"
+    },
+    {
+      "asin": "B003I567W4",
+      "sha256": "70014c64c1f1bee3d8981dcae81fc741fb3622504cc5d6a51ce91347012979de"
+    },
+    {
+      "asin": "B003QB1A72",
+      "sha256": "40470e7c56a222b700f5804c6a6153266d28874959297393b5ca7b2661dfaa6f"
+    },
+    {
+      "asin": "B0046VILG4",
+      "sha256": "8dc9d3a17e963b0bd9eef955a5958f484cac6f2786376f0d1e2e44e90cb780be"
+    },
+    {
+      "asin": "B0048U51N4",
+      "sha256": "d9cbb62d677960e3de3fd5b117a034aeabf748985f58f8496407a656cd0094b2"
+    },
+    {
+      "asin": "B0049KSSKQ",
+      "sha256": "1135aa4348e50854647de8204a88f192b4e1748a1ab0226c643088253be7d8ca"
+    },
+    {
+      "asin": "B004A9L7ZO",
+      "sha256": "b5efabc54b957e88d49b66a5b5dec4b31d7901c70931f85b46a2ecff1673855b"
+    },
+    {
+      "asin": "B004EEG95I",
+      "sha256": "bbf034cf1e61ff4cd9e3c67f6921353b2ca26b99fb0463e7ad6d9946a07d3365"
+    },
+    {
+      "asin": "B004FG6BV2",
+      "sha256": "fbcfddc0262a5f0dac2353eafc983cf209dcdd43426c488d7e60dd7e0ddd370b"
+    },
+    {
+      "asin": "B004HO58MA",
+      "sha256": "0b72c08b32fcb278ecbe22ca863a743fa689357c0d213f12cb621aff59e911a8"
+    },
+    {
+      "asin": "B004K6B5TK",
+      "sha256": "65f6b514e9494073ad2ebd5be6e7c843adeead230065d25e2e7b860bcde92dd2"
+    },
+    {
+      "asin": "B004L4D6FW",
+      "sha256": "0a8721d648d193d3da51f23253da23446db3dc48b98ec3769fc48169cf85763b"
+    },
+    {
+      "asin": "B004LCZEJK",
+      "sha256": "e210d11bb8cc6e616373057767b11a923117f4411fdff8f7124bd613a5f21b7d"
+    },
+    {
+      "asin": "B004N1T7VK",
+      "sha256": "47b0d4ba8086e3c7bac5488cf791c45750fe2dd0fefc55de56ccd85798370e94"
+    },
+    {
+      "asin": "B004PCJTR4",
+      "sha256": "3a9df093835265bc293400443c263a9c7a551cbac07f7d6f83259bf42e28ab14"
+    },
+    {
+      "asin": "B004PD3K46",
+      "sha256": "a344b255741f18b75199c48dddb3407fd05b9c08211ee2f45771b8a0327392f7"
+    },
+    {
+      "asin": "B004Q5CYH2",
+      "sha256": "cbbe27c66704fe76487914538f6524de4537913c0ccba8ae5b2fe59712d8b27a"
+    },
+    {
+      "asin": "B004RK7I2W",
+      "sha256": "a1dc59335c34d106649ea950ea942ade4ac643ce327eb66cef13110b917af064"
+    },
+    {
+      "asin": "B004TSFEBY",
+      "sha256": "764bb5d5064b7706c6ccea403d9057bd4589b78af3a45c19410302fab8efae1a"
+    },
+    {
+      "asin": "B004VMVLLU",
+      "sha256": "faa23167b525b26cbaeb6760eb7973f1408e5defe3fa1688ebad82852787bcb4"
+    },
+    {
+      "asin": "B005B75PDO",
+      "sha256": "cd7abc25188e9c850b8278a04495fc95784ce6e7438972b5979d92aab74c0f5f"
+    },
+    {
+      "asin": "B005F2EVMQ",
+      "sha256": "5b69d17e1e44aabf0b21d21fe4efb159e851d2cb80b39d6c9c96592a1767d2e1"
+    },
+    {
+      "asin": "B005P0T90C",
+      "sha256": "8ddb3f9894db935680486f004aa240513a6db958b013166b4a96887eeaa27c1c"
+    },
+    {
+      "asin": "B005WXS61A",
+      "sha256": "364939fc3139b440e1c30517ba3351fcc0cdda0af9ddc6934434b83f441e15fd"
+    },
+    {
+      "asin": "B005X7IXTK",
+      "sha256": "e4388827b3a755eee57f283218c2cda81d1ae8317fd1c007b9eef08d1a9dbe57"
+    },
+    {
+      "asin": "B0065YIB8I",
+      "sha256": "6b36bf05e05dfcb3bb1da85fbfdbe03126055f273fb2e150ca5b4567a2e2dcfb"
+    },
+    {
+      "asin": "B006G5CYAM",
+      "sha256": "15999b4ca81440a6fa87203d52b5ff7b9af1c2dab0ef0d76e95b008b2ff209e6"
+    },
+    {
+      "asin": "B006Y3IDMO",
+      "sha256": "668935504e9e2798d8ec79415f8bdcd92c66269b71607ddfe0d478e632fc6846"
+    },
+    {
+      "asin": "B0073AC440",
+      "sha256": "ad5a9c915c236134e11836a6cebdc4c9502bfd1ef75a7be4c2a824d0f4602359"
+    },
+    {
+      "asin": "B007F4B69S",
+      "sha256": "a5a3b623ef50ec302cc42d5ba66869f83404e60a36fc1005803398ebb07a44eb"
+    },
+    {
+      "asin": "B007PCP2OU",
+      "sha256": "4774fbd6a590fe80df9362f2d664e95195023b2c65d82387c05994a95bab722a"
+    },
+    {
+      "asin": "B008QA6YOC",
+      "sha256": "e876d31e2b44e1f8eb9f5ca965c463a03d4a41447f06e6c81cbc2eaca1d36fa6"
+    },
+    {
+      "asin": "B008QYOGZ2",
+      "sha256": "7257e1eacc635b570f1fa8d8449884fbfefed747da16a5444d756735ebc4582d"
+    },
+    {
+      "asin": "B009AFLXZM",
+      "sha256": "ed47f4edb406af1a4d65784422cdf79b57f2e912397dca9b9b98236c12afc472"
+    },
+    {
+      "asin": "B009EEVDSQ",
+      "sha256": "19d0048c10160315242d7b41fe7d167c4bb253125355d3f84c54149a1799d4b3"
+    },
+    {
+      "asin": "B009LHWYO8",
+      "sha256": "bd94e5a7c6e6c4b4998af8b9ef499265b0f28578cdffbcd8079022bf6bd4f8e5"
+    },
+    {
+      "asin": "B00A0WG5KW",
+      "sha256": "e14a56fcc617b5dc1a84851d663212ae91511391cf44abc9eaf164dcfcb76613"
+    },
+    {
+      "asin": "B00A974J3I",
+      "sha256": "f7dbb697fe0ab082d4d1af905854bf65b64984f6d1483364024ea623f9d798f7"
+    },
+    {
+      "asin": "B00AY1SXW2",
+      "sha256": "fe1673cff7be60cc4269a6b00a838ee151cca561b85c0c811b4a47f1283ace6c"
+    },
+    {
+      "asin": "B00B04344Y",
+      "sha256": "fc2dcf67c433d6b7cc11019cc5a52d309ac179239f909e2af9ec6957bf6a938a"
+    },
+    {
+      "asin": "B00BL2YE2Q",
+      "sha256": "d66a6479fd44f7938539f3564638922744c41128e54767e17b9c2125e5ce6309"
+    },
+    {
+      "asin": "B00BT1QVW0",
+      "sha256": "42dc5fb1c7be6321bd33852cbb85871c4969a18420976ecaf00239c97d8badaa"
+    },
+    {
+      "asin": "B00CHSKYKE",
+      "sha256": "e698982b70007ecd158dfd7228143756521a460113b22ac73a55b1a730c44134"
+    },
+    {
+      "asin": "B00CQ7PQYU",
+      "sha256": "a58b974167500fe5458f525f67fce432b5a83747b9835a26fa53398ca2621692"
+    },
+    {
+      "asin": "B00D43URUS",
+      "sha256": "fbc50453b6a7defddcc4d657acc5ec7afc8209434830cdc22305d1d247b19e0d"
+    },
+    {
+      "asin": "B00D4NQQ7G",
+      "sha256": "2bc740d7ce0a430607b14e7a126eef5e11ab698c9c938bc5300b597de285935b"
+    },
+    {
+      "asin": "B00DGDBYQC",
+      "sha256": "1a4c6e2ddb70cff53a4afc2ea4581d6a59fc7770587781b41706a4d406944fbc"
+    },
+    {
+      "asin": "B00DL08RWY",
+      "sha256": "476a018970beb5381198be7419f8bfbdc89c495dc30319432690f8ab3070519b"
+    },
+    {
+      "asin": "B00ECNSAXU",
+      "sha256": "bc3fbe1487c265392df28d8dca4580e8da3a90673294d6c6509796cdc706e6de"
+    },
+    {
+      "asin": "B00ED8OH2C",
+      "sha256": "3197bf5a199faaf400c3df449bab3f18e504a32cfcc307d32a85c852441f77dc"
+    },
+    {
+      "asin": "B00EY177C0",
+      "sha256": "16e234aff698641b13d45c1a52bb231c085c64670d7911be970afafc284efc4e"
+    },
+    {
+      "asin": "B00FBPHZKC",
+      "sha256": "b61f76ac0f9923f9587007d11fb2de51631edad17280014424b2f5d9b097a59d"
+    },
+    {
+      "asin": "B00FR4V65M",
+      "sha256": "29c4d903d9bc31bcf7555bcbdb2cd5b80177b58501e58b3ac1340e46d029458f"
+    },
+    {
+      "asin": "B00GMQ4WRI",
+      "sha256": "f289a9cc7e259aef7546700906274cb396b7766e2f878f35c001380fbf91c804"
+    },
+    {
+      "asin": "B00GUQZHJW",
+      "sha256": "539546f547e655e5d34bd9ac43f184bb06408ed6dadbb2cebff3084e6f94e552"
+    },
+    {
+      "asin": "B00HTXJLL0",
+      "sha256": "88c825d144c8c764a19cd9dc58398295e44078b0698e91359d2ebed07d932dd4"
+    },
+    {
+      "asin": "B00HWHS3ZS",
+      "sha256": "3d7a4d5a437a98dec6ff4839549bc60a490c54bc230cf7b76d81adee1e706cb7"
+    },
+    {
+      "asin": "B00I3O3BSS",
+      "sha256": "14b2d0661bd3d6211f3dd60e2454c951575f0929c554fc0c03525764a600e8ea"
+    },
+    {
+      "asin": "B00IB6AW4Y",
+      "sha256": "63c90a1dfdf341a821eea1608e6ed67e80363ed2383cf85d963e01a88663843d"
+    },
+    {
+      "asin": "B00IG0RDNI",
+      "sha256": "983ea3df8ddb6f1f60a04b8c18ee319c1c7ff3b52d8b2a23dcce65add69aa18f"
+    },
+    {
+      "asin": "B00IKXU4OQ",
+      "sha256": "fdc16273761c9fe974155add0063e810ac25e745b1d1c46eabc388e69e9b9fad"
+    },
+    {
+      "asin": "B00IMMU4G8",
+      "sha256": "7e30708a07035272d8fb700ae0f8a7a10e31dce51a8c5b05b1e92094ada566f9"
+    },
+    {
+      "asin": "B00ITCBD3Y",
+      "sha256": "06dd8bb4d4852eb1952c39d9ba280c57c7fd8bd4ce3c3a30003817a9c63c513f"
+    },
+    {
+      "asin": "B00JGBJD3E",
+      "sha256": "5a876017dc622370ffd2543c92f1f6db4c13d4c1d937422b011d149cf806f2bf"
+    },
+    {
+      "asin": "B00JH23QMQ",
+      "sha256": "7ea952ad378be57e1909bf4287cd9f53c627f993c0d510c735c9d58d10990108"
+    },
+    {
+      "asin": "B00JIKV6E2",
+      "sha256": "8c600f3544ae8a8cc77b595a120c4c018ea64e7275e69a4fd7738b1d5cdd57f1"
+    },
+    {
+      "asin": "B00JISMSG4",
+      "sha256": "d0ad8832cf3678ce801d7e50b6d23780b6aa5c4a202e0c4f1e2785a1b1059b74"
+    },
+    {
+      "asin": "B00KL9G3Z6",
+      "sha256": "90a586ea3787b9e90c3291e028a12b0f8711f13f6c592f7c2bc9c1b2c667e55e"
+    },
+    {
+      "asin": "B00KM40FHM",
+      "sha256": "5e43a4b0bbe1349c39190a198ead94d4d925eed759262168fe5309477850aa2c"
+    },
+    {
+      "asin": "B00KTPKPQA",
+      "sha256": "5ff0a4e1e49efc4b6a5fe3c05fb02da9697b496a99234c5ee87535c91516fec1"
+    },
+    {
+      "asin": "B00LT8T9F4",
+      "sha256": "6e94cfa90c0fbfcee7825d21015b6409c515e7d464a22084c9039eb6996ce3ae"
+    },
+    {
+      "asin": "B00M777566",
+      "sha256": "88fc0146757a6b82af29ede57084d8007356ecf7608acd511b81ce726dec1bf6"
+    },
+    {
+      "asin": "B00N6Y8ORI",
+      "sha256": "bec7d121f75de1a89877fcd1c5865089c3840ee16ef29cca59db9b96027828e4"
+    },
+    {
+      "asin": "B00NCSNO78",
+      "sha256": "204aadd2054ddf746ba87d6fc4e62f0c097f246fc3af9b21d85478ae4792e477"
+    },
+    {
+      "asin": "B00NFV6V3Q",
+      "sha256": "77306a5cb884bb778eda68e3f8ed24ff82be6978a7e43e48a92c404b2b955e4b"
+    },
+    {
+      "asin": "B00NYLV8EY",
+      "sha256": "1cbc533e4619cbc4d36c7251e4155eba594b453bc29478edaaa271fcfce3e639"
+    },
+    {
+      "asin": "B00O19GGSG",
+      "sha256": "e15c6b153a49b29652994341dc8500ea745d9e81d7cf03e7e4f3776d093e127e"
+    },
+    {
+      "asin": "B00O30JLDK",
+      "sha256": "d153dc67bcaa964a237a534ae4555154fb03766605af1e883a6c0cf6463249f9"
+    },
+    {
+      "asin": "B00OFQR8D2",
+      "sha256": "f673394af91e41ffc6f13f1464c1069814f59c2443bb1105f92a4217e0318769"
+    },
+    {
+      "asin": "B00OHHTTVS",
+      "sha256": "ae2415df4592febfe3558e4c93863c50799aeed512eaefe4bc14dbbc9901fbec"
+    },
+    {
+      "asin": "B00OYBADQ2",
+      "sha256": "f6ac8610ad0b03f7107e1ac3b8cd77faa15048ce195212468090fc5205c5daa6"
+    },
+    {
+      "asin": "B00PZ006U4",
+      "sha256": "92055931ce5245d384acfa19ac5473747ac9537b2cf16745c8d51606ec0efc31"
+    },
+    {
+      "asin": "B00Q5DO1KQ",
+      "sha256": "756ef0452c68c3d884f284fed4b406be497170fd40c998a2f894be4247f5771d"
+    },
+    {
+      "asin": "B00QFWWZMI",
+      "sha256": "73b3938fc007f6d8bc80f1f4c46a38931b2fc86c19b7d84e09918bbe486ea733"
+    },
+    {
+      "asin": "B00R249C5G",
+      "sha256": "3abe8520542dc7fdbf05d1788b3eabdf6c1f964a72073a81f1d0fac94f83cd89"
+    },
+    {
+      "asin": "B00RIK1LI0",
+      "sha256": "c012702cc8898c7bae8edda8ba5a18e7b7747cd3c76b307b21f9bba89bbb6363"
+    },
+    {
+      "asin": "B00SYVE3CI",
+      "sha256": "f617202578ba816051da470fb1443ab78c3d0a31f2b46a3481d4c6632b0511b4"
+    },
+    {
+      "asin": "B00T9U3NA6",
+      "sha256": "ad6f6f9c394baf3d5c38b325e722bb361753d9069f22105744ff4508440f516d"
+    },
+    {
+      "asin": "B00UETYYV8",
+      "sha256": "f51f3d9d8e3d13c862476aca5e190daefe69d9184702f70bf18e52fa301f1790"
+    },
+    {
+      "asin": "B00UN9GR8W",
+      "sha256": "1b0d71b663247fd6d41b973621724a89ea71bc7a88164380d6cd68986506067f"
+    },
+    {
+      "asin": "B00UVRUFNE",
+      "sha256": "d8ef510430b7595c9fc973ad57a3ace1389ed7d6b2539d0de50430281964472b"
+    },
+    {
+      "asin": "B00UYJEU8A",
+      "sha256": "d04c6e8e46cf9a04ba636f2af04f2454054e50fc07654a42d83fb59cf0279640"
+    },
+    {
+      "asin": "B00V0OCMXS",
+      "sha256": "5eb0dc4f8d957b1f4f6a538d844adda97a898a2e4603413ce04a7e211b396975"
+    },
+    {
+      "asin": "B00V57WXMU",
+      "sha256": "88100511d27c0df482f238637c3e43fc55280f26a1d176274752a4ea507a5aca"
+    },
+    {
+      "asin": "B00V6AB796",
+      "sha256": "0d6b68d75820a0fc44edc4f9d105fd9fe0bf022f400ca5143a2891e2aa21d00c"
+    },
+    {
+      "asin": "B00VC425OM",
+      "sha256": "6180d5a20c0430e5f023141b6737a0f61e8f2e4ef1be6820373c245613efeb32"
+    },
+    {
+      "asin": "B00VI88X7U",
+      "sha256": "d2115b34680832dccdc146664a08f0f6930eb502a143a64ba8a9f2f8adc8be69"
+    },
+    {
+      "asin": "B00VQJ07CA",
+      "sha256": "684c76284189b4dc6e4a915e6c378046aa297ded4623d356d2e0cfd5c42fa7ae"
+    },
+    {
+      "asin": "B00X2UAMXU",
+      "sha256": "a8866b93ed7dda37cdebb238e296e95ad96a23a5ef428f0af1a20aeab6d598f3"
+    },
+    {
+      "asin": "B00YZ5KT98",
+      "sha256": "002a2eb3b112973a6be3681f604f8f19ec94b2e6ac2b75c8ca5fb9dbfa4d5c60"
+    },
+    {
+      "asin": "B00ZDEDVBI",
+      "sha256": "4c53079e195c040a9bc4d8658c9f0d8fa50cbacfa57426d41687b236ab417d94"
+    },
+    {
+      "asin": "B0101Q3V7Q",
+      "sha256": "fe63a9f6a085ea8e8cd6f290267dab44b1e13ef7fe0893b840bafaeddd703ccc"
+    },
+    {
+      "asin": "B010CBCDGK",
+      "sha256": "1979081d85c13c9d469181beab7796b3a969561bb2c3b0c0571089a3cd615007"
+    },
+    {
+      "asin": "B0121IVA5W",
+      "sha256": "7f102054524559a503ccf47458cadea8a5e7073a096d6332f132fa863d932ac0"
+    },
+    {
+      "asin": "B013WXK2QI",
+      "sha256": "bf93d3678e861ae7d1850e704c094ac3510ed5bfbf5de007926e92c6ba371e68"
+    },
+    {
+      "asin": "B014C9KQLM",
+      "sha256": "b9aec632dd15ceef3ee1f0c3e7e6cb23fca112f3af838d2a6c9d892ac19fef27"
+    },
+    {
+      "asin": "B014HKGM9Q",
+      "sha256": "abe10d3bb156b3cb65fa04310612379cc57240d0dde5ba8b60ca15a0d7ab7e29"
+    },
+    {
+      "asin": "B015CSUKG8",
+      "sha256": "08763d5fb4147450e53beffb4786c27675641b9f61d8d80af0f51bcde8a5f00d"
+    },
+    {
+      "asin": "B015D7YII4",
+      "sha256": "a6c29f0acd4e38ab9bb4f83639530a3415fc633426cf87923e6d2c0d10e20492"
+    },
+    {
+      "asin": "B015H77AF8",
+      "sha256": "7bbb00d403f2885596a1717dbce4b497e34b06741977b7550f4b7920b82a90da"
+    },
+    {
+      "asin": "B015MSXCL8",
+      "sha256": "217bf7454021303007ca19c0448c79d907699d08588c5eb0458e42974c70446f"
+    },
+    {
+      "asin": "B015PWVRPO",
+      "sha256": "f6fa821d813fa9b98c0d9c2e7ab1898dbf14a78dbfd20425e8f45ee7bc972062"
+    },
+    {
+      "asin": "B0166POJEU",
+      "sha256": "d480bce336a1580e7aae36af3f9dda913e502379470a747d0f09c71468bb2ef4"
+    },
+    {
+      "asin": "B017L3XL54",
+      "sha256": "c89a501796ae9c3867f3943f01c29ff1251c87cb177fc5a5e7a02e33669529d7"
+    },
+    {
+      "asin": "B017MOAUGA",
+      "sha256": "02273f6f608a695b50137e5f838fa742d06bb232c9913340a95d0e6cc3070b42"
+    },
+    {
+      "asin": "B018A8MPJ2",
+      "sha256": "958625be9ffa1ed6a48004960dce832feeb82e339895e613480b1507853e8955"
+    },
+    {
+      "asin": "B0198VF30I",
+      "sha256": "37611ae748b1c15a9edfa11c037abd9446de1b68964dfbc6e2553eff8636d2b8"
+    },
+    {
+      "asin": "B019IHR5LW",
+      "sha256": "4f30190ca85e04996ad528d5c8755a3a745064c4689468dc34f85d22cd99d3ad"
+    },
+    {
+      "asin": "B01A0L5FXA",
+      "sha256": "4f80304ca281517a9f7ef798a63bafba3c63672a8f501d3a1168b7240c272a13"
+    },
+    {
+      "asin": "B01A0VZQHK",
+      "sha256": "0b54028b43216e2c2ae87603aa1718ee615b866d95990c3266ec8314f51d8295"
+    },
+    {
+      "asin": "B01AX3JMGG",
+      "sha256": "0b8c3e16a1954be599023a1e35bb9bf8bebe2b9d0b4d98ab9c2d7ad1b1f6a25d"
+    },
+    {
+      "asin": "B01BCOAE7G",
+      "sha256": "eb45b950e1291379d8f6a05ce72187d931d77a9b2778bf7e2826c86dfd4aa1c9"
+    },
+    {
+      "asin": "B01BV3XRG8",
+      "sha256": "e573ad3805070e5679820664bc55c89e35d0f69b96bdfb9da8d8029f102d1876"
+    },
+    {
+      "asin": "B01C8RQ1NM",
+      "sha256": "1b648f3e09a49697fb94e9cd7a9a60d0763d71a5f96d3982233820ce6c2f1ad3"
+    },
+    {
+      "asin": "B01DJGWDBA",
+      "sha256": "98eb02572e1fcf94c25ab34a447e48503c3255d986b57bfcf6041748d15c105d"
+    },
+    {
+      "asin": "B01DNNKHBC",
+      "sha256": "617a8008f8c2cd65c0c4887501106b992879ec411708e2f56a8dffe72cf15cce"
+    },
+    {
+      "asin": "B01E7UY7AC",
+      "sha256": "15ff6bda73abe9f253fa72331bd316d55f492d83c8145e92ee43a99d16a35b93"
+    },
+    {
+      "asin": "B01E9OPWUU",
+      "sha256": "cfe40a32b66d0afa1f38fb03b743149c1f8db072d064f3f7050ffd842e16ec83"
+    },
+    {
+      "asin": "B01EX1BWE4",
+      "sha256": "369e95a8dc755a13cfb8acc92fdbadf0d197a730c2b25be9b7905aebc85bc523"
+    },
+    {
+      "asin": "B01F3JGOWA",
+      "sha256": "7e222e140491774789734693ba44be2136a85be0e0f093734b32a460123c6af9"
+    },
+    {
+      "asin": "B01FT2KXJG",
+      "sha256": "964c03d099fa5bc05652e022c6b281dffe3c444e3e0a1e147a549faca300f396"
+    },
+    {
+      "asin": "B01GEVN2HG",
+      "sha256": "e175077b6c1dbef803af87461878cdd4500a5b4f0ead99d0ac3df048f92096f4"
+    },
+    {
+      "asin": "B01GGCZA7I",
+      "sha256": "ded1be1a1e3935d63883de7b8cd699755801f9ee4ed095d4bc16ee915c55a12e"
+    },
+    {
+      "asin": "B01GR1ABDG",
+      "sha256": "81b8c5d267eccf60df433f6f466899972496c628eb3f769e0ae13229170b5795"
+    },
+    {
+      "asin": "B01HQTWL6S",
+      "sha256": "ba9fd68808bf82a7d50d782b0d757739a0ed1fd440f1197ea9d4db6fe9862259"
+    },
+    {
+      "asin": "B01I5B1Q1M",
+      "sha256": "ef4386c442e5cc98b9e74638c915cc455e52ce5a4b5841186516e79e4372d61d"
+    },
+    {
+      "asin": "B01IA9BY1G",
+      "sha256": "2783b5c1f49ff07179dadda2f442b2331fdcf5b439c38810a0143c4235c0bb87"
+    },
+    {
+      "asin": "B01IA9EC06",
+      "sha256": "5946cca8e289a4a03456d91ea39180c3176ab141ddf87e519ab816d5ff8119b3"
+    },
+    {
+      "asin": "B01IADZ9LI",
+      "sha256": "8c154e4fc544149b7bed3cf3d790d002c68a39be49e349024954af2de8dfd7b5"
+    },
+    {
+      "asin": "B01ITTAW1U",
+      "sha256": "fac4b8cc8f2cc62efe9eb5b74a3914585e2397d448a173a21a017dc3e6f798e2"
+    },
+    {
+      "asin": "B01J5J2RPW",
+      "sha256": "b0daecf4e2e993be17c5740bb43210f7390048b1b9a31d06d1e75ea71aee6396"
+    },
+    {
+      "asin": "B01JJR8GJG",
+      "sha256": "6ecda6037940bba4aaa223738b548dd760bc74fa3e3ce8bcc81a65a071c13c4e"
+    },
+    {
+      "asin": "B01KI9HU1O",
+      "sha256": "d82cd4089d19f0a12f26f6311f6166660d6f72519a7d4a387e7366ef73c68545"
+    },
+    {
+      "asin": "B01L2JKW6E",
+      "sha256": "7aa800d080143c2ed140b9bc8562c839660cbf37df7cac8f12be23be38e17406"
+    },
+    {
+      "asin": "B01LA37T1S",
+      "sha256": "d89af978e0f6d3aa4d6560d69d22931a08f8a83938660321f1afcf0e1af61077"
+    },
+    {
+      "asin": "B01LM6W7Z6",
+      "sha256": "50605165094edbfbb543d4e2f17741c453111dff86d361649d21611d62858d2b"
+    },
+    {
+      "asin": "B01LR85M1U",
+      "sha256": "32a029e6f0d582508847974b059049cae8b045550731c8350c457f426f146dc1"
+    },
+    {
+      "asin": "B01LW6NN8T",
+      "sha256": "88e1590837f76c100315822184cb528466067fad564bfba29c8c76f880f06028"
+    },
+    {
+      "asin": "B01LWI2TLG",
+      "sha256": "3f6d5bac2810e372e7b346ebaab1223ada076a61f4341876ad652b960d98bd08"
+    },
+    {
+      "asin": "B01LXP39SN",
+      "sha256": "ed28384734d085efadfdedbdea4988df5b9204750d99b6306784006af660a056"
+    },
+    {
+      "asin": "B01LXTLLVG",
+      "sha256": "dee15037fe79bd489f25d6fdccbf6bbf027648fb0a5423d5bc816f34f03ff64a"
+    },
+    {
+      "asin": "B01LYSBBX5",
+      "sha256": "077f9359c9fc8db5fc900d261e96b328c76285cb48a358ef0db19f1a617bb03e"
+    },
+    {
+      "asin": "B01LZWDNX6",
+      "sha256": "689f504be0df0799d0ac89b8f946b59d4b5a196c3b4a9815da02c0e3c81afcc3"
+    },
+    {
+      "asin": "B01M0FH8J8",
+      "sha256": "7e8558bfffd583bc73534850ddbe1a4173d7c9af8e4a2528c861522ff4927e57"
+    },
+    {
+      "asin": "B01M7U6F8T",
+      "sha256": "9a7f9418e775681a03bdc30750ac7b66a56c1f4f2532105eb15a3ad9e97a03a2"
+    },
+    {
+      "asin": "B01M8HL69L",
+      "sha256": "3244f18c2997852452051bb36ee2e5377234319d16f66e1949884df6fb9ad0f1"
+    },
+    {
+      "asin": "B01MG1LTMS",
+      "sha256": "71206aec3aa1c85d15a5042d4336ad0f6e2abd192ada74ffb30050b6fb6974a2"
+    },
+    {
+      "asin": "B01MQH5VGR",
+      "sha256": "0ebf8ae6a050f66bc70257de6cf3a859ed56fad2a43cf2766978a4617063414d"
+    },
+    {
+      "asin": "B01MR4Q0WA",
+      "sha256": "6941597040baec2bce5a5e36baf2ba1518b5ac3c55eeb011519cad05dc27be79"
+    },
+    {
+      "asin": "B01MSP2B0I",
+      "sha256": "f642a7ecd04d0c8df777de3f2cdfcfe0e5c70ca0625a99f119e05e4e0f379026"
+    },
+    {
+      "asin": "B01MSXI9M5",
+      "sha256": "603226910705e1631ecc8f292e7d920c790292ad4a6478382571f1b334ae04cd"
+    },
+    {
+      "asin": "B01MTYK2T9",
+      "sha256": "925b205bd781c4ee6d25867210cfa2642b47498c73c0d99b34645c0de2397680"
+    },
+    {
+      "asin": "B01N1T77OM",
+      "sha256": "9d214bf2f7b08f4c60bf793246316679d1d56d882131aef85d1faf22be3f201d"
+    },
+    {
+      "asin": "B01N37FSYX",
+      "sha256": "1148f1aaaf2ad23f8c6a2dc4df5f5362a182fe9b2b2439bfbe41621d80fdf7a6"
+    },
+    {
+      "asin": "B01N4JDM7G",
+      "sha256": "16e1bd3775c3459ee10059d295197f009d10ce1ae2723a7676fdd476e614f690"
+    },
+    {
+      "asin": "B01N4QB5WP",
+      "sha256": "8c6dd8e49ec86ea6d61ba498e4109e110e3b24400f95339cf580a06a444af324"
+    },
+    {
+      "asin": "B01N9HLYS1",
+      "sha256": "f4b3b43ab57691def68585cbd46e1a21f5ed10842fb479430cc404b471408146"
+    },
+    {
+      "asin": "B01N9I1E62",
+      "sha256": "257375d6f49eaf59c92c250474f96f70e9d1be3badecbe46463e059c35c72d71"
+    },
+    {
+      "asin": "B01N9RL0AX",
+      "sha256": "b49eecd1120c2478f41138c21f5c5d3eb697fb7b2c8bc74580ab72af293fff33"
+    },
+    {
+      "asin": "B01NB94BQO",
+      "sha256": "bbcb931aab4aff1217528c868c7250343a21ea97afa3e2a4f9db2a8b0a057596"
+    },
+    {
+      "asin": "B01NCQLFPH",
+      "sha256": "bf4f80776f094111a90b2799b59b61fc9d9acca25498188a32a7f5dca604f0d2"
+    },
+    {
+      "asin": "B06W51MMKY",
+      "sha256": "3fe274627f419f58b6611d3e3a66dcf11cd167bc389e358033a2a2dec469d4c2"
+    },
+    {
+      "asin": "B06XDG8XFX",
+      "sha256": "8f20c28c5280254814eeecb72fb555b946dbb1ae6df2ac45ac8a6c6ff0085b74"
+    },
+    {
+      "asin": "B06XFZXXTC",
+      "sha256": "e9012e966575310ae680113fa652fe115bdea467b14c6a89a0a1dfcac4e30fa4"
+    },
+    {
+      "asin": "B06XG74CXC",
+      "sha256": "db6755486a4b8c40aa389ff6e199d9a1ab58f59007a31bfc2d5f9822ebf20c7f"
+    },
+    {
+      "asin": "B06XQYN77L",
+      "sha256": "d31734b552a1426e5b9da3129788fbdad52fd140538208843ebbfca2f95aa18f"
+    },
+    {
+      "asin": "B06Y1C21SC",
+      "sha256": "196e6734e38beb70b1cda97349664e303a28047d5b449bbe796d7e67778d19ac"
+    },
+    {
+      "asin": "B06Y3VLDFB",
+      "sha256": "fff7e466eaa21ba813748ae462205825420fc3a97674dfebba0548973041ffe4"
+    },
+    {
+      "asin": "B06Y44FL9J",
+      "sha256": "d2290c41ce1e7d2119e06d1c996cf26c71e9ee766ac4dc6b982eef8a93678410"
+    },
+    {
+      "asin": "B06Y52T6KC",
+      "sha256": "b4e3c9d3d9804cd9d4d2dff750b6396249cacbf49c9f7f6e6345da8814a753e8"
+    },
+    {
+      "asin": "B06ZYJ4JHT",
+      "sha256": "a57788712a1fc3cc7a8ac445968ba2034dffa48ac0cd441fea62eb3302a00b1f"
+    },
+    {
+      "asin": "B06ZYS6NW4",
+      "sha256": "96b5e20530477777cff824dae479459cc2199f7236145eca92302044e71fe4b6"
+    },
+    {
+      "asin": "B07144YPN6",
+      "sha256": "7b3f93b18c3a6338b63a501cfe9a046d0546052cdc9df3d0838786b29411625c"
+    },
+    {
+      "asin": "B071S7GPMS",
+      "sha256": "5dbec2c06b7c7660b5cc00b414bd63891279364a205fbdcf735cc8547787eddf"
+    },
+    {
+      "asin": "B07234S5G1",
+      "sha256": "854d08da0695bd6f80b8f7442df124c75d812ea575b4b2557a2f446c197abac5"
+    },
+    {
+      "asin": "B072FCNCGP",
+      "sha256": "ce6779463fe9e12727aa37f18898d996ad17d2c56e498be9b44bef4019acd0b4"
+    },
+    {
+      "asin": "B072MR7PPJ",
+      "sha256": "453a2f4ed84dee9ebbed5fe240b23d09b3c86e3c33373d9dc730061d7f107e77"
+    },
+    {
+      "asin": "B072PCHZC3",
+      "sha256": "fa624e5d8e1f2167d7a21955764b163be8e84614eff635661a52f546c9445c1a"
+    },
+    {
+      "asin": "B073J29HJW",
+      "sha256": "0e6c3281f0648d823e163cae5e4d894ac4160c11fb389f59d0bdda116bae10b1"
+    },
+    {
+      "asin": "B073KYWX93",
+      "sha256": "80af3ea0eb24047693bfccea8e061044b44ef3054282bd24dc001e05ad86439c"
+    },
+    {
+      "asin": "B073P9Z1K9",
+      "sha256": "b43476d7be826e9cb350379f3e733ddfa8ef635461fcd61a780ad725a477fbe0"
+    },
+    {
+      "asin": "B073WX1ZSK",
+      "sha256": "751e914941c840e59e4eb8be7a183104ddd60efcf526e4d9f3729a2683be5f1a"
+    },
+    {
+      "asin": "B0743JKHBV",
+      "sha256": "47a0b232e4dcaaa53215b179f8c36ff8f2033e799822685af89d4a44b70ac6c0"
+    },
+    {
+      "asin": "B074DVCKHB",
+      "sha256": "602698c21548925cf82dec00c40f80ce7de46c6d9b03d29f8a3035ae3dfcf09e"
+    },
+    {
+      "asin": "B074F9FBV3",
+      "sha256": "4bed9f335af80f258ad4c87693f734a7d1c25292d985397f58bf7593291df7c5"
+    },
+    {
+      "asin": "B074FMTQNC",
+      "sha256": "54b22d0ec25fb2e9614c6bd761137c7402893c392ef5aaa3610abe1a566b6f9f"
+    },
+    {
+      "asin": "B074J81XRB",
+      "sha256": "d9ca86f128344138cc371a0e79b6d520ff6c6dc93e1f16cb971e227e130dc381"
+    },
+    {
+      "asin": "B074PBDJG9",
+      "sha256": "984ef95623bc63726fefbb31c77bbe383c59671ffdba4937742285778410d721"
+    },
+    {
+      "asin": "B074Z315KK",
+      "sha256": "8849077fac71631e7ca6b24e0c9eeba239b2f20df7c78f244c278acdeff283a6"
+    },
+    {
+      "asin": "B0756KQCQY",
+      "sha256": "f1d273b14c1db06b6b83ba8ef3a886d756c66678d1090c2a6a1b499293224c02"
+    },
+    {
+      "asin": "B075GC6LWC",
+      "sha256": "9519edc5c6279a38786b5a9f7adeaef9512c649c3c67db42f01c10b02119452c"
+    },
+    {
+      "asin": "B075ZH94L7",
+      "sha256": "80c7e9e0dec7d0f5437e5ca56c11aa37e534b095328e0c959fc72ced1a4e3ccd"
+    },
+    {
+      "asin": "B0769HRGD2",
+      "sha256": "40932a08290052dff430d7884c98e7f3c35f7c26ce7238a78b38e12a74fdb5cc"
+    },
+    {
+      "asin": "B076R28M2M",
+      "sha256": "52029874eb5cc7ccf0668edf71936c5ae325e4f06628fd3f610e9719fe656e64"
+    },
+    {
+      "asin": "B077D7RL4P",
+      "sha256": "2972fcfc6783af82169fac742925d5c4c979604423a40c980dea378b283ed549"
+    },
+    {
+      "asin": "B077KJXD99",
+      "sha256": "2684fc802a5a982bac2cc74fbfc651352f7559732d85accf41065a58cb5f132f"
+    },
+    {
+      "asin": "B077KY1X93",
+      "sha256": "df419b748e985cbfc1952a36a83926eaf80ae8ba2e7828f8fe4cd7162d71237a"
+    },
+    {
+      "asin": "B077YSTCCT",
+      "sha256": "af264d6ba8dd60d571dee071ac695839cb00782b0d12026163bf61978be663d5"
+    },
+    {
+      "asin": "B0784G74Z9",
+      "sha256": "d9545f0bb2927db628d6a7235e3ee8fbda93c183c79f1acbae821ba69fbc75b3"
+    },
+    {
+      "asin": "B078FL4788",
+      "sha256": "5a6188964662814d07eb14a64860b0b7b5e6f4355e05dd2f8e423e72e99f4750"
+    },
+    {
+      "asin": "B078PKLZFB",
+      "sha256": "c63e1689264073dd3bfb880cca921c3ec21ab85e75bbc8dc9f7d1a1d4ede6e80"
+    },
+    {
+      "asin": "B078T46X81",
+      "sha256": "5ba28df3cd81a5febcd7ed9141ee626099f9d89381a8f27fd4322e5063027d9a"
+    },
+    {
+      "asin": "B078WSND96",
+      "sha256": "5014bc5665f34ca5e92a465b1b429daf67b5f73301f2a27d67edc273061b8b0b"
+    },
+    {
+      "asin": "B07963ZMK6",
+      "sha256": "d09859a7fff4b8017bf41449fc4b664edefa39b6072b196efe1585a5b8ef4b57"
+    },
+    {
+      "asin": "B079HGJ5MH",
+      "sha256": "25e9f2612e0ec276e740afca4b4a1d105b49598ac6c6578d01bdf9693bfcab0d"
+    },
+    {
+      "asin": "B079LQTZNC",
+      "sha256": "8492dfceebf593f38583a4b50122e3a7f1629dacfa7a0630dbdb25d06a066a10"
+    },
+    {
+      "asin": "B079N3VLRJ",
+      "sha256": "12f049f19f14cca610214cbf59d86f60f28f94a49075683e3a084db0d8c96fdb"
+    },
+    {
+      "asin": "B079PH6955",
+      "sha256": "aeddc91cd1de45c54ad68667733ac5f4221e0d9a942a0ca44b21c3237584c807"
+    },
+    {
+      "asin": "B079R9H2KB",
+      "sha256": "08c006b98311d24b394b2151258ccf5b7eb2e73900f1619865c8f575cb415028"
+    },
+    {
+      "asin": "B079V5YD92",
+      "sha256": "aa21bc9728eda165462b5176a683e7e937035048b29007160c79a9fba8327ebd"
+    },
+    {
+      "asin": "B079Y4B4YP",
+      "sha256": "9816a8b881fa59ca859422fe9b3585e8d8e7691e56423329fe0a7f6b47efb4c9"
+    },
+    {
+      "asin": "B079Z5V2WK",
+      "sha256": "29d9a467a24aa7eaaf6fe56ffc1ca6c0da0031768c4cc59228c240dffd9cc5a6"
+    },
+    {
+      "asin": "B079ZBPR2X",
+      "sha256": "9ca69001536c498919198691ee17b7dc94bb1bcb01ac302a85b4d321b4b201c2"
+    },
+    {
+      "asin": "B07B41K2VV",
+      "sha256": "f1831dc519bad041f3e7320fe289d163e2cd403bdb53e3492bf556c447fcff02"
+    },
+    {
+      "asin": "B07B6DVG41",
+      "sha256": "47bdae3d34b7146d84cc7a5fdb079120a65e77b20fbf66a69c66b5e90d164edd"
+    },
+    {
+      "asin": "B07B9QWJW9",
+      "sha256": "22b80b0691949f0ad740b787644f2e6fb3b8e9f2c08b3c8773f8c4651f74069b"
+    },
+    {
+      "asin": "B07BB1FJV8",
+      "sha256": "95a5673d6585e053a1894cd5498a3ec228cc218200b520124344777234aa7ba2"
+    },
+    {
+      "asin": "B07BBQDRDR",
+      "sha256": "6fae5741505f5808017a275918446220e4e684bdba82ef8aad9f5bcd1fe9f5be"
+    },
+    {
+      "asin": "B07BFLJQCX",
+      "sha256": "2e51f5c47584352e1fff540594f20c5acc0c5accd7189a09c12751c2c63e76d2"
+    },
+    {
+      "asin": "B07BHQ6ZFT",
+      "sha256": "47a8ff7a2707bd5c7502c5a3d24ba5727d410b6a8ddcc9f5eebfbe35c3401f4b"
+    },
+    {
+      "asin": "B07BKRV1QH",
+      "sha256": "d6ee118d747e9f2b9a31174f6fd0669ed9e3c5863d4affd5fa5a5f603ba3c52e"
+    },
+    {
+      "asin": "B07BKXMCNB",
+      "sha256": "c74face107b1b17f6df801639c5ea56d629ff0e5c573bef29da71186834b4b68"
+    },
+    {
+      "asin": "B07C8NSB75",
+      "sha256": "e8bb37d6609d72a1bece6844639d6c5a2ea48dd813e6474adf45b083b8ce3f59"
+    },
+    {
+      "asin": "B07CBFM96F",
+      "sha256": "bbac18d9a53c2342c739b6f3e42e4ad352e540249345e18905ce015fd0a241e7"
+    },
+    {
+      "asin": "B07CJSNLNZ",
+      "sha256": "796dd62089fd8aef4112f9a1ece97a0055bf12e524cd04ecd569b3b8622bb277"
+    },
+    {
+      "asin": "B07CKTXS1J",
+      "sha256": "3f1bd9bcad713d95dff8780394bc211eea8b9b447c0a104ee31571b3eb6f6e84"
+    },
+    {
+      "asin": "B07CN9RZ1C",
+      "sha256": "3f3e51513f03187bf1a0e235c56420f823e70127fccbf015bf7745098590047b"
+    },
+    {
+      "asin": "B07CXTNVRJ",
+      "sha256": "31bab170bf211d56640a4fc75e544157f2579c4c564df3d8bb515d40ee773028"
+    },
+    {
+      "asin": "B07CYS9J9N",
+      "sha256": "d528cc58e47d17a15418a4d6674eacfe92b84d116b61310ead4c0035133be1b5"
+    },
+    {
+      "asin": "B07CYXLSF2",
+      "sha256": "f01a602dbffa56269f3f9b6f63c73587fb9deaa2a1d7d499bb8ca4f4e083e661"
+    },
+    {
+      "asin": "B07CZPMFQ2",
+      "sha256": "427c52115ac48a0c0f0fa3d22e1c49f83b5afc57b934b15affc34f465984953b"
+    },
+    {
+      "asin": "B07D21HNGZ",
+      "sha256": "f8f1e54afb6f77c0ed314f424d74b47c66ac395df47d61f09ce41b51a2d75cdd"
+    },
+    {
+      "asin": "B07D4JGPHM",
+      "sha256": "e335677c09c80aea3f78df8ab3a39c86d46a8b75e236a74b6466c6e1484e44d5"
+    },
+    {
+      "asin": "B07DGXZJ1K",
+      "sha256": "2b59f196c2fe909e744d8c19e5fbe6777aa647b1cb7b3e34a1a4793feb9fe6ae"
+    },
+    {
+      "asin": "B07DJJXGB5",
+      "sha256": "4fbe1df6d6746c07378ac1b34a22e7d1217b57ef0f5eed49814dd2758c44258a"
+    },
+    {
+      "asin": "B07DKGJR74",
+      "sha256": "dc3796d184e34ccd5e5384483c64a563b70dbeb42bab0826f9ab514bc4829406"
+    },
+    {
+      "asin": "B07DRFDWVT",
+      "sha256": "27e1e163ea76fc2155789e134b4bae19aa35792e20de1bd7f651c17b1ef2a4e4"
+    },
+    {
+      "asin": "B07DTWJYND",
+      "sha256": "88c13aba830b1a09a3b89e642468a978d69b6a2cb257a2d9442b9921f7e97e5b"
+    },
+    {
+      "asin": "B07F1JDWJP",
+      "sha256": "146d9ca1209d031d5299378845fe7733cc2323abf70c9f284b0265dbc98aae53"
+    },
+    {
+      "asin": "B07F2G93BJ",
+      "sha256": "780858603c31c0268c6cb7f0e37d8369d1bb6a1aff188bfd5ff6b7ce7a90f607"
+    },
+    {
+      "asin": "B07F6MN8RH",
+      "sha256": "682ef5fa082c66ad421dd23bf45f6ba6bd750a7a86d67b220170a4d5cdda3de3"
+    },
+    {
+      "asin": "B07FD13LP1",
+      "sha256": "deb2f475c2b7a31dcf58e67005afa8b78d501f613b293532e024b96ac3b37d47"
+    },
+    {
+      "asin": "B07FDJYBVW",
+      "sha256": "f2e17e23793692429165de0d1481f533dc8390c1ef7babb2f854bd4310ea997b"
+    },
+    {
+      "asin": "B07FFHJ8YL",
+      "sha256": "5e0d12e82aea6de7201498b70c7d98a0364b2ee9893c012b1e038b6571f9923b"
+    },
+    {
+      "asin": "B07FKGQKZ1",
+      "sha256": "097f73893ea68dd087ee0d7b37cf0623f0e6b86472ed70d564b87eae2092b085"
+    },
+    {
+      "asin": "B07FLKB8CV",
+      "sha256": "a903bd51bb34dc155e001bcb451c602a9495663a0e1a24602d9afcb11a651921"
+    },
+    {
+      "asin": "B07FM9K5S3",
+      "sha256": "71113d2a9e1fc6817aef00168cd7b27190c5f907b17ebbd0a44f550b81c50a14"
+    },
+    {
+      "asin": "B07FMR5JGX",
+      "sha256": "286e3c2bf0bd884aca715f670a32258749979df6522bf3b67c864a1a68e167cb"
+    },
+    {
+      "asin": "B07FVHPK5X",
+      "sha256": "c1dd0adce115dfc03f9f54d31c054a1affaec16495c375eec193111c77994132"
+    },
+    {
+      "asin": "B07FYPSNH8",
+      "sha256": "1dc5ef63abc09bf8b85d3a572b70acdc9bd10c4528e44a2258238242280b71c8"
+    },
+    {
+      "asin": "B07G2SC9HW",
+      "sha256": "4fe628bb4fa56d3d741c6046012965bd58e14e1086867e0e86cf602cd953e96b"
+    },
+    {
+      "asin": "B07G4HJR5V",
+      "sha256": "c409098e97dfaedfdfd25e80da50be3aaaab86f5ef902d35f901eb977ebb90f8"
+    },
+    {
+      "asin": "B07GFS3MNT",
+      "sha256": "a9760eda0387c441949a854322be71517a5f2e3be18ca67bf9a0e3c53ff16f7f"
+    },
+    {
+      "asin": "B07GH3J1Z1",
+      "sha256": "95e2d89b46e2b515e64a797abdf5fdcbd1cf6d36cf4e888fc5f9a4228f12e52c"
+    },
+    {
+      "asin": "B07GLPCY1C",
+      "sha256": "6032f85ca898c2c555eb02535b49cba1691570342f71f406e4417135e81f241a"
+    },
+    {
+      "asin": "B07GRP1WCD",
+      "sha256": "1458258cfe4c7b9812ed04cbe538e155f2c6644a5e7859ef181dc2ddab8e3267"
+    },
+    {
+      "asin": "B07GYTHLGV",
+      "sha256": "debddb5824dd14de7c70ea3e13f086c75358f840b43021a40fb245cf8c064b95"
+    },
+    {
+      "asin": "B07GYWW3NY",
+      "sha256": "1ac9ec9a83e1f559b962b4334e3875d867e2a4e21dd333aaec44520b2a17eb39"
+    },
+    {
+      "asin": "B07GZLDJMC",
+      "sha256": "d8dab35a5540c64e2cf84faf5b82a0986f127b715473d2765602998a07ece10d"
+    },
+    {
+      "asin": "B07H179NY3",
+      "sha256": "3dd46d94e179b522407fb401e710bbe71559befdce588e4a4d0ec40258c9e01c"
+    },
+    {
+      "asin": "B07H35M2PY",
+      "sha256": "cb9e9ac07fd830a2b8686208c32a19bff4102718899280da1e5f554f28458d3f"
+    },
+    {
+      "asin": "B07H5GWRL4",
+      "sha256": "008c091266ad28364a2761dd85b2bdde803b718cf47d0f99034c909698247bda"
+    },
+    {
+      "asin": "B07HDK7TPT",
+      "sha256": "64a313227634b23c2b615de3714d7326ebea82d8a06725caaac286c38ec91468"
+    },
+    {
+      "asin": "B07HP6LVRS",
+      "sha256": "73ec9a660e54e8c3e4cb60292a70db0537f52086eb6dff0b186ab74d805689ee"
+    },
+    {
+      "asin": "B07HRFSNL4",
+      "sha256": "941d3dea41d866f94ff9a4ff1c29acc3569eee8a3440581f8fdb41c60451a562"
+    },
+    {
+      "asin": "B07HYCDLN6",
+      "sha256": "937d999eeb6a6e23bea41b5d754d802e7bc28a6232131677ccb81d3db6d058f6"
+    },
+    {
+      "asin": "B07HYF111T",
+      "sha256": "7c239f26f89e323c0d4b50dc0f08c28fc64a57f14eae2759c3bff6bdbe77a1be"
+    },
+    {
+      "asin": "B07JHNMLN9",
+      "sha256": "58c7ac1526dcca25ac728455c1ae09e6368f8a6d882b4ff18c951ab550830fed"
+    },
+    {
+      "asin": "B07JMMM1B5",
+      "sha256": "813fbfa2ea37c34c184303986a2d082c0c82a99c9fe40c4cbc851fd2889074a5"
+    },
+    {
+      "asin": "B07JMS4SL4",
+      "sha256": "499959656e1fa73f6dc9d5266730d913ea883cc1d9ac2d2843863106a9cb0283"
+    },
+    {
+      "asin": "B07JMXLXNY",
+      "sha256": "16dfa9349f759ae539d15280f35f5b8efe3b66a3fe4d062a68dfefbd7d01e37e"
+    },
+    {
+      "asin": "B07JVVDJ6L",
+      "sha256": "092085a4b3d75c1cd4c20a929043d1f88c7fac4f509e7587482bc06bc3cdfa61"
+    },
+    {
+      "asin": "B07JZ5HVN6",
+      "sha256": "0c959432ab8824c8f1546a6313667b75128bfbf0cd22f216d5b96fce6f8d9657"
+    },
+    {
+      "asin": "B07K23XNQN",
+      "sha256": "3e7c41cf0c4ff300db018b3da12c8be559b6e1f9831ca35de7a9734ddc7ae536"
+    },
+    {
+      "asin": "B07K6TCDR9",
+      "sha256": "b1e867bba043fdf4a91ea5afbc12bd1a17f4db5135dfc20fdaa67cba5dcf5bf2"
+    },
+    {
+      "asin": "B07KHWY7YT",
+      "sha256": "592cefb60414643f28591728e0872b58fc1ed5497bdf1ad05ad466a8885e10c5"
+    },
+    {
+      "asin": "B07KK49655",
+      "sha256": "1bbcb9cddb435bb487a7f625a34feda30c2409a9e201beb70b22de0283d50a73"
+    },
+    {
+      "asin": "B07KK7G5YJ",
+      "sha256": "9c1594de8d4211daae3cfdb693cae4777b51587f92a4fb54876c352f619317cd"
+    },
+    {
+      "asin": "B07KY5X445",
+      "sha256": "a1bf4619611c62ef4c657329fd314e917a7b3366ee8ec2c41e50072ea1c8a687"
+    },
+    {
+      "asin": "B07KYC4B45",
+      "sha256": "cd22d8e70271a21dc47b483a7f39866f08762d82b3b7cbe57314ef2c0925f323"
+    },
+    {
+      "asin": "B07L5T94C5",
+      "sha256": "78ac799a55735c2b4a549845d8266a11e69fb44ae17fbd573079d05d99cb6d2f"
+    },
+    {
+      "asin": "B07L5XKY24",
+      "sha256": "b94d341d814ec7caa21e4cf7e45b146d1f43f741c46d84b8495e24b32741466f"
+    },
+    {
+      "asin": "B07L6DV555",
+      "sha256": "3e1379edc5a7565b50d45b21744048a29eec71a207606281c9baca2c4d3d4821"
+    },
+    {
+      "asin": "B07L6PR5WS",
+      "sha256": "a6c29791051e1f22ea745c39e0db76f601621bb7ecf97a8b9fa061baf1004884"
+    },
+    {
+      "asin": "B07LBNRY7H",
+      "sha256": "d6bc485b27cdcf6c14fe248ce31b1210dbce302ab2c478c9b9aab351e7a7c7fe"
+    },
+    {
+      "asin": "B07LGBVH6L",
+      "sha256": "e561892ee04a158ac247ed8827b880cdb8d333cd5ca7d4c1f67c2168b195a532"
+    },
+    {
+      "asin": "B07M5VGSW1",
+      "sha256": "2c88a7a7eab5878e90281f272b275374a8364651d3b2d593220edeea20489c0a"
+    },
+    {
+      "asin": "B07MGB73NJ",
+      "sha256": "213a965236480670439b724826dc44cfa9be81a7d416683fbac81ffc671c69f6"
+    },
+    {
+      "asin": "B07MJGQ6NK",
+      "sha256": "65fb857fdecb9bea90923e707aabb80c26740282f92f0c0514892de3f780a042"
+    },
+    {
+      "asin": "B07MNW91JH",
+      "sha256": "c205fa23a57e75447836771e026b665200cc32e35b9985b52f69506b33b34a82"
+    },
+    {
+      "asin": "B07MVN1K94",
+      "sha256": "dd5d7877cbf039be9bbbff1fb70137f68afd68d5b8f98cf7b18ea75bf91d70da"
+    },
+    {
+      "asin": "B07N325S5H",
+      "sha256": "be8dd1756450e04930d374255450ba40d05ef1cd9a5bd33c07f983930df9114d"
+    },
+    {
+      "asin": "B07N33BPQ6",
+      "sha256": "23a0d390cbf090b06d4757003e785e0dbf631c7e1b842b1fa9ead1efa88988b3"
+    },
+    {
+      "asin": "B07N7TDKXQ",
+      "sha256": "a9d359225804e7c083bdd57c7e3e2ee4a1ce0c7bc2a9296a02d2cab474a932d7"
+    },
+    {
+      "asin": "B07N7XBN4S",
+      "sha256": "c73dff11b724bd1b832f0ca49293bb10f0e44252bcccf7dc2d5f416357859e62"
+    },
+    {
+      "asin": "B07N864Q64",
+      "sha256": "42098b7a42f64292ee024c47abe0f2d4e53a573a7fdaa05e32270261bcf5cf58"
+    },
+    {
+      "asin": "B07NLHNQCG",
+      "sha256": "8954db3aa97e942915f89a4c8aac4984cebe3679ab950ce0fc6f2635f9f5d101"
+    },
+    {
+      "asin": "B07NZ173GY",
+      "sha256": "72aaa8542d8ce39881397a802fc94b441747dddcebb63405e7d7ad25d11be660"
+    },
+    {
+      "asin": "B07P24ZMXK",
+      "sha256": "a4053496247618b974bb3ed39203350c6a0610db0fb0cbe8bd97c41dc27df2c9"
+    },
+    {
+      "asin": "B07PDKXJSK",
+      "sha256": "1c2f1e9838607eadf1376cff42fb35f6e5b71f67cbce4a805e889abe5f9de100"
+    },
+    {
+      "asin": "B07PGQKDFD",
+      "sha256": "df31440a6e24174af768e5319428b7a3c2d56862d0eff539c63d83496155b47d"
+    },
+    {
+      "asin": "B07PM8MJKZ",
+      "sha256": "9f0090c33ee6764b9a257396d5b162031d89983f8f30e1ba36614ea57b9b8d2c"
+    },
+    {
+      "asin": "B07PVZPS58",
+      "sha256": "68ae7b4f24d0d6be5e86c96007e130fcc8a0c6b8fef5f784d751db8d52f4c279"
+    },
+    {
+      "asin": "B07PX22S9F",
+      "sha256": "46b3b58f7a556d7a865c23a423a85fbd3a4c10afa2488c842a12c61de8aa03e4"
+    },
+    {
+      "asin": "B07PXMFDQ3",
+      "sha256": "9bb04749a4e3068dc9a30f56087e64e61f969fa1337cd6b383d808089199a987"
+    },
+    {
+      "asin": "B07Q48JVT8",
+      "sha256": "a875ca490b7fc7d7318ca02a3f202ef928b241602c4d93e32f8be871ddfa5fc5"
+    },
+    {
+      "asin": "B07Q87P8DQ",
+      "sha256": "8c20e9245975c920339f6b181c9c9309b5cff43b94efdfffd6fd2e251fb4c204"
+    },
+    {
+      "asin": "B07Q8JM1JZ",
+      "sha256": "fbf92bd9e85e06daee90c6078054cceb856fa73c0ae4abebcc8c07d8e5a9e3de"
+    },
+    {
+      "asin": "B07QB4BV5W",
+      "sha256": "7baced4c3d201597e70145ab13acadc5d2b2ce62c01932e59d1fe87c440ca69f"
+    },
+    {
+      "asin": "B07QL67W9Y",
+      "sha256": "48e6135dc95f6a8e9b69d7a0821ecb9b68af8eb6a1e521f9a577266f7d09e0e5"
+    },
+    {
+      "asin": "B07QNLY8KV",
+      "sha256": "c50fbab15f986ac41f93fa9749fc29d5da733c42607ea2293c924c8c7fbaffcb"
+    },
+    {
+      "asin": "B07QXZL1K5",
+      "sha256": "925992f86e262ca0b6ca6a2f9fedf02a62a608863401b56f82386536d17afb59"
+    },
+    {
+      "asin": "B07R54PMHD",
+      "sha256": "a462e17c58cdbf83084cf5dc05e7eda3de69d252c6a19f48cba631bd6bf92c43"
+    },
+    {
+      "asin": "B07RKLL1ZK",
+      "sha256": "4f327da34ac2cb7c710b8ded435bfec22192711c42c09c82404f99271d876eb7"
+    },
+    {
+      "asin": "B07RPMCNKD",
+      "sha256": "351b17ca3988c09e79955c6f7321ee8b5729d992248446b468d74c3e1cad1e79"
+    },
+    {
+      "asin": "B07S2Z9KGP",
+      "sha256": "fc359456560dee61e24d8e7d9a6f62384344f983c4921a91c5f88e6ac98f46f0"
+    },
+    {
+      "asin": "B07S7D6RQC",
+      "sha256": "037de695bb3f2aac732367e4e67658821c0c8c098c6da1e2cc99577510844281"
+    },
+    {
+      "asin": "B07S7HDC88",
+      "sha256": "bf67687e02410cd9b41b3a59e90c8ae3b1543bcff5441f442f03e99207b42af5"
+    },
+    {
+      "asin": "B07S8F7SHK",
+      "sha256": "b669004ca997a14c4c47727ee67de029f38480a1b0969de2b70a0544adefe1dc"
+    },
+    {
+      "asin": "B07S8JZJ6Y",
+      "sha256": "26fa7c68dd13de10abd44aaee05ae383a079db47e09e5bbb9a53e455bd7f8752"
+    },
+    {
+      "asin": "B07SDSG3TT",
+      "sha256": "30aa993324ca80dcfbf8f9965b74006642c2104d1ff9a6ac622c20043b58ec9b"
+    },
+    {
+      "asin": "B07SRS3MXP",
+      "sha256": "a6a366f7aeefb0366203b2281ef4f2169e000b5fa3412f0d494fe627f1d61fcf"
+    },
+    {
+      "asin": "B07SS8QC3G",
+      "sha256": "d3dcc4cf5899b7a44de7c082600c99ec2e759ba9e0ecb0ea9110f5843965fc85"
+    },
+    {
+      "asin": "B07SXLVPF3",
+      "sha256": "0ef58e48267fd0fbdf54854d8b6e7ecf1062fbb7a471c73de67f2d5fce7fe422"
+    },
+    {
+      "asin": "B07SXRVKZ2",
+      "sha256": "f79ecae1e68d602b5df9456c833d471ed020324cf2c87bdefecd205240fa24d3"
+    },
+    {
+      "asin": "B07T3PZ3S9",
+      "sha256": "7652398f9d7e26f7deb58a22b7f1aa64ed132ada703476147995d8d31b9b8e43"
+    },
+    {
+      "asin": "B07T3VMGDG",
+      "sha256": "185d20e5ccc75fcb07922eb00428e45e5bd3f13eb4b0473473aebd9bcd989f6f"
+    },
+    {
+      "asin": "B07T9LZKM7",
+      "sha256": "12fb2b1be78bd24c9be93c612596b53fdb9a28962d337cf120a3f30bdf9ad5d5"
+    },
+    {
+      "asin": "B07TB37SG5",
+      "sha256": "27278d79ea723212a2285898b206501c832307bd4ae6e86bee9114fb78f1af76"
+    },
+    {
+      "asin": "B07THL8PP1",
+      "sha256": "2325fd6fdb842005df83adb378678856a39b569cab8ed2ceb896ee3e38adcfdd"
+    },
+    {
+      "asin": "B07TN3Y9H1",
+      "sha256": "f40575c676c0ba71c68e933fd429114119fab562d3f33ccb917fe1d76a4a540d"
+    },
+    {
+      "asin": "B07TNKTKF4",
+      "sha256": "742487d15bc0c0153a7efd6138661ce7ecfe4484f2b8425348f2d57a9d29ca9b"
+    },
+    {
+      "asin": "B07TPRMHFG",
+      "sha256": "eebd3276194f3851d9819b657a64fc96e20bd065c5733b3ebca1fa76c01b096f"
+    },
+    {
+      "asin": "B07TVMCK3F",
+      "sha256": "3ed9b9957ce984a8197cf6c6044da8df1e6bf58153c86c87245e29aa2cc90c12"
+    },
+    {
+      "asin": "B07V3WXX85",
+      "sha256": "b2c3edd1d3157025bb7e91f6c91f844949db63e51446e54ca4a41ea60297181b"
+    },
+    {
+      "asin": "B07V5WMYXS",
+      "sha256": "d2851c99ac6ae904bf044e4800484efea9ad7da962a70bfab140615cc833ec50"
+    },
+    {
+      "asin": "B07VHJY9KJ",
+      "sha256": "ca8b2af7dfd3ef7e4f88ae11c61b6ae3379976db1305382f8850d315ee3c3624"
+    },
+    {
+      "asin": "B07VJ8R4HY",
+      "sha256": "0c2347d1e8564b883219974bc80d2062b52d56d4d11c152af45919160fd0754e"
+    },
+    {
+      "asin": "B07VQJM594",
+      "sha256": "d0fc256a3dd680f26c5cf9ef7df2dfcfbd2566302d79be1e509b583fb44e836b"
+    },
+    {
+      "asin": "B07VT81LP5",
+      "sha256": "e57c5988a032e85ea973d27d1feb71837f5add052af083b4bddd0af2c2c07c35"
+    },
+    {
+      "asin": "B07VTR9SYD",
+      "sha256": "6343046982584e27cd773826e39eacb15d217fc01edc9e89f9d2d3ce589519c3"
+    },
+    {
+      "asin": "B07VVGKHLH",
+      "sha256": "23b62f920fe1f08c19cc365778153c208ee22cdf56afcea5e16fa881108105c6"
+    },
+    {
+      "asin": "B07VVVDRCX",
+      "sha256": "e7a8b86b2eea84ed91e4a0c5a106dd3bb4fd79e176d5c5f382dbdf31806126ba"
+    },
+    {
+      "asin": "B07W92ZTVW",
+      "sha256": "b0d28fa10420c9765d8eda0b71e42936b80392c31d9676c99ae4f5ed3d22917b"
+    },
+    {
+      "asin": "B07WC14R63",
+      "sha256": "8e45be174739c7b1993ccea5e2071375ee5521dbe18b77d10adb5fd4304b9eb0"
+    },
+    {
+      "asin": "B07WDRM4HG",
+      "sha256": "04c4621497ea85c21632ee67806bc78ab957027ea497d3e9fb4a65f72839034d"
+    },
+    {
+      "asin": "B07WGHWNSB",
+      "sha256": "81518c737be875e7f194311a2df2293d68de90f99a1d8ef67b428fa2bbe1e6aa"
+    },
+    {
+      "asin": "B07WH2WBF2",
+      "sha256": "6781b41f31f4a3214199774c4d2946663ab56498623db218ef039317b1e11409"
+    },
+    {
+      "asin": "B07WMMYB6G",
+      "sha256": "54c487c534b6fe2815112edf10e8d937d6a1c4b353b55e4c2f2834aedd683c9b"
+    },
+    {
+      "asin": "B07WV38GWM",
+      "sha256": "dabb605a9a0a4ac7bca20bf09161e57124953a74f0f435cff1f9af0f5fa9a535"
+    },
+    {
+      "asin": "B07WX8FPGG",
+      "sha256": "9a4ed2b1813a0c8f67b873c95d2229955bbc7d00255a06203c199ca2f4e25fef"
+    },
+    {
+      "asin": "B07X3TZQ27",
+      "sha256": "f13c1acc453edb92e17ae4f0b85b92af82551d8c3e9cbba05f08985bdffb029c"
+    },
+    {
+      "asin": "B07X9623L4",
+      "sha256": "06211696a77303e4d6427ab0a9a2d2eb59f56fed578e7c279b254021739ea9d4"
+    },
+    {
+      "asin": "B07XCY8DND",
+      "sha256": "c08640fc40bf33c2a3b270f1168c98fd730bd1fcb9a207cb99ce023aec6bfb9a"
+    },
+    {
+      "asin": "B07XDRVVYM",
+      "sha256": "fcf02d732172dd97dc8c952bcf26b14a5d7216be5f05b61eb4179f37cfccc9f0"
+    },
+    {
+      "asin": "B07XP6DGJH",
+      "sha256": "b48beb52d8a9b99c107f71c39d8d321f8729e12750de2ba2cad6484b80e79489"
+    },
+    {
+      "asin": "B07XPR3R7N",
+      "sha256": "3067cbfb5390c5b7c5e426459b42c39d321169059f4617fce13c61959053d51b"
+    },
+    {
+      "asin": "B07XRDD75B",
+      "sha256": "16825b83dec8c4598095216388f918bf08d380758d93d382795cb45fea013979"
+    },
+    {
+      "asin": "B07XTK3P89",
+      "sha256": "50613d85fdc5debaf73c6496b3edd3e63873c5ffb60280890f6795d887fb93c7"
+    },
+    {
+      "asin": "B07XTQ1ZMN",
+      "sha256": "3f720050e3f94649702c07a87b2d08060810027ebea781758eb4871a0661b7fe"
+    },
+    {
+      "asin": "B07Y81FQV3",
+      "sha256": "603c8a8d85600c2a0c7aa8ee31bc0637a2a63b2d5acf2c2ca17a489aa491c947"
+    },
+    {
+      "asin": "B07YBM2JHT",
+      "sha256": "b319546cc26dc73a61d4a9bd1de5e91577afd71448f812116fd48a4aec907a32"
+    },
+    {
+      "asin": "B07YCGBPRD",
+      "sha256": "42fc874064f3322591fd2656dbe2b862ac27b384b7ce6bd8b1112eb9703a4d4a"
+    },
+    {
+      "asin": "B07YDHNZ6B",
+      "sha256": "76a0e9869113ed024d1172d86ad45ca2c408951d8b09fdaeddfbd456d2986b11"
+    },
+    {
+      "asin": "B07YFF7B78",
+      "sha256": "b317f3df6bde36289ce8adbf743c4f71b1228b4b80ceef49ecffbd6f4b041bc8"
+    },
+    {
+      "asin": "B07YL7L9BF",
+      "sha256": "566d718633fed1cd8d22316c75a92dd48fb6cf6e27a63615e49dcc4c6670761b"
+    },
+    {
+      "asin": "B07YN72RH4",
+      "sha256": "d055f43c1e01e969ad26dbd30b3b5d3ab6ba678238f1c398c4d209737436995d"
+    },
+    {
+      "asin": "B07YPYJ32Z",
+      "sha256": "c89ec53a0985bc339f6e27834c1754846799a00e711bc97e750ccadf4633c453"
+    },
+    {
+      "asin": "B07YYNY2ZZ",
+      "sha256": "d6f273938108a49b91756391496c87cab0c24a3aadc6a27594cfd2f69fcdc5af"
+    },
+    {
+      "asin": "B07Z397262",
+      "sha256": "dceb225ea1e00c98d4ec595df022f27c3254bae9f294d42cf393874afb3a0747"
+    },
+    {
+      "asin": "B07Z4G8253",
+      "sha256": "b058b1343ccd153d2971a023a5f351b56d8f04e59106cf19cc25ccbada26e12b"
+    },
+    {
+      "asin": "B07Z9M6KH1",
+      "sha256": "d21dc507ed7d232504cb9788076f5da6d7b687f85f22745d30b03a1301dc6e69"
+    },
+    {
+      "asin": "B07ZBCF88X",
+      "sha256": "06c3ea9c77a5ddf8b55a3929ffa752f474bbc3d927de4a4124c59c4ba7eeef4f"
+    },
+    {
+      "asin": "B07ZDJZJFD",
+      "sha256": "6a9c6ab3387fe000b40f11a537e9f1d2327dbfc394ed2ab2a486fdb1bb21fdfc"
+    },
+    {
+      "asin": "B07ZKCYT47",
+      "sha256": "9dffda67abf10c275c89dffb9744763711c2a35d4dac7150e39e1edb1b2af9ac"
+    },
+    {
+      "asin": "B07ZR54L56",
+      "sha256": "d8d45df17f4f9c6dc60a9c948ff7bfb4cf7e8f2c18afa65fc82deb8c3af484f2"
+    },
+    {
+      "asin": "B07ZWVS584",
+      "sha256": "6075aa12986a2a508b5d6d8ec58e63f618fa56565d4c125e9bfaac848cbe9522"
+    },
+    {
+      "asin": "B07ZXBGDXF",
+      "sha256": "99b697663e5c10803782d34f6865618456fac0b4ef05eecc9e216660d8eb3f76"
+    },
+    {
+      "asin": "B07ZYVWCZ7",
+      "sha256": "82aba0f3d71227cb3461baa7ff1fbc7f169fd25d792bc1502b4ea324142b9bcb"
+    },
+    {
+      "asin": "B0813C1C4J",
+      "sha256": "87270ce1555aab96b8b483f0e55d98ddde329babaeee4d039959f409406b1328"
+    },
+    {
+      "asin": "B0816QM13S",
+      "sha256": "2f52955ee9670e57cbc73e2f240a5ff892e43821bedc3d9aa8e3b572984684cb"
+    },
+    {
+      "asin": "B081KJLMST",
+      "sha256": "05c3f058af8dcc058eb26def151299c04aae01b8ee4c3ae14edaf85c561c5f9c"
+    },
+    {
+      "asin": "B081QR9F3V",
+      "sha256": "61980ee126ad4bf18ab5742283b14828d80e2453bf0c95558f1effeefcdeb7f5"
+    },
+    {
+      "asin": "B0821674CT",
+      "sha256": "c30e561941607c35db7145f86de69bf3652e3543ded64356be671b45964c3662"
+    },
+    {
+      "asin": "B08226NDZW",
+      "sha256": "ede03c3889a33d9137849669a8002b539875d6409561130f354cf73cae8b204f"
+    },
+    {
+      "asin": "B08276Q6PZ",
+      "sha256": "8a5e1f76e4ca33fef16de0abcc2a3acc6b6e35137c10d8925f2601f3466acfc5"
+    },
+    {
+      "asin": "B082HFQM2B",
+      "sha256": "671c8fb2794380ad13f44b01277d8510a97048a903746f41504966c098b46a29"
+    },
+    {
+      "asin": "B082KBN23S",
+      "sha256": "c2755b56c1fb32969f9f13eb87c4d480cb441924f4fe193eb04da3a23e39ff56"
+    },
+    {
+      "asin": "B082MT9162",
+      "sha256": "29e5b151da4a6191759817e7a37464de17c05dec4b4805011053486e3f7e12c3"
+    },
+    {
+      "asin": "B082T4FKHD",
+      "sha256": "4d315a3de2b3c79ffcccc927b4efe0e5123bd3c73394f2ad5f589c204382402e"
+    },
+    {
+      "asin": "B082WKKPDH",
+      "sha256": "764db3813c04b8fa56ae7727bd782ad9961a81ff0ca32348e3805b48ce6f8473"
+    },
+    {
+      "asin": "B08329Z669",
+      "sha256": "0e8985fef052cbbdf60e93f9037e79ebb68fafc03a8d8b371d1331527bc23ac0"
+    },
+    {
+      "asin": "B0832YXLRK",
+      "sha256": "6191217ea43c25e2245ad277d6d1fca946dd8ac3cf61fbedf3c369aa2d0d6d44"
+    },
+    {
+      "asin": "B0836D6CW4",
+      "sha256": "498c74fb62230f14580538d699d656f7f98f18710d4b3b7d83ad0d99aab05fe1"
+    },
+    {
+      "asin": "B083FBJVDY",
+      "sha256": "12913028994be87617054dcfb3a45b0b18001e1d3a7753e232117b3e7edf15d6"
+    },
+    {
+      "asin": "B083G2416L",
+      "sha256": "f96e0e91f395ff8abd80ff87c48cd436ff0f60c6117b017d5b2ca00fe63d5d7f"
+    },
+    {
+      "asin": "B083HXHG75",
+      "sha256": "89880b5c7762f2f43e29f2bda0197c75b11f42be6a862cb56a140744d9034ac2"
+    },
+    {
+      "asin": "B083TZ4JSR",
+      "sha256": "1d7ae123dbec07d67b148152845fb7cfab5129585cf80de81e74aaf58b9b447d"
+    },
+    {
+      "asin": "B083WSK6F2",
+      "sha256": "fd2e8d031fa9a0815c4a1023be6d8998ab1bae37cfa79c1e05586e182a105c65"
+    },
+    {
+      "asin": "B083YVHBXH",
+      "sha256": "f87920663210e7652654ba8df3aa73a3777e14b6199fc8b43c8e7b7c943446cb"
+    },
+    {
+      "asin": "B083ZK4NRS",
+      "sha256": "97c08d2b9fb34ba732dd0b2bf677af5dc18e328a2144cda15166ca6f19fa82b4"
+    },
+    {
+      "asin": "B083ZPYNHH",
+      "sha256": "71da4b74d91cc5efb1839aa25d3f8ae5df78dd62415eaacd7a183a8cc8b73331"
+    },
+    {
+      "asin": "B084DF7NLZ",
+      "sha256": "45d59a1361f0a6388cac9a58b8ba60dcdba99c1df101183d9888c6c9fbf3a135"
+    },
+    {
+      "asin": "B084GWS59P",
+      "sha256": "6fd477f6f77dde431bb655e02722cf1630632101a2ef3755edd2c1cc6d3695c2"
+    },
+    {
+      "asin": "B084HBQYTD",
+      "sha256": "b989771c5f40ad89f6f66a9419458f26108c1948569c20b0f8333c7ba1ca800f"
+    },
+    {
+      "asin": "B084PCSG5H",
+      "sha256": "50671fc81934f5d7eb2b1e3e9dd3128432e5b020efc49819528ec9e5b012985d"
+    },
+    {
+      "asin": "B084Q7C6TX",
+      "sha256": "695740558ed5627c64aae94f0a76ab604bbafb55460dd5500c0064b433c8be97"
+    },
+    {
+      "asin": "B084VWH12H",
+      "sha256": "6255c41b01ea028f5ead4a8a527e0c03bf1211da56bab3d9ee64de1807e2e5a0"
+    },
+    {
+      "asin": "B084ZPN17C",
+      "sha256": "1368fef5779d3d96190eac76071f9a37a717290d88f799da9516df470736404d"
+    },
+    {
+      "asin": "B0851PC2TM",
+      "sha256": "f3e63b3e08c465ce136f7df1d42428c85506bac16a24747c2a9ad3b01570bcb7"
+    },
+    {
+      "asin": "B0851Y9BDC",
+      "sha256": "2c2bdbb608f34c91e74de72e61e5276c79359dcfde59bf8ab7087b3e2169777a"
+    },
+    {
+      "asin": "B08532HWVM",
+      "sha256": "4ea5fd98168093cb479756127881d69a091fc772b87ba2fc56a4289025137b37"
+    },
+    {
+      "asin": "B08533PJ4S",
+      "sha256": "04bcf018b31b2d7a48d2c4457ca70ec719d7ffb2f4b7b0808af26a25846d2a10"
+    },
+    {
+      "asin": "B0854JTZMT",
+      "sha256": "988315d20415b1b51c1ca9e7995b990fc706f3d12583a834746433cb7ca212da"
+    },
+    {
+      "asin": "B0859PP21L",
+      "sha256": "4e5112b5ac6fb37a249db28d74d5724bbf7455fc3cd3f99c37962c89006f5c5c"
+    },
+    {
+      "asin": "B085FQ4YL5",
+      "sha256": "30e9e6d7f258ec8f41de9fc8ca8f20ae3eea6450167334188a2ce371e6c060fd"
+    },
+    {
+      "asin": "B085GLK7X4",
+      "sha256": "91c761670decf30a184c339b8bd04a1a3f30f348f49e58cee739dca803ccc61c"
+    },
+    {
+      "asin": "B085HGD5Z3",
+      "sha256": "ac184a275d4c9346a9fd8df84921dddf52f10499696677eb64f6e51574e83676"
+    },
+    {
+      "asin": "B085LSKHM6",
+      "sha256": "746df25b4040aaf04db7f5a13dc9a8cbe73706e33becc38fa08ec3949c842026"
+    },
+    {
+      "asin": "B085RBZCHH",
+      "sha256": "baa7607770568aefa868e0e48f9a972e29972fabd97f546e2385a2809ed3747a"
+    },
+    {
+      "asin": "B085RG99KT",
+      "sha256": "c8bcbc3aa8aae46a40055aa253c9df42ddd5a375a98e7213b72bebcf6f4eb35b"
+    },
+    {
+      "asin": "B085RRL27J",
+      "sha256": "9432c4d54279463605bd14a8032956ed64393a5714ad06cd740862abde37db8f"
+    },
+    {
+      "asin": "B085S5P7WB",
+      "sha256": "fe926852c901bab40b5db5b4807fbb9afdad31bd422699c95d2b29f2610e1526"
+    },
+    {
+      "asin": "B085VFMXMZ",
+      "sha256": "43876ae57e8c6028ccc372c4572c3d29f5157915b4f5618a09053e3b4260bbd0"
+    },
+    {
+      "asin": "B085W9G2QY",
+      "sha256": "8935f88b4b54826a68eb0477d78a3cd4970db1a8ac363f19634541b3459b9059"
+    },
+    {
+      "asin": "B085WQKRRJ",
+      "sha256": "8d0fed45fc06d7d5c5316077e0199d1166eacb5bb35342b5c12181e097648a9e"
+    },
+    {
+      "asin": "B0861GWJV2",
+      "sha256": "6c335a6f3ee0135be666f545d9d12cef63ba529b41059638e93a69280bc49eff"
+    },
+    {
+      "asin": "B086DK24K2",
+      "sha256": "1a1dfe46a4228b27cc98060449c2182bdec3d0d380670778c29e2ca2ef91a02d"
+    },
+    {
+      "asin": "B086VP8Q9T",
+      "sha256": "48f60919b9c0fa23106941813ed125ce71a257cf2a077983538e5790f210cef3"
+    },
+    {
+      "asin": "B0871VQT3Q",
+      "sha256": "d9dc93245e43ac96542ab47379af257030cab1a3aab4b33539aa111b04247068"
+    },
+    {
+      "asin": "B0873B8Y7P",
+      "sha256": "e5af2fbf08cf556ceb1f948788831f231812940966d377a3bf9a5ed844af66c4"
+    },
+    {
+      "asin": "B0874Y2KJR",
+      "sha256": "224cb405f35863be815b365a0acf4bf345aa10862627b38e59694c557519e977"
+    },
+    {
+      "asin": "B087C56PZQ",
+      "sha256": "6e4029cee14b17570edb2a87f4509195ddb062d8902e3e76b7b9c3de559a5f36"
+    },
+    {
+      "asin": "B087TR48KK",
+      "sha256": "e6caf45c8ebe379cb796db7b12d8b2b5436af6e4cc0e9adb95aa942a7ff269c3"
+    },
+    {
+      "asin": "B087Y28XLM",
+      "sha256": "61aaf1dedee6a18b86de520389500b634f328a94d0656531100fb8b0508cb0f4"
+    },
+    {
+      "asin": "B088KSY32D",
+      "sha256": "e31bedb275420c09ba84374e9f36614ab1b5cfaac0f3105447d42c74083c9f31"
+    },
+    {
+      "asin": "B088LZPNG6",
+      "sha256": "4e8d3d42a345f80c3e2035480a1c7b7ab9f37dbe2728fa19fef87a090539bd2d"
+    },
+    {
+      "asin": "B088TWNTRB",
+      "sha256": "422cb2debd5be5c097a86aa0924046765f6c6f569e9ec1c161deb5ff5b1f4c9b"
+    },
+    {
+      "asin": "B088WFD1XQ",
+      "sha256": "4a662715580db74cfe9cce2da8bb899de261fa51f12cdb7a1fdbe37cae5770f4"
+    },
+    {
+      "asin": "B088WSDHTW",
+      "sha256": "d35b61d321d1881c796f31d9a949570eee3ca105989a2bd721d4700a39658804"
+    },
+    {
+      "asin": "B088X39YNP",
+      "sha256": "f94a7d99b4789223cfa5c67ac1e8a0c2b89ce5bd6f3192620dc2fc9f370ef7d9"
+    },
+    {
+      "asin": "B0892Y9F83",
+      "sha256": "37bbf6e5c0682b4af0601a17e60f0fd1db6392d301ea538f5b62a44caca052b7"
+    },
+    {
+      "asin": "B08936C8GH",
+      "sha256": "509f247719b4e5629710e59dda38f549856c6bf2ffd372b94201dce35053a655"
+    },
+    {
+      "asin": "B0893JSZHZ",
+      "sha256": "d343be86dc1a85870b7dc8ee81c0a5430fa2b52078aac22e6bb7e05c9ea493f4"
+    },
+    {
+      "asin": "B0895PSD5P",
+      "sha256": "e364c2fe7d63226a2fa62af6a5083967ef49437e0065fea97c399aa74acf0af2"
+    },
+    {
+      "asin": "B0897M3HYM",
+      "sha256": "8109819b109ca9332e200fce1f2f74b161844c8f99a139f26942be2b8bf05075"
+    },
+    {
+      "asin": "B089B1K9LJ",
+      "sha256": "ddaaafcddb3a35477ea6830c80f935af378a91f5da4a411ea0ba5a5eabcd0bb9"
+    },
+    {
+      "asin": "B089GN6L6R",
+      "sha256": "aac6d2ba04d41731517036703e1c65ed9be9f301ae85f60fecd71aa417d24936"
+    },
+    {
+      "asin": "B089K79PQ1",
+      "sha256": "df47a2c4073a12f0e262151504cf923bdf8c49c425d1fb210a3306d7674d005d"
+    },
+    {
+      "asin": "B089KGBJGW",
+      "sha256": "2eb5276bccaad5a432d35184da3c8cf73253dfeeb5ab6447e8fc9cf9823141c6"
+    },
+    {
+      "asin": "B089Q6FS79",
+      "sha256": "f19afafbdb8757c6457cc2585a67f28d71341b123ccd5d2b382aa132bf1241d3"
+    },
+    {
+      "asin": "B089R7JZHK",
+      "sha256": "ced4024bb93a0a232dcf791ea4800aa6424aa6cb948a628b6b69976b82446ffa"
+    },
+    {
+      "asin": "B089T9S33Y",
+      "sha256": "74313b010c212152491359da92745bda7692c1ec292d60155b79d6725142a3d2"
+    },
+    {
+      "asin": "B089VWZB64",
+      "sha256": "699af944c4218cb63bd0170f87ddf57ec5755b7df1057928bb72d4ff489a9430"
+    },
+    {
+      "asin": "B089ZJ7H1N",
+      "sha256": "2f948da7584b97a6e091e718c97af12948aa455acde669ec5ff52d58fc433c9f"
+    },
+    {
+      "asin": "B08BC7JRLQ",
+      "sha256": "db77a48b0f06605fa58cd0a01ab9e1510e60a2d5245940b6e149480b771d8053"
+    },
+    {
+      "asin": "B08BPTT8MX",
+      "sha256": "7dba43170174b6bb3c90276adc2f267ee0f41ae98ef09c4941f09812fe047b45"
+    },
+    {
+      "asin": "B08BV94TBP",
+      "sha256": "20a4303c2c82febe0fe678303047f3314ac8e546c04e73198ae63b97d912a35d"
+    },
+    {
+      "asin": "B08CHHHB46",
+      "sha256": "bfce09c9ee40c8f6a4e6c338f736a502b81b3004f67c1bcbf91f966ac83bf758"
+    },
+    {
+      "asin": "B08CV24121",
+      "sha256": "3159eed6fc11baf770d8b83a1202631b5ab7d9487fedd0a4c592d921fa637026"
+    },
+    {
+      "asin": "B08CV7M1HV",
+      "sha256": "8cc5876b2e9292088a338263b88ef456029ec225066083d4bc58308921d3fdb1"
+    },
+    {
+      "asin": "B08D3GRMHK",
+      "sha256": "45d5080f2c0b1a585d82a27ee45bf376ead959a421758823579d1ce94ece926e"
+    },
+    {
+      "asin": "B08D3S1KK4",
+      "sha256": "97eddfd9b5b4f380b84d87681c14f4f594177f782c6687e5ff555feef3c182da"
+    },
+    {
+      "asin": "B08D4MH7XQ",
+      "sha256": "daa3652e9c3196156eed875fe65a17e044cfdc806a805fc90bf625d4d01fa993"
+    },
+    {
+      "asin": "B08D74SKT2",
+      "sha256": "5a5546240ab4f3444b928f8d42c1b8bd2f3279cca610aca59f35b1306a77efe1"
+    },
+    {
+      "asin": "B08D8726MN",
+      "sha256": "7a51815936f4612c286e108aa01040fd268392a12b60be70acce293a41202475"
+    },
+    {
+      "asin": "B08DF5MMRM",
+      "sha256": "e34d53e0529ff6cee700ca93796d61141ca43e707cd2c0fef2ad054018f545c2"
+    },
+    {
+      "asin": "B08DHS3TH5",
+      "sha256": "f62d25eefb5e966322ac0c78a9e425ffe9b1ce5c7f64db2e04b97e3da7920837"
+    },
+    {
+      "asin": "B08DK9WBQL",
+      "sha256": "90bec7ef2040f3e557b8d2a8e43f71a898ce4a9b8d404947de0a340f31a0a1fc"
+    },
+    {
+      "asin": "B08DNGCK67",
+      "sha256": "cafc7416a9c8906c2c320ffbf60bd10cdc19a95e55e79e898dd4fdae5295ada5"
+    },
+    {
+      "asin": "B08DQWNJPQ",
+      "sha256": "e35cf42bdd3382b4d7bf6433389f25c177797ee00c14c900850748aad1d82097"
+    },
+    {
+      "asin": "B08DXL22JN",
+      "sha256": "87482b6b6bb0e1f507644423ee8ece00d19f6de060d4be0b4256492bb77a0541"
+    },
+    {
+      "asin": "B08DZ2593Y",
+      "sha256": "8949ad19a3d566c8bc992446bae3446d34dac3b65b9b01572b3b053d8a29256a"
+    },
+    {
+      "asin": "B08FGWZZ8J",
+      "sha256": "48fc27937c943e1c85fd6a0c638137bb9df50eb1ef6921f310abc43e4e1360b1"
+    },
+    {
+      "asin": "B08FMSRJRP",
+      "sha256": "707d6cf0e0f904634a5da96565a90bf94bcc392823b9954848e1eefd838965d1"
+    },
+    {
+      "asin": "B08FQTMCNM",
+      "sha256": "f04ceb60c21cc9205edd8628109f67d3acb35d5f8473a9974acb29fbd2fb5857"
+    },
+    {
+      "asin": "B08FX48B6X",
+      "sha256": "741da67e46be97f652bff0f044e7f02d918a35f87023447f080a0346af6cbdb2"
+    },
+    {
+      "asin": "B08FY843HB",
+      "sha256": "9979f3ce57f0402784c6991312525f8122fe499c559e8b642e6ba3d20544649b"
+    },
+    {
+      "asin": "B08FZDJRQ7",
+      "sha256": "4e0194fc248828c65a32400c484d786c71292b0b057baa213f1e2e119f338577"
+    },
+    {
+      "asin": "B08G14B779",
+      "sha256": "48f972f18b2cd80296efb4e3e220d6ac420691313697cc973628ab54b2bc9dc8"
+    },
+    {
+      "asin": "B08G8DXR5N",
+      "sha256": "c489a4fd1d47894d04f37bd51c8a85d4f2c4e82dca3322a35fa8244134719974"
+    },
+    {
+      "asin": "B08GFNJN5R",
+      "sha256": "68413e53082c1dca0ce527327cc4d3485dbe2ed7107a3e22cc251d834b3e24ec"
+    },
+    {
+      "asin": "B08GHLKGHJ",
+      "sha256": "fd7cfe83c6165ebd515d9da9e89a88c0ee37ca2c574c49ef9b28f683f98dd28e"
+    },
+    {
+      "asin": "B08GKZNTHK",
+      "sha256": "b63db36f9b454d5eb24369b896faf8545790690e6d883e10f3898345385bb4d3"
+    },
+    {
+      "asin": "B08GL4GB2M",
+      "sha256": "80f20e655c175987d90cb39a93fbc07b2200c64644e48290466544ec17730643"
+    },
+    {
+      "asin": "B08GS6B87J",
+      "sha256": "c8999d8a5add685e953de2b9f6bfef275fa6c92f02ab968a111809a4e421bacb"
+    },
+    {
+      "asin": "B08GXD5MDG",
+      "sha256": "5914c57f600f8cd445d4a07ac587f91d845fc0f1d55fc9e567bf61f8152ea652"
+    },
+    {
+      "asin": "B08GY1VWPH",
+      "sha256": "edb978bec8ea700f83e48b984a404e235302c6a4a3a28ac6cdae71304b0fa483"
+    },
+    {
+      "asin": "B08GZ88BLT",
+      "sha256": "0eaa3fb9cd81e0f6949d8a30e47643b5d4a750ffce046f6e21ff718cb0fa6df6"
+    },
+    {
+      "asin": "B08H22ZV67",
+      "sha256": "3ad45942a44d654bd062e7e25063b53c8082ee82e4c69ba26d0bf9ea224959db"
+    },
+    {
+      "asin": "B08HF132PN",
+      "sha256": "e02a7b51095b65254cdfa2878e9465e6fea3a0e2e382e7f1f3e67d94b6f8618c"
+    },
+    {
+      "asin": "B08HN55NGW",
+      "sha256": "fdf2d1c851b8cf13f20f1616ceaa07bdb9d47076dd8b9dd76180b9247c9ce5e7"
+    },
+    {
+      "asin": "B08HNFTG83",
+      "sha256": "70f9830da654509195584492f519da89447bb757c88cc5d13781a01635acfcf6"
+    },
+    {
+      "asin": "B08HR1P3Z9",
+      "sha256": "3043333071a1bb7a7edb81d243cbcb3f496903b35a3b420f42143bba11f33f60"
+    },
+    {
+      "asin": "B08HV9D6P3",
+      "sha256": "dbfb0a5577b7b67d75540c3d5655891f91009d736ebfaf9fbb6504997f57a864"
+    },
+    {
+      "asin": "B08HVH2DZF",
+      "sha256": "2b5bf81e387583065395bec29a329e524ac8bbf066e61d341c85b9ba10f2c635"
+    },
+    {
+      "asin": "B08HW24C55",
+      "sha256": "81fc71a50a78883ab6f1fafa2de74447b4d1803f0b33338f34b6aea8b6fa0baf"
+    },
+    {
+      "asin": "B08HWG1NFW",
+      "sha256": "b95730fd4f04747ccfdb772057afa1b40ab12448acdf067fef4d58e7d18191db"
+    },
+    {
+      "asin": "B08HXR3BGR",
+      "sha256": "cc5c2c8b92ea0f5a4ef9557b4672851b1e761d9e611dd10de8ae8c0390b0ba2b"
+    },
+    {
+      "asin": "B08J3WFRBT",
+      "sha256": "318903e535691c2c8ceb2a01720315cd948010714cbb6ca268b8af05167f0d65"
+    },
+    {
+      "asin": "B08JD14GJF",
+      "sha256": "59f641d9f35db0e0cbb83a94f800571f7cff291d594867c281b9deec2d372491"
+    },
+    {
+      "asin": "B08JQ5TLQV",
+      "sha256": "f4747cdb53e9bb262c7222957f95600d99b9439c82647b92ed5d075a226f1fe6"
+    },
+    {
+      "asin": "B08K7LDM7Q",
+      "sha256": "974d8569e41d236ace3d84bfe2f863a3e8f21a4c0f7da842984375957963ae8e"
+    },
+    {
+      "asin": "B08KGWLWFN",
+      "sha256": "bd63df5e3c3035f0724f332bdcb1c38b0500418d28f288fb63577b17b0b2951a"
+    },
+    {
+      "asin": "B08KLHMPP9",
+      "sha256": "98ac5e2a7bf41349f0667e74c7bfcf27684e1503341a9ac4239e2e0b6a1d9b70"
+    },
+    {
+      "asin": "B08KLLJJXG",
+      "sha256": "36afa4e23b392229180084fa60b22a91f994d815a12bcf5084f2c84bfc228beb"
+    },
+    {
+      "asin": "B08KY1G31G",
+      "sha256": "915f2337728f1600d668a61305253474debdef28c46e9ef5c7438a056cdc5c2d"
+    },
+    {
+      "asin": "B08KYBVQ46",
+      "sha256": "63653fd8b5637bd110f51607d3bc2caa5611ce2dae97161e088c30831c43aa2f"
+    },
+    {
+      "asin": "B08L2ZDWN2",
+      "sha256": "c1abeee529e9741ec9f1fa5c67f01b0c6dbb487d46618bf4bd79bd935b277c1f"
+    },
+    {
+      "asin": "B08L373FLK",
+      "sha256": "e699a280bab2ec1a8ec971c7fc03f700457f91d774d926f527f78b4bd51062af"
+    },
+    {
+      "asin": "B08L9SFBXV",
+      "sha256": "28179e7328643aaf913196ab1e5e8c1da6a9334dc36785a2ad4ee7863106671f"
+    },
+    {
+      "asin": "B08LD3XCPQ",
+      "sha256": "3610dd92fef033afeea6d2df12bd61d94a3882f568c7b828a1ccad1205ec1048"
+    },
+    {
+      "asin": "B08LF355G2",
+      "sha256": "37f9b469f015528df230d58d6f1b59a5b3bb7087cc56c7af7e64a8af5550d789"
+    },
+    {
+      "asin": "B08LKKSL8F",
+      "sha256": "fccc1ef1e1cc2370496a54f84bde3718f2121523c6ba0aa3415be5150ad1044d"
+    },
+    {
+      "asin": "B08LNFNXSD",
+      "sha256": "436ed7f5e7557b02fb3a1916946466e970008f41c7c3c4b14b4b880079144220"
+    },
+    {
+      "asin": "B08LQZ5BRC",
+      "sha256": "9fa2aa1f52895e3aa2d5da312f19902e4734936941b3562e1f0fb3ef48b45b44"
+    },
+    {
+      "asin": "B08LWWRDCB",
+      "sha256": "20924cfb7b27cfcc8084b407cbbabacc2101fc8d58aead1402ec8482f9cdbbd8"
+    },
+    {
+      "asin": "B08M5BYQN9",
+      "sha256": "5a334df4a8bdc329c82f372629b14915e50afd834d8c1b7b284b7b45a28c8b22"
+    },
+    {
+      "asin": "B08M6D6TVK",
+      "sha256": "c9f673843c5986786451ad454a8128b085838bf0c156b69ccd0e75d865d54701"
+    },
+    {
+      "asin": "B08MB4NQGQ",
+      "sha256": "4ebb25d7c080a02e376d6681573c453fb738313e6fe4660cb5750dbbc8cf25c1"
+    },
+    {
+      "asin": "B08MBG3421",
+      "sha256": "34aa7b329a454db9173cad11912e5dea181ae971d8d382efa61956115568c1f6"
+    },
+    {
+      "asin": "B08MFFGK5C",
+      "sha256": "a6cdf01d75de80dfa2385368dd06d6c8b3864b81a076b5e4005635940ffcc2b4"
+    },
+    {
+      "asin": "B08MFGNXW3",
+      "sha256": "5b53fa3d756ee3ed1f1d5239043ef6cc295f310f573828d19ded3499a8a30a5e"
+    },
+    {
+      "asin": "B08MQF4FV1",
+      "sha256": "0f735e89189b054e9d2546131c3a4c709f2c2465d0fa04afcffaa4d3a54a92a6"
+    },
+    {
+      "asin": "B08N16XC83",
+      "sha256": "7cd8dddb2fe7c37e9a8f891153e0afd4dae36c50a345be665d8fe644f825c7e1"
+    },
+    {
+      "asin": "B08NB29KXH",
+      "sha256": "25bcbd95a9f5a1d478bac14dd6cfaedfc322a0cdb074ea05ca40f60c4b708086"
+    },
+    {
+      "asin": "B08NF4L614",
+      "sha256": "af0476aa8344193aa2d532fd76ccfe08bae891ef40a5916dea6d1f15ab92d945"
+    },
+    {
+      "asin": "B08NFLLK8P",
+      "sha256": "4d8aa4f03d926c5574f1dad9d65920961ab9645785b029768b9d8085cfdf6309"
+    },
+    {
+      "asin": "B08NPQT5TW",
+      "sha256": "93caa99a38724a7768b124e330cde43e15e67128d82ec90af3903fd5b2a2bd7b"
+    },
+    {
+      "asin": "B08NTPQ4KP",
+      "sha256": "1a344b5ac55455bfd83c2fe4726c49ce997d9796bf186e478a7e45947257afd8"
+    },
+    {
+      "asin": "B08NWDG4N4",
+      "sha256": "44a7d9f7cde1b5638a04f1fda5409192fd0dcb230d08cfcad06d41c478a6e040"
+    },
+    {
+      "asin": "B08NXTHM2W",
+      "sha256": "08d07ad5b93928bc2821075b266fca1fcbca9296013b337863deaf3c77c3f3cd"
+    },
+    {
+      "asin": "B08NYTKYSS",
+      "sha256": "cd0c785f33ceb0714bff5e6035693d7115b5142dd0c15becf4fdec3c6e4a72db"
+    },
+    {
+      "asin": "B08P28NXH3",
+      "sha256": "402f875d0e667f0ba703f371f531da4a03e5286d47fb831e7f3ae93d5b724d84"
+    },
+    {
+      "asin": "B08P8LRFZ4",
+      "sha256": "43f9b2b8e3010496c17711bce6e6c95e64a130160430bd2f0e4fc51f41dc7bad"
+    },
+    {
+      "asin": "B08PBDHVN8",
+      "sha256": "afb0319aa4464a457d051579da97c13b3a69936395e0c88a8c1765f91e263259"
+    },
+    {
+      "asin": "B08PFRP4RN",
+      "sha256": "b01094b53ee2cfce2c71a2009fdb23d3351565d65279dbe4310e6b5ca751f3b6"
+    },
+    {
+      "asin": "B08PYQVNBQ",
+      "sha256": "2cdcf2b1cda4dd2ee9494475a6e479585c437ad6e8c9995ebc7521ceba53ea72"
+    },
+    {
+      "asin": "B08Q2YQ35N",
+      "sha256": "06720ae8015051b4a000d8d2baf00528c6024f52d6d1c3ed954b5ab577e16f21"
+    },
+    {
+      "asin": "B08Q3FW68R",
+      "sha256": "76aa44bba9a73e28c3a7520b5516d53758c8a19429de7fb823c4f9e0e7e303e8"
+    },
+    {
+      "asin": "B08Q42DTN1",
+      "sha256": "ac49e497c2c5ffa684775a3edf66e13239ad1f3830d2fab0102cf8f5c4cf5e0d"
+    },
+    {
+      "asin": "B08Q43LJKJ",
+      "sha256": "9c6cd7ac9819b50f5e20044367b236c9a34da8a07fd411b0ea816cb791bc3166"
+    },
+    {
+      "asin": "B08QCL5SX5",
+      "sha256": "ee13dfe4c60c7a02bc02a0e2f638a0913269e8f925451ab2e6ccc0a6a0679648"
+    },
+    {
+      "asin": "B08QDRGTDY",
+      "sha256": "81e61e7bc77741480eb577a9efa796dfdc97fc3a310b24981a46f33b3b777409"
+    },
+    {
+      "asin": "B08QRHVS6N",
+      "sha256": "da95ca749e53524b0a6b8f25078d4c1c31439abe0e2cc69f11de9dc462c36ae8"
+    },
+    {
+      "asin": "B08QRKJWW9",
+      "sha256": "388ceff74da6bde5d3e6bbbeeb28b6dd7e043aa6eadaf804e3534d6d6922a074"
+    },
+    {
+      "asin": "B08QSNM69H",
+      "sha256": "0619429dcbcab86564a5229b7b8ab4cdda6a64cebfa3b55cb948bec0b8354af0"
+    },
+    {
+      "asin": "B08QTTR98M",
+      "sha256": "c37b74367ac106e0d4b3176c4dda57bc2e03518fcde932254b77afd8b92a0fca"
+    },
+    {
+      "asin": "B08QVDNJC7",
+      "sha256": "18d652988a43b3485524945bc9848550734875afc597e8ce38cd8fef00fb1043"
+    },
+    {
+      "asin": "B08R3XSC65",
+      "sha256": "ec4db89c1c4c83e7b562a110a464758d24b13612d60cf3da512f6ee3bfcbbb01"
+    },
+    {
+      "asin": "B08R5Z7S2K",
+      "sha256": "f6e0aaff99966edfbed1d9bce0f2d15afaddb32e12ec35861c9f4610a2350f28"
+    },
+    {
+      "asin": "B08R7STMBS",
+      "sha256": "43741e38a761b941240c6d26a22da37bfa5244cf987baf0b9fffec704e741552"
+    },
+    {
+      "asin": "B08R8K8H6S",
+      "sha256": "47be6160c454cdf1a9e9f2110dba9220acb7efaa34956957da86a31e51f464f7"
+    },
+    {
+      "asin": "B08R9QHFPC",
+      "sha256": "413370ea1442776843f41fb5f5cf9346a3e7e6d8a5e6a5c2634c535d6a9ff136"
+    },
+    {
+      "asin": "B08RCVFMQ7",
+      "sha256": "7517fa5dfdc42683f79b87db6ec148088f3384eedf99e714ffbd1e780b788422"
+    },
+    {
+      "asin": "B08RJ279HW",
+      "sha256": "2e752502d3963dcf78eabd83064a682e6dd2055585dc6b4339311fe49caea96c"
+    },
+    {
+      "asin": "B08SFMB8YZ",
+      "sha256": "d4b626f5e725f70516a91e52031da54aa4c0e0c5be66420bd105251aadfa6226"
+    },
+    {
+      "asin": "B08SFVL56K",
+      "sha256": "d33b63d0fd4f932d97bf17fbae9bec886f86f12ee33203e07b979548fc667d23"
+    },
+    {
+      "asin": "B08SH37R9Z",
+      "sha256": "10eab5576db0869876d591fd3a004bc1b3e37e9afdfc0420c2e00d6c8579a153"
+    },
+    {
+      "asin": "B08SHNQJBW",
+      "sha256": "22b78f8b9eaf5d7ee54847634cd23526355c4b47e777545c3e618f93955d2bf5"
+    },
+    {
+      "asin": "B08SKH3LTM",
+      "sha256": "e3652552d473eb5f81e602665180977cdcaed16591f3ea2fcb1f5c509c3e022b"
+    },
+    {
+      "asin": "B08SKT2TCH",
+      "sha256": "04a08f99460b6cc1470f82bd9c302ffdfd005b02c3094de6d9114f9c2bc8e730"
+    },
+    {
+      "asin": "B08SM5R231",
+      "sha256": "7dc15df2d0b8e65481c611716cd20784a25e37925bef849bbf04a234f32031b5"
+    },
+    {
+      "asin": "B08SMS3CNY",
+      "sha256": "bd51d5216e9d0465384ebfb6825c2e894b53f0227c986a27069b49437ca19d2e"
+    },
+    {
+      "asin": "B08T6Y8VVT",
+      "sha256": "54e4982677f67082edbe817a1fac0e4b764d99f6b01a1db5609ae7a7fe29e7af"
+    },
+    {
+      "asin": "B08T84R7V2",
+      "sha256": "59815f39cd581ba487bbde954cc19b6027efff1bd9e7f50047917b5e439b2c94"
+    },
+    {
+      "asin": "B08T9KJJPZ",
+      "sha256": "3a5c5e86d65c18e0102f29e3b328b62dad6b1004469ddf6908d5a49561961b54"
+    },
+    {
+      "asin": "B08TGMZX1F",
+      "sha256": "4039b949eb0a1ba8a577ea722782181859c76dbfd7a4b75674c8b6e10655fb23"
+    },
+    {
+      "asin": "B08TGV7SP2",
+      "sha256": "216b343057067300d6143c6c9b53f8a0ab1b0a0494b180991ed27489fb09c2f7"
+    },
+    {
+      "asin": "B08TR23329",
+      "sha256": "c21d0e2c5013700506c474a16d52bf6874041fedacd310bbfdbe38d912bf8f44"
+    },
+    {
+      "asin": "B08VH8MZZ6",
+      "sha256": "32a3071af4c7edca24f3977b3a83675e6f3f305e6f9c0b9a7c792f8677f869dc"
+    },
+    {
+      "asin": "B08W2WTW4Z",
+      "sha256": "d5d368ba95844a3cd67a068541902258a6283fafcfadc77435e593251e9a09ac"
+    },
+    {
+      "asin": "B08W2XSDST",
+      "sha256": "0e1987dfc4c4e52a97c75e79e0df736d3c87e58560e905ae15f1093eaf1f06d3"
+    },
+    {
+      "asin": "B08W4H39JR",
+      "sha256": "cce49672c41705aba3a2625d8395b02884cbfb39673f6e7c8bc7f122432b1523"
+    },
+    {
+      "asin": "B08W568RSB",
+      "sha256": "d9ec9565e111743bb40a027a3e061f51245b2e1e5c26a0f799b554a90a598e60"
+    },
+    {
+      "asin": "B08W874R8Z",
+      "sha256": "1ef76b51e1672b03ff24ea684203179587c2594e19e3943b0f42e6057c6c8717"
+    },
+    {
+      "asin": "B08WG7VLQF",
+      "sha256": "04ad39675482b9310a64acfd096d5f8eac129915989f6499276c33c9cf282cae"
+    },
+    {
+      "asin": "B08WKMHTGH",
+      "sha256": "bd6baa738125ad61400bd9645797bda4c748221d7c4db52e3f885122eea9ca85"
+    },
+    {
+      "asin": "B08WKT3X4Z",
+      "sha256": "05a3f4dd3e76eacda93cb64cb6b1be93ecf6b75914f5cedbffeb0e081e9cc1ab"
+    },
+    {
+      "asin": "B08WR7WFGM",
+      "sha256": "ed7203ea8522eee06bfadcbbefaa31d2a0b0834232c661be7fcc3fd234a05331"
+    },
+    {
+      "asin": "B08WYZWYN1",
+      "sha256": "f5d9f4b1cc0a0b540b57707c5ea80c52a20f5fc065e7cfaf5250703734f93b76"
+    },
+    {
+      "asin": "B08X2FSR21",
+      "sha256": "01d0d6a06e828110c946e7c17579011b64126fa7eaa2728e62316955b806202e"
+    },
+    {
+      "asin": "B08X2PKKB2",
+      "sha256": "d97d8a2c0684b94592549bff4937dc82aeebc1001af80fe6592247d35a5141e9"
+    },
+    {
+      "asin": "B08X31TV2P",
+      "sha256": "873f096c112c72bc0d8cedbd9711b0c82e3424cebf94bc9d36eadba612fb8d1c"
+    },
+    {
+      "asin": "B08X4GMMZV",
+      "sha256": "7e8a43853aa4688622b653786a2ccfcc800db73f14f82c81c1badd2b14188c87"
+    },
+    {
+      "asin": "B08X4YD5WH",
+      "sha256": "83c9a8d45ea79decd3f77ea38c90039a3b6b662118f302971ecf99d958ca83e2"
+    },
+    {
+      "asin": "B08X6N3L2Z",
+      "sha256": "622a1237fff2fdccaa2d31b21cffade1c008ec09b3ac0c8b9aa92c58bacc0396"
+    },
+    {
+      "asin": "B08X93ZXR5",
+      "sha256": "c5c674dc2c59f9937605ba6596ab402f8cfad4c403d56cb922d8d0ff570fea17"
+    },
+    {
+      "asin": "B08XDKBH2P",
+      "sha256": "f4aa9fbbde8ba604073a917a2fe4ae85aea8c4b1881724cf3faf714b62fda0ae"
+    },
+    {
+      "asin": "B08XH9JMTG",
+      "sha256": "5a367c9d57dd986d05ed5e2c7afc729dd6ce69d001466a640775a3a8f7d5fae6"
+    },
+    {
+      "asin": "B08XQRDDT1",
+      "sha256": "174dd2dd9f4555165dc574da629333010e5cdebb9a2c5c31e2ee335ab6573bbc"
+    },
+    {
+      "asin": "B08XQWJX8P",
+      "sha256": "a45f5aa7292c78305788ee1d98292ee6d1b9e910f65731c7de7a3f23d9af1d6f"
+    },
+    {
+      "asin": "B08XWT6RND",
+      "sha256": "86c5f0cb9b1b4ff950f6b33b60938bd499e8484384a560bb3c7bf83153ccd4ff"
+    },
+    {
+      "asin": "B08XX6QRK4",
+      "sha256": "72d0ddd1fe6a6b32f6a2df2dc054f3703b4fbfde8e4d14ee326064aad2b8dd31"
+    },
+    {
+      "asin": "B08XXDGPKR",
+      "sha256": "31a9b4302af7ef755f9b127c2a61bd660ed3332eb8059a7620db6d2d514430b4"
+    },
+    {
+      "asin": "B08XZ58NCK",
+      "sha256": "303edfd9f2872d393d5582660f852982c7a49495429c0bc6c85bb30380b8e003"
+    },
+    {
+      "asin": "B08YH6Y6FQ",
+      "sha256": "90a599ea17803d1ba1c01edc7fcb85e5699468339f590664129abb83dc693341"
+    },
+    {
+      "asin": "B08YNND3LN",
+      "sha256": "af4481ddbc58051e45ca62e4c464cf6a905e9b6ddf1a16bc0788d586a083aeab"
+    },
+    {
+      "asin": "B08YNRQSBL",
+      "sha256": "a228ef12af793da4a792773b56cdcc148fed9e3742a6667d4c2c39e231073603"
+    },
+    {
+      "asin": "B08YQKXLVG",
+      "sha256": "79136232ad79cc1c1ebc35589008fbd2aba8e9ebe447996e2cf67d68df353023"
+    },
+    {
+      "asin": "B08YWKVNLT",
+      "sha256": "a2bd05e1f9ff58655e7494f9deb4a237ec423cf7b0a528eb46c250c266230f4f"
+    },
+    {
+      "asin": "B08Z3PLHLL",
+      "sha256": "b72e8f8054e886fdf9ffd5a32c66a3c3e9eece2823b91d0878c2d4571743d6a7"
+    },
+    {
+      "asin": "B08ZB1MN8D",
+      "sha256": "9bff774faa2ed8ddb64c6a8cb631ba3b8a57af5af71ecb9b512d82bef9738c42"
+    },
+    {
+      "asin": "B08ZHP2QQG",
+      "sha256": "64f37564b3bd2c29550f9128fa1c56a840e90b8cac74fca0652c491766d355d3"
+    },
+    {
+      "asin": "B08ZKDQPZ3",
+      "sha256": "04b1c010976069411440a07ae14f89999202255b8a1ee90d9f8784c0f53a00fa"
+    },
+    {
+      "asin": "B08ZMR6MCR",
+      "sha256": "c9ae9bb6fd3e5b81adf9c1cd42f33b0ca3d6ae708a7434392b79175062bf3093"
+    },
+    {
+      "asin": "B08ZNVVZ91",
+      "sha256": "03d2f1f8d0475d15a8c4af769836f3011a65d33231dadcf9915f8443ddf386c0"
+    },
+    {
+      "asin": "B08ZRR3DZT",
+      "sha256": "77686f6900fc8c27b0a6afc8c956d09591c194c69b3d94dce94c23005befc38f"
+    },
+    {
+      "asin": "B08ZYQC4PL",
+      "sha256": "d288a359cc4e9f29c63c50213c2958f04664b0671df5a081483ff6e12fd3c66f"
+    },
+    {
+      "asin": "B0912FQSMT",
+      "sha256": "07b5415f2d8907d59ef7980b2b9a2f3df560327f09b843b3151d0cde1883a6e1"
+    },
+    {
+      "asin": "B0912H5LHP",
+      "sha256": "57083a9aed5fff20d4e46a160ce6f3df4a30019d450eb1f0a2acffe4d16796ed"
+    },
+    {
+      "asin": "B0912JD5KF",
+      "sha256": "827e180c5fe1007919bbbe0a9a73b1b1827b08983a91470238313ac094ab4955"
+    },
+    {
+      "asin": "B0916MNM1W",
+      "sha256": "540e07d61fbbc806105c7a1579ebeb85f16df67ff0e0e5aa72e930ab3dba4396"
+    },
+    {
+      "asin": "B091CNTBNS",
+      "sha256": "fb7ef5f42ad73f7d811e5e35ed1103cf62c296346476ec586200347725c1caff"
+    },
+    {
+      "asin": "B091DMZNR4",
+      "sha256": "fb8abcd32126a2fab43ab51485fd164c44cb06e88904a1607612d37a51aa7394"
+    },
+    {
+      "asin": "B091GHBJZ1",
+      "sha256": "fa63a3bbeb0778c39f162461b77018b1eac2081f4e3497288ca24b3e4fc077ed"
+    },
+    {
+      "asin": "B091HFPLPW",
+      "sha256": "7a4cd6652fd8be57341bad69934cb75633b91de92258875ba9f5a9a17dd6ee8b"
+    },
+    {
+      "asin": "B091SK8ZH5",
+      "sha256": "c1403598461e4f68b962ded85c57975bb4c7f67999fd9406b5902ca4b0cf8d8d"
+    },
+    {
+      "asin": "B091YV7CRB",
+      "sha256": "c84c540c9408cf27754cdaa4d753418acfb93f6f503276d6e9505694c126fab6"
+    },
+    {
+      "asin": "B0924PKLQ4",
+      "sha256": "d0100c795af1e72a57700feda3fa9a2920c5cb1a4a6707cc7b3a99be66ba288e"
+    },
+    {
+      "asin": "B0927BXC6B",
+      "sha256": "20d12bacd2eac2219dfdd16d8fc288673550aca3c13d8588b467a08e9dc9c5dc"
+    },
+    {
+      "asin": "B0928LGTVF",
+      "sha256": "a5464d1e4a0e7e4a9b69db3dec8f15d59e7cfcaf6677d55ff6268aa6ae825d7a"
+    },
+    {
+      "asin": "B092CKF9YF",
+      "sha256": "7405b49612c5e8d91931d0d8a82acb4072069fa235ab8e5d101f39a158ccf418"
+    },
+    {
+      "asin": "B092D51DYS",
+      "sha256": "81777cc6fb4302d21e63441d7c00e408c109e9a2a515312eaddb911451eb0b17"
+    },
+    {
+      "asin": "B092LSVMTY",
+      "sha256": "dc6de647a161140b3eab586d7f632ee113b4eb28877b2668b9fb00ea0603798a"
+    },
+    {
+      "asin": "B092QQBW4Y",
+      "sha256": "ac9bd3c3212d1bb55d30d1dfcb19e01c3102009d958df28c5044b0130cb5e99b"
+    },
+    {
+      "asin": "B092T8CY89",
+      "sha256": "1bc9ce099ca29ef95b69f7957af3accbf721573487d2bcb4cb07a91c6f4c5331"
+    },
+    {
+      "asin": "B092VDY5MF",
+      "sha256": "cc57f2dcc4398053a55efaf196bfe43afb5bcc1e713d0bc79273cf9286507751"
+    },
+    {
+      "asin": "B092W6WNH4",
+      "sha256": "dc1b28fd20553b924aab9ac83a1db3250cad6b3661c0af7957a6dc474db6f306"
+    },
+    {
+      "asin": "B0932C11QQ",
+      "sha256": "596bfa33dcc73f3beeece6a4af2ed00f464412f41fbbae7e2a50918ae828fab1"
+    },
+    {
+      "asin": "B0936C6MBM",
+      "sha256": "2999d82fe0ec7fe1a52cad21854ec00173d47b6caf9f81bfd72649173bd4b17c"
+    },
+    {
+      "asin": "B093HFSQ3B",
+      "sha256": "dabeea8116778e075b1278c988f51fa1eed1d5c7ef1a692d98767435ead449df"
+    },
+    {
+      "asin": "B093K5JK25",
+      "sha256": "5ef92500ae07f29b99cdde19c6e06b6866c66e0f41db0064c3da23e8a3530751"
+    },
+    {
+      "asin": "B093KBGC44",
+      "sha256": "fc2260b837804da40d7991b2d79619a9392c3c9d57fa0d496b0771bcd83bbe7f"
+    },
+    {
+      "asin": "B093YT83QR",
+      "sha256": "6f7465a9ffbfd443f77c20d95da564f064996b0ee93399edb3e364fb0c99effd"
+    },
+    {
+      "asin": "B0943TLW3L",
+      "sha256": "151977a03987b48237d69da6f20bd5536b0173167e70a2619049fa0fad836aa3"
+    },
+    {
+      "asin": "B09476F64C",
+      "sha256": "ab9276cef6ee6fe9b1cef41808793598f29d5980469533310a746ed9ab4c320a"
+    },
+    {
+      "asin": "B094JTNPWK",
+      "sha256": "f34fb2781a0c0e7cafd4027da25466727abe06591cadc71e4d4c220a28bca572"
+    },
+    {
+      "asin": "B094Q7B3SS",
+      "sha256": "3a89e6b8e42b558f02e833b55ca833a5af5f4f5976061e910c19a573611e8713"
+    },
+    {
+      "asin": "B094QGVQLK",
+      "sha256": "13c66e322db8d37a52528c423737dcb62e40ff0f94463513c35b407fe5de84ed"
+    },
+    {
+      "asin": "B094QQ7X9T",
+      "sha256": "e51f467258504104555c747c10f61be39deeb55f2cf97d39780e0b6fb35dea10"
+    },
+    {
+      "asin": "B094RBNS2K",
+      "sha256": "78770ee27270054457936acf25b4fb04bb9444eda395a2f0508747920b23b589"
+    },
+    {
+      "asin": "B094YFJ95K",
+      "sha256": "4b675c9bfee19460c05872b6c001c8eb51acd3bef4f156a37505f28ea635c998"
+    },
+    {
+      "asin": "B0957XW92M",
+      "sha256": "4dcae6f3cd9e74f96f378f95313fd8292023d842120ce2f7056c9d10997878a0"
+    },
+    {
+      "asin": "B095C2ZMTX",
+      "sha256": "6d66dde1da54b657743c95942cebe30ff8381294684a59cb28a9728cbf6f6bc0"
+    },
+    {
+      "asin": "B095KCTB3Y",
+      "sha256": "6394c506b333c85dac5ecd44cd7970b9c0ec7c579af9639fd300cc279c888895"
+    },
+    {
+      "asin": "B095PF5BXT",
+      "sha256": "bb8f765d43ad3148b0e73676dc36cf7f1b63494d3139ce08f81c0b895c7a462c"
+    },
+    {
+      "asin": "B095SWN6C3",
+      "sha256": "48e8657cbe9a60207330ef855f8a1894704c60605ba3361cf9519b5235465e69"
+    },
+    {
+      "asin": "B095SX6366",
+      "sha256": "d13722e75edcc57b1946e0af7002c6d3e1b7d708ee7ba1369eb8e05b399f0498"
+    },
+    {
+      "asin": "B095TRCDXW",
+      "sha256": "ae80445073cec831fa70c68559fdec31bf8f5e08e5b9a39661a17e644cc69dbb"
+    },
+    {
+      "asin": "B095Z2SDB9",
+      "sha256": "1bacf56bbab32242403c9aee46c63686e454e520c0438ac3d3389bf6c27f1a2c"
+    },
+    {
+      "asin": "B09682D2T6",
+      "sha256": "c6e379dd65931424dbee6e60bdc6af97fbf6ebfe85948b42071f6a326294854c"
+    },
+    {
+      "asin": "B09688C4XM",
+      "sha256": "48e3397368c7531e97f7d74e42624697a64b06a649ff14aea321803dcc7cff10"
+    },
+    {
+      "asin": "B0969G2DH8",
+      "sha256": "efe749767b60347d42fea8aaec8c01a16c7b693339ba492e602b14b806d3f673"
+    },
+    {
+      "asin": "B096G437B4",
+      "sha256": "e38525fc5333132f44dbaab94475d618a3e4f545997c9d3a135e514fd4ce94a6"
+    },
+    {
+      "asin": "B096L3FNMR",
+      "sha256": "f2152e0f36bf80121588bb74460bbf5dafa4900eeffb2ece3cd826bcfc98ec6f"
+    },
+    {
+      "asin": "B096MM7XM4",
+      "sha256": "ff85a31802eb4cbf462160fac446732bc86d56b31b5602f23cd1e3fed8e8dd1c"
+    },
+    {
+      "asin": "B096P77XMD",
+      "sha256": "7d8a1262a3ad3f948cb7e6924b32d2803ad5b1bb4e0acf843d89571aab1be22d"
+    },
+    {
+      "asin": "B096RV56XP",
+      "sha256": "bc110b0bec55b7f550c99f9d4a0646d65efad37e7cc99a5b94650c9de28283b3"
+    },
+    {
+      "asin": "B0972M4N2W",
+      "sha256": "bae2a8c50f1efc624d58b171b6c9437adbe8a579f3d2ff0d53616818fd577b3e"
+    },
+    {
+      "asin": "B0973XVPCD",
+      "sha256": "2c385d09fdb3ecd09532c864929f1a13e2ad90eddecf1aac0721749502177ac2"
+    },
+    {
+      "asin": "B0978LGNMN",
+      "sha256": "6046cfa857a5b1437b42247db89eb800ee401dd422c3cd3eb76f97c9221ad449"
+    },
+    {
+      "asin": "B097DSB79F",
+      "sha256": "7ec29693e283a281ed5d59b8ead1b8135b4152e349e11ed6445fe3a7e469d2ca"
+    },
+    {
+      "asin": "B097F54DT8",
+      "sha256": "03d65af6acfb26dd3cc2c6161107ab81287593bc5681ed8b577b1b48f467d3e1"
+    },
+    {
+      "asin": "B097PCJMP5",
+      "sha256": "8b47779187e5dafd1927d86bb5b163e234a80322f988b9c4de61f06339592bd7"
+    },
+    {
+      "asin": "B097RK2B2Q",
+      "sha256": "8343c128b7b974da4f4e6503a691d4b5925e8300c38f84b6f013488a595eb278"
+    },
+    {
+      "asin": "B097TTFZ43",
+      "sha256": "d79b2a11b38c16f5e4f3bb15169be171e06fd3d8459766c83b53e356bb25764d"
+    },
+    {
+      "asin": "B097TTL54K",
+      "sha256": "8cfd41e181f837b103645771b8ce31ea282e6c57b274bbc067b7d214fcfe9860"
+    },
+    {
+      "asin": "B0982W8RKZ",
+      "sha256": "c3d88930872cacf8bb191e844a9b47c469f49b6813e3f93db36f83f50ee212b5"
+    },
+    {
+      "asin": "B098824K9T",
+      "sha256": "ffc1cfbcd50c4967df5c0c3362e12e4334f870c892491fb2612f140563c0c90f"
+    },
+    {
+      "asin": "B0989VY7D8",
+      "sha256": "9b0fe634aaad641d2d25ce9e22cc64a8e0d548914d9a8fadbd4b5828eb98c6b0"
+    },
+    {
+      "asin": "B098B8KGMB",
+      "sha256": "42bd476326af7866ea87ab22742faa8fbc78ab66018c7a64bb2ce36a8f2f9342"
+    },
+    {
+      "asin": "B098M9KX7K",
+      "sha256": "83f350d3cd454f55cd605d6079825dadb755a4f2fb18eff114be5da566ae6267"
+    },
+    {
+      "asin": "B098SV78BW",
+      "sha256": "fd938d1fcd6935cd87358a35e238f5b7baa1a00ceaeff5c6ce8d972be5dd7bfa"
+    },
+    {
+      "asin": "B098XT346Y",
+      "sha256": "7f5c2eb6baaa7ad88a795e37ec6e81ac486028220f036ad364b0d852175bcfe8"
+    },
+    {
+      "asin": "B099231V35",
+      "sha256": "b598e80c7b1c2a29f47ec564bfc306a8b27760c914a67ec4a49ecfe5ecfca543"
+    },
+    {
+      "asin": "B099F1NHY1",
+      "sha256": "e8c7008e4b473122192b43e09a525573be8c929260b1d293e39810c72af2f6dd"
+    },
+    {
+      "asin": "B099F5HHZK",
+      "sha256": "261e8e5dd00d2474d801313285d6be294114c0a1e851a339e76376c0b943ae66"
+    },
+    {
+      "asin": "B099F89JTZ",
+      "sha256": "8f6595d3a5b62b57755c95a48e614578c93c33091a30205202657bad04486571"
+    },
+    {
+      "asin": "B099FKK27G",
+      "sha256": "97c4773e0fcc930a11dd87ae49f55e5c2ed3f39a3a611852ade75b59dda7f2c0"
+    },
+    {
+      "asin": "B099NJ5YRG",
+      "sha256": "0032c0e9987a9671bce804aaec8f2d1a5e4f0c456dbf8eb18dd49baa91f170a0"
+    },
+    {
+      "asin": "B099WH1RTM",
+      "sha256": "4640443d3c8268ef9d9824e6ef1d160966f5ff0516adb3a595965c88c51cf186"
+    },
+    {
+      "asin": "B099WX3CV5",
+      "sha256": "c48663e1b20a6418e6cc2dc357a36376830f4788b22bc9c1484c242e8d60791c"
+    },
+    {
+      "asin": "B099YQ75WT",
+      "sha256": "4f2df9269f84c4207b9c9116c022bfef1f6e4b8f0a3848736210d68eef1cc9d7"
+    },
+    {
+      "asin": "B099Z6YWL1",
+      "sha256": "2373a0160b558c2160ce24e5def3b845814747e587f79f113cb13aedff2e2de4"
+    },
+    {
+      "asin": "B09B1M51SK",
+      "sha256": "121c85aad2111c03db45d03ef7884fe37e25ab6374095567e0a36588bc715bd5"
+    },
+    {
+      "asin": "B09B265D1J",
+      "sha256": "0b685237a99bdf06a797476dbd93ca3a7d225e191ade5ac33288a917a50179cb"
+    },
+    {
+      "asin": "B09B2HN6NN",
+      "sha256": "0f72c805717a78912f8c0f06efb6733c76a0f0b44b568aac692746102ca716ea"
+    },
+    {
+      "asin": "B09B321GS4",
+      "sha256": "7222d38b5392ab60efe074e64e83c6e8c5de84f31c67a70350fa6f22098bf0a9"
+    },
+    {
+      "asin": "B09B4YH4RG",
+      "sha256": "93b9b90c0d208072eda8e2687a4a1c82d523ef30f9e35933012f19e2c59095b9"
+    },
+    {
+      "asin": "B09B7551X2",
+      "sha256": "48aa7b57147b3e0898c7d148596ab54174ca5ced9f9d0356a90400f2b8220c8d"
+    },
+    {
+      "asin": "B09B77K9YQ",
+      "sha256": "50c1386b2251bc64ba78dd1616dd00e4cbc42fd8fc193549791d1a8e6ad8ee08"
+    },
+    {
+      "asin": "B09B7G7P58",
+      "sha256": "94428ab1d25736e648f789b5a897501f2895c966e37fffb7225a46020b215423"
+    },
+    {
+      "asin": "B09B7ZKMVY",
+      "sha256": "a965b4c867b4082bc9e981af94c9ba3ed893319348ec5708649a4755659d167b"
+    },
+    {
+      "asin": "B09B9QLDKD",
+      "sha256": "3258bb1f904b8905dbfc2fe47500892bd7cc63d02390e81b21acd45891533b68"
+    },
+    {
+      "asin": "B09BKMRMDV",
+      "sha256": "ea658600e54672b5766613c6e61c834ea80037de9e891bcd9fb4964add1f4b8b"
+    },
+    {
+      "asin": "B09BKPV8LR",
+      "sha256": "3f9c6d125d540f95ca70df9359786abad89dec4034fdcd1633db1473ca0ba052"
+    },
+    {
+      "asin": "B09BNCFGLY",
+      "sha256": "af4d337617311a49bb435cc03f1475c7554920ae8f0a9f2412fad4ca390b2fef"
+    },
+    {
+      "asin": "B09BVYK2WL",
+      "sha256": "ea2cc71b4462c0ca99e0ae12f6276ad25f2ad2e0c0b89b22104282a6bf9c8f46"
+    },
+    {
+      "asin": "B09BW4S48B",
+      "sha256": "87ba9e9c9cb2082a065db7c09e705784eb8d93f00c58e5ef1cd2390763a130e2"
+    },
+    {
+      "asin": "B09BWQZ68V",
+      "sha256": "4af49f726ae4a0c9147436039eb74c1b1207cf01036b3c5ef9f26561a046d99c"
+    },
+    {
+      "asin": "B09BYX42DW",
+      "sha256": "face1b7316f3b2cfb80cb24979e43f2e0db6de9b23c7c0a99c9dc6b216634496"
+    },
+    {
+      "asin": "B09C1YWG8W",
+      "sha256": "a8a94a6f0527815f79c6ca31ff69e51eadd773ffd6f2bbe8bbaf97c4fecac4a1"
+    },
+    {
+      "asin": "B09C896SN6",
+      "sha256": "b70ec7f38b3e5e5efdc840c199e447132a3eed0d0d74dbb098f8029aaf6dda8d"
+    },
+    {
+      "asin": "B09C8FZ9YS",
+      "sha256": "77b50541c7d58af28dbad830fcba104bccb311758f7c54060899fa43a963ebbe"
+    },
+    {
+      "asin": "B09C8YNWWB",
+      "sha256": "5a347bfca38d046436ff9b9eab901137662b1e2a7d451cb98d8da87d8acb058c"
+    },
+    {
+      "asin": "B09CDK9Q6Y",
+      "sha256": "c6570223133885010d333b5f40ac6e63850cccbf4328bb86e6ec799b9f9c027c"
+    },
+    {
+      "asin": "B09CDRQGLS",
+      "sha256": "65e9d5e5fac97957641a5a2187f6e986eb97a8d046d0f4605b99f4b329650763"
+    },
+    {
+      "asin": "B09CGNH5XT",
+      "sha256": "d6891da7fe35a27f24b389d0f85dd39bba49ea0434cd6d57d1dfa50f74fe644f"
+    },
+    {
+      "asin": "B09CPZH548",
+      "sha256": "6230f5c0ea65051eb2bdc4290d8a6075a44dd0e0ff537228c056b6804a6fbb76"
+    },
+    {
+      "asin": "B09CQ45ZRB",
+      "sha256": "0aa242311775eb96ba834e8fef48fe3803b896fdc02fbb9ec39785b9d8edcb5d"
+    },
+    {
+      "asin": "B09CTMLF8X",
+      "sha256": "d74b0c9d8cdbc9a43a24d7014c11b2d2fa783d0153e4d09e608aca7a55f8aba4"
+    },
+    {
+      "asin": "B09CV5GPJ2",
+      "sha256": "cf5b11a6506935801d369dda37133dd3425d89c31564651e9bfa679b0022dc57"
+    },
+    {
+      "asin": "B09CYYD51R",
+      "sha256": "daf05c14eab997dcf5e2fb267e606c8adb0917f4b34530397ca68d90115bb3ae"
+    },
+    {
+      "asin": "B09D42HCTN",
+      "sha256": "64e3258467fea019bf8031044ad62110216057384ea2d54c3e11e6b9cf009119"
+    },
+    {
+      "asin": "B09D4L5H3V",
+      "sha256": "99a748ced3f55f93c81dd53edb096b0c0f3e7ef106fb01be7b61a26dc5422f3a"
+    },
+    {
+      "asin": "B09D842QY4",
+      "sha256": "625465e3bf33d508bcd90c0d791adeb0e7d913f3839768090a59e3e51965179b"
+    },
+    {
+      "asin": "B09DBYG4XD",
+      "sha256": "daafb75b599499fd53236708fe86bf01db7874b6654c8f870ab90298a53379fd"
+    },
+    {
+      "asin": "B09DD2C1XD",
+      "sha256": "ae12b5f39d7a7c4f17eef9db7c69821cb35411153db5239f386252a4cf9e9840"
+    },
+    {
+      "asin": "B09DG3YTHY",
+      "sha256": "59873b57b5fa5f927dee45c5541f3793ffad0b18107a6b43b5889d9ec7f9b884"
+    },
+    {
+      "asin": "B09DG92LJL",
+      "sha256": "f9f31063a04bc15386db235cb3de9a3cffcf7ce05bf7b5aff5b9639be0938a26"
+    },
+    {
+      "asin": "B09DPDGYRK",
+      "sha256": "56d1b99478a9fadcc8beaa6e6415075a5365ab61e40cac5256f4594a3ef1026c"
+    },
+    {
+      "asin": "B09DVQ3646",
+      "sha256": "18d16866403f69db42e16403e0dda14d20d776d7bda744ae6f62c51b2bdd18c3"
+    },
+    {
+      "asin": "B09DVS5MQW",
+      "sha256": "8422c466b3c3dd0b5695d9bbfbef11bc9ae844e234c017a467cb0896349a61bb"
+    },
+    {
+      "asin": "B09DXD6LLB",
+      "sha256": "b6d31edb722eb045ca97de9443a064521829b7363842420a299678ed9f279c52"
+    },
+    {
+      "asin": "B09DYFZM1X",
+      "sha256": "d18145d362a542df54298185bba2ad327bc71416c7f8ee54724d6c0a7379b16b"
+    },
+    {
+      "asin": "B09DZVSFJL",
+      "sha256": "58708140442446f01254e7b79806956d066405fada2da859d4554968570b8dc8"
+    },
+    {
+      "asin": "B09F2MFG1Q",
+      "sha256": "30b93b0a50fbda666175da01722f6172c236235cda432cbc5d2aa3783138004a"
+    },
+    {
+      "asin": "B09F6SCW47",
+      "sha256": "e8cdf798461a4b1202a61dd77e6adcfd8e5cb18589fdeb8ef0dfa0918b056174"
+    },
+    {
+      "asin": "B09F9DZFKL",
+      "sha256": "1a4f3376f44485282afd57ee638e1483d0194bbba0b37ffc3dd98be1315a82e5"
+    },
+    {
+      "asin": "B09FFV98FY",
+      "sha256": "a77b554d1032f659d54bceb7f99bec32d48b4df7e2b1380e8eec9aabf99663fe"
+    },
+    {
+      "asin": "B09FK6LQ59",
+      "sha256": "6675a4e73b8e9ae4f92f59901398ebc4c3b4e1f58e5b2638a003181a9c27c400"
+    },
+    {
+      "asin": "B09FNLS51H",
+      "sha256": "1ae8e3c38179478ff0e3af646e34cb124a810888de12d5f09eaa9a38534c13b6"
+    },
+    {
+      "asin": "B09FXPRZN5",
+      "sha256": "cc0cdad20ef982a5dce18ca65e93c7e59f500ea7c2e2299ac060d8e9c59594a3"
+    },
+    {
+      "asin": "B09FYBZNQL",
+      "sha256": "e70a92108558a5b97bb922dde7b545c97df0f047b0c9c8a86134782157ee51a5"
+    },
+    {
+      "asin": "B09FYXV44L",
+      "sha256": "dabe6de1b4921704a32070158b066a72fd290d8d606c9cc3625faee81a55bdcd"
+    },
+    {
+      "asin": "B09G2F3HQ2",
+      "sha256": "bb1faf9024b0c1829a325d63f9ccb6edbd78aa92989ea19ba204d454efdb3450"
+    },
+    {
+      "asin": "B09G2ZL7CP",
+      "sha256": "65334035e5bb65fc8d3daebf1297ebd7b429f3e76a1be1fb955e63e847a6c5ce"
+    },
+    {
+      "asin": "B09G9V3G1N",
+      "sha256": "cdbf073a5eb29d52f726171e53b73a538f7b8186df7563918726ea71fd5db45e"
+    },
+    {
+      "asin": "B09GBF12CY",
+      "sha256": "6cba993dd445bf13a9387563249ee4647d24d6928d89d8197c5afeb7cd022ac7"
+    },
+    {
+      "asin": "B09GF68QPJ",
+      "sha256": "776e4dd6a86e8d5a920cc2f0e56dc53e585f74e9b9a79ecc19ff2d15f62dd7d3"
+    },
+    {
+      "asin": "B09GK4XTJG",
+      "sha256": "ae37d49d578bf334696141d99bc6df7571c61f1bcad01cedd87cb8886ca24319"
+    },
+    {
+      "asin": "B09GL561XH",
+      "sha256": "1e24650983868026ac614af7e97da6770e33b7a704cc514f6dfb4d5db1de1920"
+    },
+    {
+      "asin": "B09GLMTMHM",
+      "sha256": "ff9e8da1dfc8272922ee3fd5b1172c8366099dec0571f53005b879b77bc1955b"
+    },
+    {
+      "asin": "B09GLVMLMS",
+      "sha256": "9df9315b07540cd4536df9935b473815d2592819e8bed0a2029cb3820785a8f8"
+    },
+    {
+      "asin": "B09GP6G1MT",
+      "sha256": "096e897af105b44ee7a531cbb7185c9613503df17bb0d177dfeca5fa752b9667"
+    },
+    {
+      "asin": "B09GRCNRHH",
+      "sha256": "c5cb995306d9e75dd12024296b700a38e7ea289de80f66d523b1332b4f3dd75a"
+    },
+    {
+      "asin": "B09GRD2SK4",
+      "sha256": "7a0b9c00854f509ee298956e228796e75099acd2c77a645c34541ad4dee7825f"
+    },
+    {
+      "asin": "B09GVF8WWY",
+      "sha256": "68c13452db94cfc55a0ed0a7723023d869cd1ea2174bad8ca197db68d488a02a"
+    },
+    {
+      "asin": "B09GVJBPRR",
+      "sha256": "edbe60ad24e1adc070cca9cd279411559a0354904c6e4ba06ea81c3085f2c26d"
+    },
+    {
+      "asin": "B09GW3N8TF",
+      "sha256": "b27c8bd203f23cdb60287691ca1a143eedee64083344f4c9676bbb47784106a8"
+    },
+    {
+      "asin": "B09GXPBPLG",
+      "sha256": "d7bcc43b665ea6e954737998210993e9cad71631d3f03268f4564440476e9314"
+    },
+    {
+      "asin": "B09GY58GDH",
+      "sha256": "112aa9cdb3788a533937d8d8389ee44234b55355e9f5b716913d761b28f6a23f"
+    },
+    {
+      "asin": "B09H2NB41N",
+      "sha256": "a4cfc6e6df640ad4eeb4611cbaa45839493806b1a975694f9210acd860d6194d"
+    },
+    {
+      "asin": "B09H3N5P74",
+      "sha256": "e2bd39e7b471d79f0e93f4f581e06afde5cf12f93c585ad064e7bd9cd64dc6a1"
+    },
+    {
+      "asin": "B09H6G6PT9",
+      "sha256": "a291dd44d4fe5bdea2827de9a3289a73b851a76a0f9b18c0e84ed9a832ca89d6"
+    },
+    {
+      "asin": "B09HGFV91W",
+      "sha256": "8bf35d2c98fd0725ba5213a9bb571fd3f76cc03880b50d5f6a41e04424074634"
+    },
+    {
+      "asin": "B09HH6P68W",
+      "sha256": "5e90887e8938cfc6809655680ebbd3cb171a519c5d1a6fc32cf78d99edf0e0e9"
+    },
+    {
+      "asin": "B09HK6JF63",
+      "sha256": "2c787f0dbfa5ab2a3651f64f6f8b54de7b0152732ccb60e7154964583668e01e"
+    },
+    {
+      "asin": "B09HKZS7LV",
+      "sha256": "08ea88b210660d46abe7018c361f65d7b1ef4f6b335d7160828854410b0976b8"
+    },
+    {
+      "asin": "B09HMCKZQW",
+      "sha256": "34da6467e8a6f47433a7fe610c67d46f01eb79b6fa734fc2432026b2db7a4706"
+    },
+    {
+      "asin": "B09HMN26HY",
+      "sha256": "2a55604febf4098dd2fb1fc0141d4539b398a64004d0bcd506dc74aff2382190"
+    },
+    {
+      "asin": "B09HPMWHM4",
+      "sha256": "80cb1bbdadec345fd46023a346f23c5fd5d1f2c06acc01215c61e65d5f051ae9"
+    },
+    {
+      "asin": "B09HX5CD2D",
+      "sha256": "9b766fcf6299d1b5b94a7a582b7dba01e06137273d2952479777305f0b3f401e"
+    },
+    {
+      "asin": "B09HXDPKJF",
+      "sha256": "80cdf231011d22591def934fd32d63d771a6f6d2b20f6035d57cded4e1764583"
+    },
+    {
+      "asin": "B09HY9XB8P",
+      "sha256": "3bac0e3a36f417bf8662807afadd4d1365b9e7491480e56746870098d228ad76"
+    },
+    {
+      "asin": "B09J2QLPR1",
+      "sha256": "162046469d1cf9086ad6969efa05896c104f67ee82ec70d90314b8e225979705"
+    },
+    {
+      "asin": "B09J4RH84G",
+      "sha256": "238525d68d5bb36cfa1626f66a451cc778a6ef4f6d2a42e5be21aefb79979e99"
+    },
+    {
+      "asin": "B09J4RS3V1",
+      "sha256": "1c09f63f6983229d78149db1959b2f6571bd7e21700f8010ad152e34f8bffd09"
+    },
+    {
+      "asin": "B09J5HJ8DL",
+      "sha256": "5f08b01b9476736f578d46846f4fb858690070ccaaca81b3864e7d2216692485"
+    },
+    {
+      "asin": "B09J8772MN",
+      "sha256": "f9e55578c9994f64e8b4700f74c26ab4b25b48b0e6518d70778cbb9a1940e0de"
+    },
+    {
+      "asin": "B09J89KFHQ",
+      "sha256": "faf93fbe6989a94bfc7aae6ba2269518c472cda650b84fa18e1f378c5c6df743"
+    },
+    {
+      "asin": "B09J95S478",
+      "sha256": "a6b44c3ec28f7b77b105d6311d7393f20927bd01911c99faa227d78b6334caa7"
+    },
+    {
+      "asin": "B09J9Y9H95",
+      "sha256": "26c4804a4dab1baa7ea9a979a942d78ad0ebc7eef8cd0eb96dfc02d58908fd72"
+    },
+    {
+      "asin": "B09JBZQJ9M",
+      "sha256": "46f11c5fffbeaf5b5b7ac24e91731fcb44dd4f9012b84e32cca0f2f647d65ed4"
+    },
+    {
+      "asin": "B09JC3K6R6",
+      "sha256": "6361e6bb384445eac610321acefe83c1d52e513bbeb1c53326d5541e327bda38"
+    },
+    {
+      "asin": "B09JC84P1M",
+      "sha256": "df30e303b7aef18de24f976e4e58c1a949a95579aa57c385ec2d72be171c0a1e"
+    },
+    {
+      "asin": "B09JJ5W1N4",
+      "sha256": "506d857050707bcef67eea42d1294c5867245da288ebeaa712c305f6c291da5c"
+    },
+    {
+      "asin": "B09JJWGGD9",
+      "sha256": "44dc87445ab060071242e312cd0a5a02e342f84610070c70b516ad65c6cf788e"
+    },
+    {
+      "asin": "B09JNRTFGQ",
+      "sha256": "558cebdd7ebaf5e9021ade649e5a7a3f63137a5d9e215c402d4b73cd4b05f643"
+    },
+    {
+      "asin": "B09JPCC7MJ",
+      "sha256": "3813e0872207112e6826d1af6781e5492f172ba20d579a22ea4eecde150fed9e"
+    },
+    {
+      "asin": "B09JT3Z6JV",
+      "sha256": "32d7811dc25a8916794a8e47d0e45631c28fbe5eb23589c494f1af505fddaa18"
+    },
+    {
+      "asin": "B09K4S16YT",
+      "sha256": "393579e4f76215bf9e7a7daff58e7f4f877eb0fb4534b1c4dcf1013b563703ed"
+    },
+    {
+      "asin": "B09KCF4KPT",
+      "sha256": "06491412e3aaf7344da7abec3b213ffe02f3c1225dd64621fde037f58e8748ed"
+    },
+    {
+      "asin": "B09KG58GWJ",
+      "sha256": "f7a72eb56e049dcb716cc35d761fc81ab9ffb768806c52eaede4eb9810d19a67"
+    },
+    {
+      "asin": "B09KGN7XF4",
+      "sha256": "79725ac58c3c155c6e0aabca82e9a304f918e6f775661e21d3f96e02d2758104"
+    },
+    {
+      "asin": "B09KLQLLT2",
+      "sha256": "cf0fed29a791f8351e5f13983bbe7f93950b2b7cfb02e6cdb75e396f28ca30d1"
+    },
+    {
+      "asin": "B09KM7X1G4",
+      "sha256": "55321df59e151a6f2bf5a5ef051b83983fabedf4ed04aece21da7d89f630edc3"
+    },
+    {
+      "asin": "B09KP78G37",
+      "sha256": "35429b8d7b1ca99cae2992efe4ac11b328fa9cdb0b56b101a71a3a13d6ad0331"
+    },
+    {
+      "asin": "B09KQNH5C6",
+      "sha256": "226b123a4e1f5ef899755bc2c9821e972bf9fe943e78fe63bebc6fd90a7a74e7"
+    },
+    {
+      "asin": "B09KQQNRRM",
+      "sha256": "4db4ac91dc3d75be835b8161be37acd59cc021655dbdf995314673461e7124fc"
+    },
+    {
+      "asin": "B09KRL9W5C",
+      "sha256": "55c60e2b424538c02a906d58cf2901356a2b79d29121eae2ac67205651ae106a"
+    },
+    {
+      "asin": "B09KRLGSC5",
+      "sha256": "b8da37cc8cfa6ba64457b076b35b412ceadd3e17d5f2b8b84b845e57eb9b5a98"
+    },
+    {
+      "asin": "B09KTB1VG6",
+      "sha256": "a4b5497645e559e9de64d0f69ca8eea652f759be6c3142d2a8eb67c31bd707db"
+    },
+    {
+      "asin": "B09KWX51GJ",
+      "sha256": "28ba1db36bbeca26ac22b51039a870dd886ca98aa55091f1a15dfb19cfab82eb"
+    },
+    {
+      "asin": "B09KXCHWGD",
+      "sha256": "fed84aced39b0e2d1786c7ca6ea72391fcbe6cd36cef2f5fb87f0d0fe2708c9e"
+    },
+    {
+      "asin": "B09L1G6H5Z",
+      "sha256": "dc92f7f28de60d50333fca38d671497e693418a75dd8d90c40233b3d88b02143"
+    },
+    {
+      "asin": "B09L44298X",
+      "sha256": "7a9b3eb47ac7fc8943ff446c4d286c297db2afb9a6bd4874f23b47de94659067"
+    },
+    {
+      "asin": "B09L4WSCBS",
+      "sha256": "3b532d3b9d9bf6a6735ceb5ccdc414e38b314a2f5a22b756ed21eeef9eb4c101"
+    },
+    {
+      "asin": "B09L86RDXS",
+      "sha256": "d57851de7ed40d615376857e2435ff3e28aaa8324c6d2aa5542e0d12d026c3c5"
+    },
+    {
+      "asin": "B09LC67HYC",
+      "sha256": "b4931b6d03e14a643e28fbf55eaea44cade9b6da17011829d58cc0d58eeddd3a"
+    },
+    {
+      "asin": "B09LCM3NKN",
+      "sha256": "17aa22b164d5cf69bc0eedc73d3abd3ac2057bc5bac8dfba062bf48160b6de64"
+    },
+    {
+      "asin": "B09LDGGBS8",
+      "sha256": "d9e277bdc1c71baf578b175819544683046a09c0cdbd765efcfc98cbdad8a56a"
+    },
+    {
+      "asin": "B09LHM4WQS",
+      "sha256": "f583119a7d888525973e40fa0c343dab5e11dc348cb77192dd1a3ac4aa7f4d1b"
+    },
+    {
+      "asin": "B09LLRSWF4",
+      "sha256": "e54cd8ad4938cfe41904e86382cc0ae6d9b7c2cc03b21e6768c57cb3a8d863d9"
+    },
+    {
+      "asin": "B09LM3H2F5",
+      "sha256": "39f033196a1d4ef8ea29d269ef3e81daa5e20325d83e4800b18ed101f6376f81"
+    },
+    {
+      "asin": "B09LQHW84R",
+      "sha256": "8aa0415b1b55ccac2a14e09dbd16924281a51b38f18d99d288c6e3032262166b"
+    },
+    {
+      "asin": "B09LSKQF8C",
+      "sha256": "ab9fcf25fa353b99bef75916d21e8e32ac1350d7466f88e09ece71aa46ea94f3"
+    },
+    {
+      "asin": "B09LVDSDQG",
+      "sha256": "2da2159ec4742475cc9bca4eb46e5406a277c55ad6c80ba777717e9ab48ea702"
+    },
+    {
+      "asin": "B09LVGYL1Z",
+      "sha256": "ea37bd138c5931434531306bc3b142db2b6316efcabe09ccfdbe246d73fa8e39"
+    },
+    {
+      "asin": "B09LVMQ1K6",
+      "sha256": "e1875330c763d52143b42b7a427a69f5b4ebd70501837ad679d507b8e590c024"
+    },
+    {
+      "asin": "B09M4C31FL",
+      "sha256": "58025be1469aac0601099374554599f348de9b3990e33e0841dca338029eb51a"
+    },
+    {
+      "asin": "B09M63B87V",
+      "sha256": "fbc5d77461c7e88d89d105d9fbab0046064f9b2fac2b7d632b8b2fe57742f007"
+    },
+    {
+      "asin": "B09M6VXD6W",
+      "sha256": "a13aad0029ba7ad4562c5fe1ccb651c6279a8a3018b298a1d6dbe155ac4762dc"
+    },
+    {
+      "asin": "B09M7M1YB3",
+      "sha256": "27027bac25c2b068eaa3467e4452a46ca85c7ec6137032c6d2470312ced9775e"
+    },
+    {
+      "asin": "B09MCF64RM",
+      "sha256": "0f5967cc4bfb95b87434d3f43e5d26717809b1ddf9a79acafe34dc3f177f3c2a"
+    },
+    {
+      "asin": "B09MCTMRH6",
+      "sha256": "299da885c093b11139dfb5648f6bf039ae62e37a4f2b7ec9b6d892a0478481d3"
+    },
+    {
+      "asin": "B09MDQ4HBT",
+      "sha256": "00f4ad28502b524eaf91e9950a1fc6a1ef8ac35a694269d23ed790558879f83f"
+    },
+    {
+      "asin": "B09MFZ726L",
+      "sha256": "c1585a8401fcad5d2db2e7370e4e0500804af758c0af4eb242e68e4fc7ccd3bf"
+    },
+    {
+      "asin": "B09MHLS36W",
+      "sha256": "e48ade7d55ba66b66b50c8826c75c72e036fef6998e269e4234255a7e0d952af"
+    },
+    {
+      "asin": "B09MLG4MXX",
+      "sha256": "9e4fcc4092f33a0159444073805e95049cb85c8b515afdecd225a33cf2f4859e"
+    },
+    {
+      "asin": "B09MM1S15K",
+      "sha256": "6f62f2067bdf3bac5f29861a2cb09a1901f77a8255eb479ffe698484290cb953"
+    },
+    {
+      "asin": "B09MM9NCQQ",
+      "sha256": "e0078a75dc64812124b31cedac1c5c2bb96466d4ee29df3ec8fe5736208833b1"
+    },
+    {
+      "asin": "B09MNNBDTJ",
+      "sha256": "a8a826f877f3ff52629843b0a44f95a29bee34e45a3962bd8e0094dab2c5683b"
+    },
+    {
+      "asin": "B09MS5RTDD",
+      "sha256": "142b2df4a831749010660aab1ac0f0255f245d04a6a9105eb5e4eb683358a5d5"
+    },
+    {
+      "asin": "B09MSZ4VS8",
+      "sha256": "fc687f1a0776cf5cf632f0327eaa2b7da6fc5e7e82926a74fa8fd5c509807368"
+    },
+    {
+      "asin": "B09MW563KN",
+      "sha256": "db8e3eaf7feca5cccf8b3c033aca9c69f3dfc6c3711b1187ce3deb3031665e30"
+    },
+    {
+      "asin": "B09MYFGDY5",
+      "sha256": "40bc407be4906cf9df9e8e876875f8befeb4d93e4da666dce12ea349489e2129"
+    },
+    {
+      "asin": "B09N3CDKGV",
+      "sha256": "f915979047a2fe0b78d793f44a33d1b0cd8fdf65c8572c89fef086c9ebbee6c9"
+    },
+    {
+      "asin": "B09N55XTPL",
+      "sha256": "2e03a355ac1452b8079d5a70737fa0f57b5c13313a25456c9577b05929cd1b39"
+    },
+    {
+      "asin": "B09N6WLYY1",
+      "sha256": "1560d606ef1064426ddd3ccf3377bf39e1933ec2d0274c0254abd72cf84252d8"
+    },
+    {
+      "asin": "B09N8SLFRJ",
+      "sha256": "4aec1233fdacee5f2f4f94ecd41f3c4e51a0937eaf16446b2fc2be20ca2236c8"
+    },
+    {
+      "asin": "B09N974RWN",
+      "sha256": "7d0f13b0befb82440bcd220cf6b8e83a6155d7e3066fe29da1bbd42b028af6fb"
+    },
+    {
+      "asin": "B09N9T673Q",
+      "sha256": "0e7685c7f308e923c59d7748c1c8d1a21933b9910820ea12fa371a0c311c045f"
+    },
+    {
+      "asin": "B09ND8P2QR",
+      "sha256": "14f1f40a6489dd81d056aa7382196042577a0bc1564d019049f9998f02d38097"
+    },
+    {
+      "asin": "B09ND9DP7J",
+      "sha256": "78d8701a64c1a7525144cd78c9db862b899df88da82bcc5eefcea0ca0b5a7ff0"
+    },
+    {
+      "asin": "B09NDGV4PL",
+      "sha256": "12fbcbba097f18336113d5bb335a15bc17639ae4e64a74eea9635eca34e73cf7"
+    },
+    {
+      "asin": "B09NDS8F4V",
+      "sha256": "35165bb85a77f1fa939d7cb29f9d51c8b24515d4a1d8ee650330a0eee8fdede2"
+    },
+    {
+      "asin": "B09NFG3XXY",
+      "sha256": "538a49111cc8c5cc2851caeeddf7b73a011edb816a1555ad4ee84f30704e4e72"
+    },
+    {
+      "asin": "B09NLX1BC4",
+      "sha256": "badf34d6ab58e6d95a62f97ab17ae3b95899dd9388b2d909f19fef163a23c485"
+    },
+    {
+      "asin": "B09NLZFMRG",
+      "sha256": "66700bc3f7b2f603397c41ba5c77a9f6b4613e615e5080a4a362ffea376fe3ab"
+    },
+    {
+      "asin": "B09NMBV996",
+      "sha256": "d5c641a667b728b002a8807c5adfa7b5e28aacbcdfa479d0906f277c9998208d"
+    },
+    {
+      "asin": "B09NMZS7HK",
+      "sha256": "05bdc98fe6e38bbab8f84e86303bc9e23a50362bdc3c5d76671c5466cac31361"
+    },
+    {
+      "asin": "B09NNMV9LN",
+      "sha256": "3ab3094b293cabf67949b4cf34ba277df3c943c81935b221e62116c087c6ff2d"
+    },
+    {
+      "asin": "B09NPML43M",
+      "sha256": "9b267fe32f060895baa529b64830253200574cf59082c9b284d05f571726124d"
+    },
+    {
+      "asin": "B09NPZHTTY",
+      "sha256": "fdb26c6f276f04715b0591b728ca03b993a3524fe85fd72db6b2d4b7b34dd2ec"
+    },
+    {
+      "asin": "B09NRF2QGD",
+      "sha256": "9b4c857a5611d82f699b1491bad2c41c37275e59088ea359d7b1f83216b48f8b"
+    },
+    {
+      "asin": "B09NRWND4H",
+      "sha256": "74fa2eefa6101ef4a9d42f7e236cfed3c0e6f64b8c1d0fdb30c50ca5a4087ec2"
+    },
+    {
+      "asin": "B09NSC5VDG",
+      "sha256": "6c42b50b95edd19771d3fe9e2c15c11a5f57198ec46c2b6a3ce5f44eb3834211"
+    },
+    {
+      "asin": "B09NSJX1WC",
+      "sha256": "953f6b41f83078ca71ad9876d77a7ca6913c13761db73109a8d44be63d7ce6af"
+    },
+    {
+      "asin": "B09NSMMHTY",
+      "sha256": "0ce3c29b817f67b6bf9e135e23cfe0f4dfc7273ca1a96b1b79c74a68657bfc65"
+    },
+    {
+      "asin": "B09NTCCVGX",
+      "sha256": "bbcc2586705bb8c05b1bab75d4696b028ff5a37aac17e0b3e1d983f3b4e1d9c7"
+    },
+    {
+      "asin": "B09NX4RGK7",
+      "sha256": "9c537f379113a0537ef1375e709ed3234e3687fc70f08b6a62cc51759222d42a"
+    },
+    {
+      "asin": "B09NYHTCVX",
+      "sha256": "6e145a6c8679da1262bb72c3be5db26b7a8ffc251b3d6f25e91575781bccbedf"
+    },
+    {
+      "asin": "B09P147DN2",
+      "sha256": "a2f962ddaa99be46e9336eb5556c32333788c778491646af480ac4c892990662"
+    },
+    {
+      "asin": "B09P1HJ32G",
+      "sha256": "84278c5a80a4b7db2a5b4bee2dbd1d1bec151f6964e87f0d60c5cd8cfd3ea48a"
+    },
+    {
+      "asin": "B09P39QN2W",
+      "sha256": "fc0fa97cf1c3523ed39ac877262b723fe59eeae7d95f94407d97beffa72e4edc"
+    },
+    {
+      "asin": "B09P3BXF1H",
+      "sha256": "1c6805776e902e90d88a8d2dd9ad1e9c3eac50e5a2a62db039d792a252f7782d"
+    },
+    {
+      "asin": "B09P42GFBR",
+      "sha256": "86614b2c6f7eaa6a7b84d53e4e9f30b2425ffc0cad836429e3d86733739ebdc0"
+    },
+    {
+      "asin": "B09P57ZKGP",
+      "sha256": "be0c7e0056a492c83211eacf19e56d891aa0df270a854349807d1c7b330a7b49"
+    },
+    {
+      "asin": "B09P58VY9G",
+      "sha256": "8514802311d6e071a667670d39c7f30198f801b4feb8a4bd20b0f3676e212bd0"
+    },
+    {
+      "asin": "B09P5CRVQ6",
+      "sha256": "31ee6fc1852120d4479c1bf29a038b0299ff5bd00bc2c7dac831f8b18f26f94d"
+    },
+    {
+      "asin": "B09P5V8ZSK",
+      "sha256": "e4d334925886cf0c9da53a2bf545a997335bb569e7ae0c39f9916adf26bd6da4"
+    },
+    {
+      "asin": "B09P65MG4G",
+      "sha256": "94c1c9fb056b4b355867d46338b29b127e7a0a9ff0275bf21b4d896876ff41a2"
+    },
+    {
+      "asin": "B09P71WY8C",
+      "sha256": "5e9101dbf1586abfe05037cb05c8c0ff8bebb28473c2ab752207413e33b8e156"
+    },
+    {
+      "asin": "B09P7H5YK7",
+      "sha256": "2531f78ebd6c4e2ebc9ed1aa9ab4fa578e8deebcf5a9b5928bed4e542828b742"
+    },
+    {
+      "asin": "B09P7XL5RF",
+      "sha256": "3915fe5b61d4e07d4f3175d492e7ddc4331ed6b419e81e2154b9c5edfb1d38ed"
+    },
+    {
+      "asin": "B09P8D2Q1Q",
+      "sha256": "c212f7978baa06344563a6ca8ce4eddcad348d33df65d1514ab36889b4d80043"
+    },
+    {
+      "asin": "B09P8JXLSY",
+      "sha256": "12bc89727994feee83f922ae0b372ee4376b9e3b940fc09537850cad9ead2f34"
+    },
+    {
+      "asin": "B09PB9MWKR",
+      "sha256": "c68801deb0d6cff8113770159421690b3b40e1629569043de90a5642810d505d"
+    },
+    {
+      "asin": "B09PBG3GYB",
+      "sha256": "f3cd3e603684e0d69fe80c1d0e305baf34a3bb4f7bb80c61f76be295bb8000b9"
+    },
+    {
+      "asin": "B09PBPZ24Z",
+      "sha256": "471596d72c959dcb9f1021e667350c39d6e5681a9e5ffc23d968c8f85e039ba6"
+    },
+    {
+      "asin": "B09PFWVXVS",
+      "sha256": "e305791ee5f397fc6956dedea39b0f06be9cf6138d8f4f4fa8728d5a821fd4ae"
+    },
+    {
+      "asin": "B09PGQQQDL",
+      "sha256": "dca22f89578670cce4330e14070cd3c67eed7cd4ef636fe01c7c02a4d461c2c3"
+    },
+    {
+      "asin": "B09PJ5ZXGH",
+      "sha256": "cfc8c9320531e4a64380d7e0588bc7a04c88966a0e91b7332118f7217ad96e21"
+    },
+    {
+      "asin": "B09PJ6QZWW",
+      "sha256": "4120f923ba3a6241171a172bfef231bf72a628242a3721258bcdbc6e5b70dfcb"
+    },
+    {
+      "asin": "B09PKHJN8P",
+      "sha256": "ca31e0b4b91a4d7032f6bef0886ac55cf5275d86a8834f1cc883fd56632f3a6b"
+    },
+    {
+      "asin": "B09PL5W9PD",
+      "sha256": "fae81d1d6bec1243190d5ab41b4baf95620e9bd445ef94c234d8cf2e5694b0f2"
+    },
+    {
+      "asin": "B09PLBDCBY",
+      "sha256": "2850849faa00e1ffdbd9e5ef601918a1a134491c839b9dabd6518bce90f67782"
+    },
+    {
+      "asin": "B09PNJC838",
+      "sha256": "ee4439ca5f9a2b93daa9e9ac18d7292f89472854389c3e6e1fb6a25b12ffa3f8"
+    },
+    {
+      "asin": "B09PTQFBNT",
+      "sha256": "534e987bfb50c30cff821f1dff67e9f988ee853e5aca235fbf2c298c4c2b92e7"
+    },
+    {
+      "asin": "B09PV9J15D",
+      "sha256": "1bb7327983c005a2c47c16d81693c69f48d3cb7cf12409203d972b2d04007c1f"
+    },
+    {
+      "asin": "B09PVNLVRW",
+      "sha256": "1a589469296d9d8d45d30715f7a045bbda5a820e3c9a849bc2c2466c5ddda77c"
+    },
+    {
+      "asin": "B09PVPYWHB",
+      "sha256": "6139420fa2b9cfaac21c327bd5e4b13daf5fdf5309cc1a60d975c42a328b3068"
+    },
+    {
+      "asin": "B09PY89B1S",
+      "sha256": "33b2eba1e09e84a693c11e7bdab55047e3e9a9ef8b2c0264dbdd1d4e041b241f"
+    },
+    {
+      "asin": "B09PYR413Y",
+      "sha256": "48961b6b804b176a61890c41200cecf75a65118ac81e721b249bb1f1706ab42b"
+    },
+    {
+      "asin": "B09PYSKD7H",
+      "sha256": "1b8584b03aef17701c335b509e9701b0059cf06bbd179f48c5e0754d4478f380"
+    },
+    {
+      "asin": "B09PZZJ2XG",
+      "sha256": "4a6662f1cce251961d003b8c373f293ce86eadcc736b740961a5fd1513c1dc37"
+    },
+    {
+      "asin": "B09Q2ZBB1G",
+      "sha256": "12fb25068cc3038ef31566789fa4ced8ac18c8aac7d5e33128379c33ff7459e3"
+    },
+    {
+      "asin": "B09Q37JQZ6",
+      "sha256": "ec8b30f4956eb624fe3703a7c95a520f0ff283ea5ba36d41b275c539af11da4d"
+    },
+    {
+      "asin": "B09Q3NSH3D",
+      "sha256": "e8a098e38aa7e48dda45a8ed066ca23429f30bc07191b27dd87265c07d8cccf3"
+    },
+    {
+      "asin": "B09Q3PZ8JK",
+      "sha256": "483f878458e36c1cc4aa3807dff5212aae8cad92224b0073396b25f19a3ba43b"
+    },
+    {
+      "asin": "B09Q53YH1W",
+      "sha256": "a0d2d51c7f8e6fed56dedccc621de4b6228ab8f44f050ae66d78073b222cb60e"
+    },
+    {
+      "asin": "B09Q55JLCS",
+      "sha256": "2cb3e43b6616e6a855e1d2b627e7c344b032a4390840617a47b548181b095d88"
+    },
+    {
+      "asin": "B09Q5J5HKG",
+      "sha256": "58c2afada9df1f256b205b4ab3bbc9d8d11e39b0f55882bb35cf80872b706503"
+    },
+    {
+      "asin": "B09Q5ZHRVM",
+      "sha256": "a51b143d1ed834a2a9ab4c724587c00fa66ae8955f3b5657dae5d000c52705d1"
+    },
+    {
+      "asin": "B09Q67H373",
+      "sha256": "c59905c7231ccb55809864659b4b85454dc3c92789052a79dc976e54ba0bb381"
+    },
+    {
+      "asin": "B09Q6CZ59K",
+      "sha256": "f90705ae4b40fdf2bfffd74abe29cba539af637a8347eaf4a5c544b90787dbb0"
+    },
+    {
+      "asin": "B09Q8RD8YN",
+      "sha256": "ffcf750e4d1c41c048028b67a10f27a321c078ee48591b997596e5bbc5755369"
+    },
+    {
+      "asin": "B09QCP4579",
+      "sha256": "c93d5ffc8292481afcd46f56e826bdffa584a207142d82bf9f7d3e77d9df94a3"
+    },
+    {
+      "asin": "B09QCVCYVY",
+      "sha256": "9398426a8e84b7d1dc6fae8575bd076050f0491c4105753cd13dfcc6db2e693c"
+    },
+    {
+      "asin": "B09QGK5XHZ",
+      "sha256": "5aa91d117b8cc63b206306642498ad7f8a07fdbf91b5831711685f6acec59c00"
+    },
+    {
+      "asin": "B09QHT6WKQ",
+      "sha256": "788e3fa0928892b7b038f6ac41eb87805e9837c188c6f62967a6a51476a1f8ff"
+    },
+    {
+      "asin": "B09QKJHF4Q",
+      "sha256": "e999a1ffa07f8d8a9b732c534a64fdf6db09a4bd6e6323d5c0449f9e83ad6de0"
+    },
+    {
+      "asin": "B09QL82H1L",
+      "sha256": "6b072648b55416d5a4af095cbac551b59c0581099ee248b100d9b1ed8f9732be"
+    },
+    {
+      "asin": "B09QMGM5S3",
+      "sha256": "83add11e092d7365a2b131e88d174cfd13e8d3b44395e9633867d5b6bbe3e9e5"
+    },
+    {
+      "asin": "B09QMGX7V3",
+      "sha256": "41dd07ebce1830818b2f0c61fa23710c335be6c9123a53d6bdd1baf422d2d54d"
+    },
+    {
+      "asin": "B09QMJ5KQH",
+      "sha256": "8a0d7fb3ea03cfc2a4fa07fa0bf8d1a329e0e0afa786d24f1066a167850560f7"
+    },
+    {
+      "asin": "B09QMPV75P",
+      "sha256": "e48bf25d5f9fbeb71fa24eb9468845e90bac90b8ee5bd1b63f96bcd4448445c3"
+    },
+    {
+      "asin": "B09QPX97VW",
+      "sha256": "32a2589c64342390773808b90acb40439d8564218f2af6ac0316880a30be9867"
+    },
+    {
+      "asin": "B09QQJJ3KM",
+      "sha256": "1b29d25106b86eaa6038805b05c0e0c334099cf1b5c5c8999b5632126a464685"
+    },
+    {
+      "asin": "B09QQP3356",
+      "sha256": "a4c578409037d644693f803c105a07c9e1ccb15aea5e0cc73556e9c0abb7c866"
+    },
+    {
+      "asin": "B09QQWRW2M",
+      "sha256": "5e101b905e40bd21d3b862dd569330b1bec0443f12f5dafd5f38f16083629b54"
+    },
+    {
+      "asin": "B09QRV4YLR",
+      "sha256": "5f95ae44a9963d5e87146f57ff74ce68911a0409d6c2232134eea545d6c56e48"
+    },
+    {
+      "asin": "B09QSQ8RT9",
+      "sha256": "fb3499fa49c61a065135cc314daaafab7a0792c57936cba5d6d55c7e4964c844"
+    },
+    {
+      "asin": "B09QT2369P",
+      "sha256": "9bdaae4c7bb424d6fb72886688b52cca22236bf06a12bb77996c7668e07c4938"
+    },
+    {
+      "asin": "B09QW2HQRK",
+      "sha256": "a50a51423cc8a50b3af89785bed93e194d9db5c23d62321d9985b1cd4b1cc4b6"
+    },
+    {
+      "asin": "B09QXF3V3X",
+      "sha256": "269c0c53852b52e1bf8184023b8aac2311687525f0135aab59947f6498183f06"
+    },
+    {
+      "asin": "B09QXG3BM2",
+      "sha256": "f792c89d5cea9934164b994564013f330d09d77cbb61b36cc0fbbef3f0489834"
+    },
+    {
+      "asin": "B09QYN9MYN",
+      "sha256": "1a59c2838d2932751b4fad7ccc0c94c2a4bc81749e62c330957b822679a0d1a2"
+    },
+    {
+      "asin": "B09QYYN4S4",
+      "sha256": "6f81a7b85da8c51fd95a0a17c2cbd468d82d8472b1550df8ae4a42a3b03cb81b"
+    },
+    {
+      "asin": "B09R1T2P6V",
+      "sha256": "51a615e8fdb80495a7e13932615d589f27b2373daae8a6be2a639755a52f97c6"
+    },
+    {
+      "asin": "B09R4RJSFP",
+      "sha256": "73567ccfb5316dcd5a0d08f3536e6bb67794b0a4e9ae511f9743fc4d9ef07a4a"
+    },
+    {
+      "asin": "B09R7H66FC",
+      "sha256": "890c7d558672f91126b112f2545c4622e6a1ebec3f7131f61698ff850d481d66"
+    },
+    {
+      "asin": "B09R8RN6S5",
+      "sha256": "039c61af136ddef9e4d19a2cabfc14afab57a2dd330af62480e6813bbe20216d"
+    },
+    {
+      "asin": "B09R9YCM6R",
+      "sha256": "0fe5a84a674a2971515708a5fa13dabd304068c3d09735c91f13a88b1bdad838"
+    },
+    {
+      "asin": "B09RB2LMTL",
+      "sha256": "0bdf2779f39554075ee31f3c07fa0e19b5b3ed90b356fe2f6e03d8ae01b79671"
+    },
+    {
+      "asin": "B09RF2DLZX",
+      "sha256": "ee052d88f0296191e8deab27a8e139c5120174b49dc6bc4425cd900ed31b138b"
+    },
+    {
+      "asin": "B09RFDP1C3",
+      "sha256": "195af6f64f2f481200d409b116ce284394d509d5b5a8dd0a87131ff6300a736d"
+    },
+    {
+      "asin": "B09RK77R3V",
+      "sha256": "1238a44d99957a309634a809c880923911fc47b75eb91d1ad703b1698528ae0f"
+    },
+    {
+      "asin": "B09RLQR5NP",
+      "sha256": "c5525b28de812bfb913598b48b0944e96beca80c76645de0e1c32340dc64105d"
+    },
+    {
+      "asin": "B09RPRRNVP",
+      "sha256": "4ef5c0aa0abab9a7803c4467c51d30b02c171653ba530045be78005475f030e0"
+    },
+    {
+      "asin": "B09RQ22QJY",
+      "sha256": "9b6976db1476ead65ab0c8de953e47bd28cef83d4a8b958f39b2db3d2c3f030f"
+    },
+    {
+      "asin": "B09RV4TXKJ",
+      "sha256": "ab68b01b006a547bce546b6b0e11759ec8b056f7547b2dbff66d7a45f4b6b587"
+    },
+    {
+      "asin": "B09RVF4JP1",
+      "sha256": "427444dd9f853ad7621646dddc640e0222f16dee532126118255259fa2c320e9"
+    },
+    {
+      "asin": "B09RX1PLP4",
+      "sha256": "2943692ae3da9c04846a74fc01af40517751299faaaa5bcc76d8738cb0c8f25a"
+    },
+    {
+      "asin": "B09RYN5ZS7",
+      "sha256": "008dd971fd6782e2661bcd8202b8eae5e56309577b49070d2952e2fe77fbca68"
+    },
+    {
+      "asin": "B09RZRQVGT",
+      "sha256": "725932ef2ea215f62b6db70afa9031a2413f3fd4ed7792c73dfca0fb066a4cab"
+    },
+    {
+      "asin": "B09S2Z2GMJ",
+      "sha256": "45e2d1a3ff828f50623985cc2857a40657ade612f845c51f5cc523e96b6e2a71"
+    },
+    {
+      "asin": "B09S2ZQ49B",
+      "sha256": "dce546098442fd9d8fcf276a6a5acfd07fed49f80eb5a90fb0fe02dd806dbbaf"
+    },
+    {
+      "asin": "B09S3BN15C",
+      "sha256": "0da22c629f3ca515c81a79e966c615d7e6b012cd1a4bf376de865e50e0208ec0"
+    },
+    {
+      "asin": "B09S3NVLCV",
+      "sha256": "f6e43b6c43f589e6c8be2f459fb80d226d8ecf1c56366c281f43979c77621c5d"
+    },
+    {
+      "asin": "B09S3TWKSC",
+      "sha256": "a36495ef94b82916ff1d024da3835572811075673cfbfcbec35bd6fa97029899"
+    },
+    {
+      "asin": "B09S5KV1MY",
+      "sha256": "3d54d2f0376c8049e6a36bc6c7b0b5e0da23b735a2c3c7432bccfbdfa6d61083"
+    },
+    {
+      "asin": "B09S632DT3",
+      "sha256": "3f202554fad2324cc47d7ac37a3097a577ff2a8571a56a24f110d0552c3296ff"
+    },
+    {
+      "asin": "B09S6LZYHQ",
+      "sha256": "df1e4e74caccecaf4766f00bf9aa50c575e4fc280de7b43c2c885952a118ab20"
+    },
+    {
+      "asin": "B09S6S7LG1",
+      "sha256": "ee99a722e06985a2e1a890f0a973c239aeda8b01cc93dc0f1423304f14e1b55a"
+    },
+    {
+      "asin": "B09S6VN97V",
+      "sha256": "0e47e849d165e7cb85817411b3a651a0b8055c4b73902677af6a20aeaec45a1b"
+    },
+    {
+      "asin": "B09SHRV5JW",
+      "sha256": "e2691a15fa8683904dbf4246ef21fa2624b08af7f6c56e2b32db4e05b5394966"
+    },
+    {
+      "asin": "B09SHVH1K7",
+      "sha256": "cbcbde2abc5df89e20d005d73bc08692604344bd4f26ae0304eae4738797199c"
+    },
+    {
+      "asin": "B09SJ5YGMZ",
+      "sha256": "a87de302921a38ad5318937b84105bdf8cd1134ed3a7dd5640d5fe44deda6bbf"
+    },
+    {
+      "asin": "B09SWLPPVQ",
+      "sha256": "0cc5be8f3cdc4738a21bfec4768a783bd7da3938fadaf8f1b526c63fda7d54c2"
+    },
+    {
+      "asin": "B09SZ4RMNY",
+      "sha256": "f2fa090f4fbc3ead8e7ea87e184871e343be82efd00feb5a933368abff0c6a5f"
+    },
+    {
+      "asin": "B09T2MW12R",
+      "sha256": "13afee2ba5b7c9c3f2cdc827c83639767e1cd9eeda84c9f23a527c819d47ca2b"
+    },
+    {
+      "asin": "B09T33VS4Y",
+      "sha256": "f6fb0acde3f5a7ba0724f4965540390103e03cc09d7b6a9c4c7cebf40f217bb2"
+    },
+    {
+      "asin": "B09T5M3KKG",
+      "sha256": "fb58953d87367fb213d0229ba1bd99ee65742f3151ef0abe972b418a897eee89"
+    },
+    {
+      "asin": "B09T6FCCY9",
+      "sha256": "f27672cf3e8645aa4818cbd6a3d4d14738083bb8e06cb897c2aededf9daf329c"
+    },
+    {
+      "asin": "B09T6LTTCY",
+      "sha256": "e2021eff86b2d1efb028330ee9cb098af7e5878ee6514137e5c5b2598c4dbc03"
+    },
+    {
+      "asin": "B09T756KQ5",
+      "sha256": "0bc18beb06f075e63219b617c04d764e6836eb36f763ea5be17ac1d8fcd30e66"
+    }
+  ],
+  "schema": "lexbench_webshop_selection/1"
+}

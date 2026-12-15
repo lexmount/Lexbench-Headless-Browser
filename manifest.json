@@ -1,6 +1,6 @@
 {
   "bench_id": "agent_browser_bench",
-  "bench_version": "0.4.2",
+  "bench_version": "0.5.0-exp",
   "default_k_runs": 1,
   "engine_policy": "repo_build_artifacts_pinned_binaries",
   "engines": {
@@ -141,6 +141,34 @@
           "driver": "framework_puppeteer",
           "subset_id": "l2.puppeteer",
           "task_glob": "tasks/L2/puppeteer/*.json"
+        }
+      ]
+    },
+    {
+      "layer_id": "L3",
+      "name": "frozen_interactive_environments",
+      "enabled": true,
+      "default_selected": false,
+      "subsets": [
+        {
+          "subset_id": "l3.real_replay",
+          "chrome_gate": "required",
+          "task_glob": "tasks/L3/real_replay/*.episode.json"
+        },
+        {
+          "subset_id": "l3.miniwob",
+          "chrome_gate": "required",
+          "task_glob": "tasks/L3/miniwob/*.episode.json"
+        },
+        {
+          "subset_id": "l3.webshop",
+          "chrome_gate": "required",
+          "task_glob": "tasks/L3/webshop/*.episode.json"
+        },
+        {
+          "subset_id": "l3.apps",
+          "chrome_gate": "required",
+          "task_glob": "tasks/L3/apps/*.episode.json"
         }
       ]
     }

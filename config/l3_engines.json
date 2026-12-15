@@ -1,0 +1,57 @@
+{
+  "name": "latest-20261211",
+  "engines": {
+    "chrome": {
+      "binary": "build_artifacts/chrome-for-testing/bin/chrome",
+      "version": "159.0.8154.59",
+      "sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+      "sha256_12": "e357836ae85a"
+    },
+    "moli": {
+      "binary": "build_artifacts/moli/bin/moli",
+      "version": "moli 1.1.31",
+      "sha256": "f1acf19fba0f337683c117ab198f017ef8dded5f32173f07455a699f5072027a",
+      "sha256_12": "f1acf19fba0f",
+      "upstream_commit": "4499215f528bd34c23f58d1becae10a2c0370f02"
+    },
+    "lightpanda": {
+      "binary": "build_artifacts/lightpanda/zig-out/bin/lightpanda",
+      "version": "1.0.7",
+      "sha256": "955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16",
+      "sha256_12": "955491863b0e",
+      "upstream_commit": "a2814cbe8786478ac717ca7cce21f58125b869cb"
+    },
+    "obscura": {
+      "binary": "build_artifacts/obscura/bin/obscura",
+      "version": "obscura 0.2.9",
+      "sha256": "60854148589163010259b991b2170c56413bb8f8a97420ac429ab6005fe4a2da",
+      "sha256_12": "608541485891",
+      "upstream_commit": "96b49561f5682443c560bd602829360d81b7b25f",
+      "upstream_tag": "v0.2.9",
+      "release_archive_sha256": "c96b3997f6a9993b113d3f680d4c0799583dace51bc6329803b34d9ec9c71b25"
+    },
+    "kitesurf": {
+      "binary": "build_artifacts/kitesurf/bin/kitesurf",
+      "version": "kitesurf 0.0.1+37751df86276 workerd 1.20261123.1",
+      "sha256": "2565f611eca5dea77d5173fc0709c897346172b3b19e9a94d60f7cb3be34f376",
+      "sha256_12": "2565f611eca5",
+      "upstream_commit": "37751df86276f428887c723b5a94dbd7b8dab8f7"
+    }
+  },
+  "harness_drivers": {
+    "chromedriver": {
+      "version": "159.0.8154.59",
+      "binary_path": "build_artifacts/chromedriver/bin/chromedriver",
+      "sha256": "e1090b2fad8cc8f56ca77ac2dca41ca1084aa0b10641991561b01e180a6cb157",
+      "sha256_12": "e1090b2fad8c"
+    }
+  },
+  "provenance": {
+    "chrome": "Chrome for Testing 159.0.8154.59 (r1739869) Stable linux64 from last-known-good-versions-with-downloads.json; chrome-linux64.zip sha256 90a50ae501264dcba9ebacf3986475a8ca4fc42c455d06e431da85bea4cca423",
+    "chromedriver": "chromedriver 159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443}); chromedriver-linux64.zip sha256 2c0b1f0fb3d0cbbdbb53616616c28826126e50edf83ef6f52f2688278f8c5c17",
+    "moli": "lexmount/moli main 4499215f528bd34c23f58d1becae10a2c0370f02 (2026-12-10); rust-toolchain 1.100.0, cargo build --release -p moli",
+    "lightpanda": "lightpanda-io/browser release 1.0.7 (published 2026-12-04, tag commit a2814cbe8786478ac717ca7cce21f58125b869cb); official asset lightpanda-x86_64-linux",
+    "obscura": "h4ckf0r0day/obscura release v0.2.9 (published 2026-12-10); standard non-stealth asset obscura-x86_64-linux.tar.gz sha256 c96b3997f6a9993b113d3f680d4c0799583dace51bc6329803b34d9ec9c71b25 (matches release SHA256SUMS); obscura-worker sha256 295f2aed2c2f1d7930fe541cb4ed1af22b82cf479eadca3fdb2b7de504f46e87; release tag commit 96b49561f5682443c560bd602829360d81b7b25f",
+    "kitesurf": "cloudflare/kitesurf main 37751df86276f428887c723b5a94dbd7b8dab8f7 (2026-12-10, Apache-2.0); bazelisk 1.30.0 / bazel 9.3.0 `bazel build --lockfile_mode=error --strategy=EngineDist=local //docker:engine` (the Docker image's engine bundle, no DevTools frontend); run locally on workerd 1.20261123.1 (npm @cloudflare/workerd-linux-64, tarball sha512 matches kitesurf pnpm-lock.yaml) exactly as docker/entrypoint.sh does, with KITESURF_NATIVE_EVAL=1. bin/kitesurf is a launcher that verifies lib/MANIFEST.sha256 (sha256 b8c4b51cce8fecb470b9ac2a6e9d04e46d5a902f54486d26f5134dd3a24e0c25: workerd, config.capnp, env.sh, dist/, public/) before exec; config.capnp is the generated docker config with the assets path made relative to lib/"
+  }
+}

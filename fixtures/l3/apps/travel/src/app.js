@@ -1,0 +1,23 @@
+import {boot} from '../../shared/vue.js';
+
+boot('travel', (h, m, c) => h('div', {},
+  c.nav([['Routes', 'browse'], ['Traveler and stay', 'editor'], ['Booking review', 'payment']]),
+  m.page === 'browse' && h('section', {}, h('h2', {}, 'Plan a field visit'),
+    h('p', {}, 'Frozen December departures · fares include one cabin bag.'),
+    c.search('Search destinations', 'Route results', row => h('article', {class: 'route-card', key: row.id},
+      h('h3', {}, row.name), h('p', {}, `Direct · $${row.price / 100}`),
+      c.button(`Choose ${row.name}`, () => m.select(row))), false)),
+  m.page === 'editor' && h('section', {}, h('h2', {}, `Visit ${m.form.destination}`),
+    c.text('Traveler name', 'traveler'), c.date('Choose departure date', 'date'),
+    h('fieldset', {class: 'seat-map'}, h('legend', {}, 'Seat selection'),
+      ...['12A', '12B', '14C', '14D'].map(seat => h('label', {},
+        h('input', {type: 'radio', name: 'seat', 'aria-label': `Seat ${seat}`, checked: m.form.seat === seat,
+          onChange: () => m.edit('seat', seat)}), seat))),
+    c.slider('Checked bags', 'bags', 0, 2),
+    c.select('Hotel', 'hotel', [['none', 'No hotel'], ['harbor', 'Harbor House']]),
+    c.select('Fare type', 'fare', [['saver', 'Saver'], ['flex', 'Flexible']]),
+    c.check('Include trip insurance', 'insurance'), c.text('Trip note', 'note', {multiline: true}),
+    c.save(), c.footer(c.reference(), c.button('Review booking', () => m.navigate('payment')))),
+  m.page === 'payment' && h('section', {}, h('h2', {}, 'Itinerary and payment'),
+    h('p', {}, `${m.form.destination} · ${m.form.date} · Seat ${m.form.seat} · ${m.form.bags} checked bags`),
+    c.payment(), c.footer(c.review('Confirm reservation')))));

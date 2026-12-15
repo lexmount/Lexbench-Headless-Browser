@@ -9,6 +9,25 @@ grader files are the complete runnable corpus.
 This file keeps the upstream attribution and license text in one place. The paths
 below identify the public upstream material associated with each checked-in task.
 
+## Frozen L3 application bundles
+
+The seven original apps under `fixtures/l3/apps/` are Apache-2.0 project content.
+Their workload categories were informed by
+[WebHarbor](https://github.com/aiming-lab/WebHarbor) and
+[WebArena](https://github.com/web-arena-x/webarena). No code, website content,
+images, task text, or datasets from either suite are bundled here.
+
+The committed production JavaScript includes React 19.2.0, React DOM 19.2.0,
+Scheduler 0.27.0 (Meta Platforms, Inc. and affiliates, MIT), and Vue 3.5.47 with
+its runtime-core, runtime-dom, reactivity and shared packages (Evan You, MIT).
+Full upstream copyright and permission notices are retained in
+`fixtures/l3/apps/licenses/`; esbuild also retains legal comments in the bundles.
+The exact dependency graph and integrity hashes are in that directory's parent
+`package-lock.json`. Build-only esbuild 0.25.12 (Evan Wallace, MIT) and the
+verification-only Playwright Core 1.61.1 (Microsoft Corporation, Apache-2.0)
+have their licenses and Playwright NOTICE retained in the same license folder.
+No runtime request goes to a CDN or an upstream suite.
+
 ## Web Platform Tests
 
 Upstream: <https://github.com/web-platform-tests/wpt>
@@ -124,6 +143,50 @@ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
 OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 OF THE POSSIBILITY OF SUCH DAMAGE.
 
+## Princeton WebShop (L3)
+
+Upstream: <https://github.com/princeton-nlp/WebShop>, commit
+`64fa2a5c15c7daa698b9ac93f5bb5437b634c9bd`.
+
+`fixtures/l3/webshop/` adapts the search/results/item/sub-page/purchase flow,
+HTML class names and layout, and the attribute/option/price reward formula from
+`web_agent_site/templates/`, `web_agent_site/static/style.css`, and
+`web_agent_site/engine/goal.py`. The local missing-image asset comes from
+`web_agent_site/static/images/no-image-available.png`.
+
+The separately acquired 1,000-product catalog is normalized from the public WebShop small-data
+release (`items_shuffle_1000.json`, `items_ins_v2_1000.json`). The source URLs,
+mirror revision, SHA-256 checksums, and transformations are recorded in
+`fixtures/l3/webshop/data/provenance.json`. Product text originates with third-party
+merchants; the software's MIT license does not constitute a separate license grant
+for that merchant content. Merchant text is not committed: a pinned acquisition
+recipe writes the catalog to gitignored `build_artifacts/l3_data/webshop/`.
+Only product ids and hashes are retained in the selection manifest.
+Remote product photos and customer reviews are not
+redistributed. See `docs/l3/webshop.md` for the complete provenance and limitations.
+
+### WebShop license (MIT)
+
+Copyright (c) 2023 Princeton Natural Language Processing
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ## Chromium inspector-protocol tests
 
 Upstream: <https://chromium.googlesource.com/chromium/src/>
@@ -161,3 +224,56 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
 LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
 OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
 OF THE POSSIBILITY OF SUCH DAMAGE.
+
+## MiniWoB++
+
+Upstream: <https://github.com/Farama-Foundation/miniwob-plusplus>
+
+The unmodified standalone HTML environments and supporting assets in
+`fixtures/l3/miniwob/upstream/` are pinned to release tag `v1.1`, commit
+`a7658beb68e1d3572329e06734c5822bd284ddc8`. `UPSTREAM.json` records each
+vendored file checksum and explicit omissions. Local harness additions live
+outside `upstream/`. FlightWoB's airline mirrors and fonts, the GPL/commercial
+JSColor asset, and unused radial-menu and rich-text libraries are omitted;
+their environments have written exclusions in `INVENTORY.json`.
+
+Bundled library license headers and icon credits are retained in their original
+files. Additional full notices are in `fixtures/l3/miniwob/licenses/`:
+
+| Component | Vendored path | License / notice |
+|:---|:---|:---|
+| jQuery 1.12.4 / Sizzle | `upstream/core/jquery-ui/external/jquery/` | MIT, `licenses/jquery.txt` |
+| jQuery UI 1.12.1 | `upstream/core/jquery-ui/` | MIT, `licenses/jquery-ui.txt` |
+| D3 3.5.12 and 4.5.0 | `upstream/core/d3.*.min.js` | BSD-3-Clause, `licenses/d3-v3.txt`, `licenses/d3-v4.txt` |
+| seedrandom, embedded in core | `upstream/core/core.js` | MIT, `licenses/seedrandom.txt` |
+| Selectric | `upstream/common/special/dropdown/` | MIT, `licenses/selectric.txt` |
+| Treeview 1.4 | `upstream/common/special/navigate-tree/` | MIT option of MIT/GPL dual license, `licenses/treeview.txt` |
+| twbs-pagination 1.4.1 | `upstream/common/special/search-engine/` | Apache-2.0, notice retained in file; full terms in repository `LICENSE` |
+
+The MiniWoB++ MIT license is also retained at `fixtures/l3/miniwob/LICENSE`.
+
+### MiniWoB++ license (MIT)
+
+The MIT License
+
+Copyright 2016 OpenAI (as part of https://github.com/openai/universe)
+Copyright 2018 The Board of Trustees of The Leland Stanford Junior University
+Copyright 2022 Farama Foundation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

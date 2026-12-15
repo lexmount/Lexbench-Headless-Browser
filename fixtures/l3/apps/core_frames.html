@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Frame pilot</title><h1>Frame pilot</h1>
+<iframe title="Same-origin child" id="same"></iframe><iframe title="Cross-origin child" id="cross"></iframe>
+<script>
+for (const kind of ['same','cross']) {
+  const url=new URL('core_frame_child.html',location.href);url.search=location.search;url.searchParams.set('kind',kind);
+  if(kind==='cross')url.hostname='localhost';document.getElementById(kind).src=url;
+}
+</script></html>

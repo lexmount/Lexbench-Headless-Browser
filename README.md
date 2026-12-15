@@ -24,6 +24,8 @@
   </picture>
 </p>
 
+**Experimental L3** adds 311 interactive episodes on Chrome, Moli, Lightpanda, Obscura and local Kitesurf. [Five-engine results](docs/l3/RESULTS.md) · [Setup](docs/l3/ENGINES.md) · [Task definitions](docs/l3/README.md)
+
 <p align="center"><b>1,928 tasks · <a href="#benchmark-composition">13 browser automation tools including Playwright, Puppeteer and Selenium</a></b></p>
 
 Agents are taking over the web chores that used to be done by hand: searching, comparing prices, filling forms, placing orders. The page is no longer rendered for a person to look at: the agent reads state, performs operations and collects results inside it, and the browser has become the agent's runtime.
@@ -85,7 +87,7 @@ The same 1,308-task subset applies to all five engines. Moli's count comes from 
 </details>
 
 > [!NOTE]
-> If you care about [Kitesurf](https://blog.cloudflare.com/kitesurf/), the agent-first cloud browser Cloudflare just launched, its evaluation lives on the [`kitesurf-eval`](https://github.com/lexmount/Lexbench-Headless-Browser/blob/kitesurf-eval/README.md) branch. Kitesurf currently exists only as a remote endpoint, with no binary digest and no resource measurement, and the five-engine results are published on that branch.
+> The August comparison used a remote endpoint. L3 runs [Kitesurf on local workerd](docs/l3/ENGINES.md) and records per-attempt resource diagnostics.
 
 ## Resource Cost
 

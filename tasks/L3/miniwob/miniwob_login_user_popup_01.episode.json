@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "episode_id": "miniwob_login_user_popup_01",
+  "subset": "l3.miniwob",
+  "title": "MiniWoB++ login-user-popup, frozen case 01",
+  "description": "Solve the upstream login-user-popup environment through accessible controls; the server independently checks the seed-derived goal and submitted application state.",
+  "env": {
+    "kind": "fixture",
+    "url": "/fixtures/l3/miniwob/envs/login-user-popup.html",
+    "seed": "551097619"
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Start episode"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Username"
+      },
+      "value": "kenda"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Password"
+      },
+      "value": "gOf"
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "OK"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "status",
+        "name": "Outcome recorded"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "miniwob_server_goal",
+      "collection": "submissions",
+      "where": {
+        "kind": "miniwob_outcome",
+        "server_success": true
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": "WOB_RAW_REWARD_GLOBAL",
+    "success_value": 1
+  },
+  "timeouts": {
+    "step_ms": 8000,
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

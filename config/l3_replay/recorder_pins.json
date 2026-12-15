@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "pins": [
+    {
+      "source_revision": "ba0f2668cbf53c3e44d6f38d3857b294a9d9c378",
+      "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+      "files": {
+        "tools/l3_replay/record.py": "1e8bfe61a5825dccc3b37e551852d2dd95f2c820e036acc2dc8b1ddb8a9939c6",
+        "tools/l3_replay/record.js": "492e2d4dd5eb522459f43f01a2a938d080da23f8318408d82e3c980fd13a3e28",
+        "tools/l3_replay/robots.py": "884d5843a0b75ab148cc021c27471eb5abaf6b9be2d9f4811b4590ad5d01c352",
+        "runner/scripts/lib/l3_oracle.js": "6b0a727e1b40f520a8718af9b91e9cc4caaf8c02edd21ace4aaecf22f675fd12"
+      }
+    }
+  ]
+}

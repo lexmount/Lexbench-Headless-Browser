@@ -12,10 +12,11 @@
 | [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/) | 参照列 | 官方版本页下载（chromedriver 同页配套） |
 | [Lightpanda](https://github.com/lightpanda-io/browser) | 候选 | 仓库 Releases，或按其构建文档自行编译 |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | 候选 | 仓库 Releases，或按其构建文档自行编译 |
+| [Kitesurf](https://github.com/cloudflare/kitesurf) | 实验候选 | [本地 workerd 构建与校验](l3/ENGINES.md) |
 
 角色列的含义：**候选** = 被测对象（这套题要检验的引擎）；**参照列** = 标准答案（Chrome，不参与"替代"比较，只当"题能不能过"的底线和资源消耗的尺子）。
 
-`--engines` 参数接受上面四个名字的任意逗号组合，默认全选。注意：**chromedriver 不是被测对象**，它只是 Selenium 连浏览器时需要的桥。远程引擎（Kitesurf）不在 main 分支，见 `kitesurf-eval` 分支。
+默认运行 Chrome、Moli、Lightpanda 和 Obscura。[五引擎 L3 评测](l3/STATUS.md) 使用 `--engines chrome,moli,lightpanda,obscura,kitesurf`。
 
 ## 最短路径：先跑通一个引擎
 
@@ -79,7 +80,7 @@ cargo build --manifest-path runner/scripts/adapters/chromiumoxide_adapter/Cargo.
 
 ```bash
 python3 -m runner.run doctor      # 引擎能启动吗？身份校验、pin、adapter 都过吗？
-python3 -m runner.run validate    # 任务集完整性：1,928 道、18 个 subset
+python3 -m runner.run validate    # 共 3,027 个任务，覆盖 22 个子集，含 L3
 python3 -m pytest test -q         # 框架单元测试，不需要引擎二进制
 ```
 

@@ -40,7 +40,7 @@ def frozen_tasks() -> tuple[dict, list[str]]:
     task_ids = task_file.read_text(encoding="utf-8").splitlines()
     if len(task_ids) != profile["task_count"] or task_ids != sorted(set(task_ids)):
         raise ValueError("frozen task list has missing, duplicate or unordered IDs")
-    if file_sha256(ROOT / "manifest.json") != profile["bench_manifest_sha256"]:
+    if file_sha256(ROOT / profile.get("manifest_file", "manifest.json")) != profile["bench_manifest_sha256"]:
         raise ValueError("benchmark dataset changed; make a new baseline profile")
     source = ROOT / "runs" / profile["source_run_id"] / "results.jsonl"
     if source.is_file():
@@ -131,6 +131,7 @@ def main() -> None:
         Path(env["AGENT_BROWSER_SOCKET_DIR"]).mkdir(exist_ok=True)
         command = [
             sys.executable, "-m", "runner.run", "run",
+            *(["--manifest", str(ROOT / profile["manifest_file"])] if "manifest_file" in profile else []),
             *(part for task_id in task_ids for part in ("--task", task_id)),
             "--engines", "moli", "--score-mode", profile["score_mode"],
             "--moli-layout", args.moli_layout,

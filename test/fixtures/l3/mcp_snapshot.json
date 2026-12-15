@@ -1,0 +1,66 @@
+{
+  "mcp": "1.6.0",
+  "chrome": "159.0.8154.59",
+  "capture": "Native take_snapshot structuredContent; three unmodified button subtrees from core_controls.",
+  "nodes": [
+    {
+      "id": "1_9",
+      "role": "button",
+      "name": "Buy: tea",
+      "children": [
+        {
+          "id": "1_10",
+          "role": "StaticText",
+          "name": "Buy: tea",
+          "children": [
+            {
+              "id": "1_5",
+              "role": "InlineTextBox",
+              "name": "Buy: tea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1_11",
+      "role": "button",
+      "name": "Buy #1",
+      "focusable": true,
+      "focused": true,
+      "children": [
+        {
+          "id": "1_12",
+          "role": "StaticText",
+          "name": "Buy #1",
+          "children": [
+            {
+              "id": "1_5",
+              "role": "InlineTextBox",
+              "name": "Buy #1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1_13",
+      "role": "button",
+      "name": "Buy \"tea\"",
+      "children": [
+        {
+          "id": "1_14",
+          "role": "StaticText",
+          "name": "Buy \"tea\"",
+          "children": [
+            {
+              "id": "1_5",
+              "role": "InlineTextBox",
+              "name": "Buy \"tea\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

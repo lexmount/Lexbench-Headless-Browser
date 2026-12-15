@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L3 demo shop</title>
+  <style>
+    body { margin: 3rem auto; max-width: 38rem; padding: 0 1rem; color: #17202a; background: #f5f7fa; font: 18px/1.6 system-ui, sans-serif; }
+    main { background: white; padding: 2rem; border: 1px solid #ccd4df; border-radius: 12px; }
+    label { display: block; margin-bottom: 1rem; }
+    input, button { font: inherit; padding: .5rem; }
+    button { color: white; background: #174e8f; border: 0; border-radius: 4px; cursor: pointer; }
+    button:disabled { background: #54687d; }
+    :focus-visible { outline: 3px solid #b94b00; outline-offset: 3px; }
+    [role=alert] { color: #9c1616; }
+  </style>
+  <script src="/fixtures/l3/apps/demo_checkout.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>L3 demo shop</h1>
+    <p>A frozen, local checkout episode. Test username: demo.</p>
+    <section id="app" aria-label="Shop">
+      <form id="login">
+        <label for="username">Username</label><input id="username" name="user" autocomplete="off" required>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+    <p role="alert" id="error"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+import {boot} from '../../shared/vue.js';
+
+boot('inventory', (h, m, c) => h('div', {},
+  c.nav([['Inventory', 'browse'], ['Product editor', 'editor'], ['Publish changes', 'review']]),
+  m.page === 'browse' && h('section', {}, h('h2', {}, 'Warehouse inventory'),
+    h('p', {}, '80 active items · scroll the stock table to inspect later records.'),
+    c.search('Search inventory', 'Inventory results', row => h('div', {class: 'table-row'},
+      h('strong', {}, row.name), h('span', {}, `${row.stock} on hand`), h('span', {}, `$${(row.price / 100).toFixed(2)}`),
+      c.button(`Edit ${row.name}`, () => m.select(row))))),
+  m.page === 'editor' && h('section', {}, h('h2', {}, m.selected?.name || 'Product editor'),
+    h('div', {class: 'form-grid'}, c.text('Stock on hand', 'stock', {type: 'number'}),
+      c.text('Unit price cents', 'price', {type: 'number'}),
+      c.select('Product category', 'category', [['general', 'General'], ['expedition', 'Expedition']]),
+      c.text('Change reason', 'reason', {multiline: true})),
+    c.seal('Publish inventory changes', 'published'), c.save(),
+    c.footer(c.reference(), c.button('Review inventory update', () => m.navigate('review')))),
+  m.page === 'review' && h('section', {}, h('h2', {}, 'Stock change review'),
+    h('p', {}, `${m.form.id}: ${m.form.stock} units, ${m.form.price} cents · ${m.form.category}`),
+    c.button('Back to product editor', () => m.navigate('editor')),
+    c.footer(c.review('Apply inventory update')))));

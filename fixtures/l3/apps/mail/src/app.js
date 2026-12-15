@@ -1,0 +1,22 @@
+import {boot} from '../../shared/vue.js';
+
+boot('mail', (h, m, c) => h('div', {},
+  c.nav([['Inbox', 'browse'], ['Drafts', 'editor'], ['Outbox', 'review']]),
+  h('div', {class: 'account-strip'}, h('span', {}, m.server.authorized ? 'Field operator connected' : 'Work account disconnected'),
+    c.button('Connect work account', () => m.connect())),
+  m.page === 'browse' && h('section', {}, h('h2', {}, 'Operations inbox'),
+    c.button('Compose message', () => m.navigate('editor')),
+    c.search('Search mail', 'Mail results', row => h('div', {class: 'mail-row'},
+      h('div', {}, h('strong', {}, row.name), h('small', {}, row.subject)),
+      c.button(`Reply to ${row.name}`, () => m.select(row))))),
+  m.page === 'editor' && h('section', {}, h('h2', {}, m.c.mode === 'reply' ? 'Reply draft' : 'New message'),
+    c.text('Recipient', 'to'), c.text('Subject', 'subject'), c.text('Message body', 'body', {multiline: true}),
+    c.select('Attachment', 'attachment', [['', 'Choose a document'], ...Array.from({length: 5}, (_, i) => [`map-${i + 1}.pdf`, `Map ${i + 1}`])]),
+    c.select('Mail label', 'label', [['inbox', 'Inbox'], ['operations', 'Operations']]),
+    c.select('Send time', 'delivery', [['now', 'Send now'], ['scheduled', 'Tomorrow at 09:00']]),
+    h('div', {class: 'toggle-row'}, c.seal('Encrypt message', 'encrypted'), c.check('Star message', 'starred')),
+    c.save(), c.footer(c.button('Review message', () => m.navigate('review')))),
+  m.page === 'review' && h('section', {}, h('h2', {}, 'Message preview'),
+    h('p', {}, `To ${m.form.to}`), h('h3', {}, m.form.subject), h('p', {}, m.form.body),
+    h('p', {}, `${m.form.attachment} · ${m.form.delivery}`),
+    c.button('Edit message', () => m.navigate('editor')), c.footer(c.review('Send message')))));

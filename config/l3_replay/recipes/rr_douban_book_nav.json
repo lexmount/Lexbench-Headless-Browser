@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "archive_id": "rr_douban_book_nav",
+  "source_chain": "cur_douban_book_nav",
+  "site": "douban_book",
+  "lang": "zh-CN",
+  "entry_url": "https://book.douban.com/subject/2567698/",
+  "steps": [
+    {
+      "op": "click",
+      "selector": "#info a[href*='/author/']"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": "ul.works li a:not(.img_wrap)[href*=\"/subject/\"]:not([href*=\"2567698\"])"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Native role/name conversion of prior WARC chain. Recording CSS is discovery only; no page rewriting or scripted clicks."
+}

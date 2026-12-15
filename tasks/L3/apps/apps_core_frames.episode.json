@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "episode_id": "apps_core_frames",
+  "subset": "l3.apps",
+  "title": "Submit forms through same-origin and OOPIF child frames",
+  "description": "Carry native frame and element identities through two isolated child-frame forms; require server acknowledgements for both submissions.",
+  "env": {
+    "kind": "fixture",
+    "url": "/fixtures/l3/apps/core_frames.html",
+    "seed": "core-frames-1",
+    "documents": [
+      {
+        "role": "heading",
+        "name": "Same-origin frame"
+      },
+      {
+        "role": "heading",
+        "name": "Cross-origin frame"
+      }
+    ]
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Same-origin value"
+      },
+      "value": "tea"
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Submit same-origin"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "heading",
+        "name": "Same-origin accepted"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Cross-origin value"
+      },
+      "value": "coffee"
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Submit cross-origin"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "heading",
+        "name": "Cross-origin accepted"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_count",
+      "name": "both_frame_receipts",
+      "collection": "submissions",
+      "where": {},
+      "equals": 2
+    },
+    {
+      "kind": "record_exists",
+      "name": "cross_origin_receipt",
+      "collection": "submissions",
+      "where": {
+        "action": "cross",
+        "value": "coffee",
+        "sequence": 2
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "timeouts": {
+    "step_ms": 8000,
+    "episode_ms": 60000,
+    "hard_kill_ms": 70000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

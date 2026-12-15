@@ -170,3 +170,233 @@ results are stringified into `saved` under `save_as` exactly like the probe
 Adapters append one JSON line per driver-level operation to
 `{artifact_dir}/cdp.jsonl` (best effort — trace failures must not fail the
 run).
+
+## L3 oracle extension (`l3_oracle/1`)
+
+The same adapter process, binding gates and result envelope also accept an
+optional `oracle` field. Existing scenario payloads omit it and keep their
+existing behavior. Only `playwright`, `cdp_use`, `agent_browser` and
+`chrome_devtools_mcp` bind L3 episodes.
+
+```json
+{
+  "oracle": {
+    "protocol": "l3_oracle/1",
+    "step_timeout_ms": 8000,
+    "diagnostics": {"in_page_reward": "demo.reward", "success_value": 1},
+    "perf": {"step_latency": true, "wall_time": true, "memory": false}
+  },
+  "steps": [
+    {"op": "fill", "target": {"role": "textbox", "name": "Username"}, "value": "demo"},
+    {"op": "click", "target": {"role": "button", "name": "Log in"}}
+  ]
+}
+```
+
+For `framework_probe.js`, the equivalent optional field arrives as the
+`FW_ORACLE` JSON environment variable, alongside the existing `FW_STEPS`.
+The runner navigates to `task_url` through the driver before interpreting the
+DSL. Every step takes a fresh native observation, resolves an exact role and
+accessible name, optionally filters by an observation-text substring and
+zero-based `nth`, and acts through that driver's own surface. An ambiguous
+target without `nth` fails. There are no selector fallbacks.
+
+| Driver | Observation | Action identity |
+|---|---|---|
+| Playwright | frame-aware `ariaSnapshot({mode: "ai"})` | native `aria-ref`, including frame identity |
+| cdp-use | indexed DOM/AX serializer, including interactive roles, AX properties and backend DOM ids | observed backend DOM id; CDP focus and input, with hit testing for coordinate clicks |
+| agent-browser | `snapshot` | observed `@ref` |
+| chrome-devtools-mcp | `take_snapshot` | observed `uid` |
+
+The DSL operations are `observe`, `click`, `fill`, `select`, `press`, `scroll`,
+`switch_tab`, `wait_for` and `assert_observed`. `select.value` is the option's
+accessible label. `scroll` sends a pixel amount in a named direction at an
+observed container. `switch_tab.title` is an exact observed tab title, with an
+optional zero-based `nth`. Missing targets are polled within the step budget;
+`assert_observed` checks only the current observation. A break stops all
+remaining actions, which are recorded as skipped. The whole interpreter is
+bounded by the remaining episode budget, leaving min(3,000 ms, episode_ms / 10)
+for cleanup. JS oracle deadlines and latency measurements use the monotonic
+clock throughout.
+Before input, refresh native observations while the target is disabled,
+unstable or occluded. Playwright reads readiness from the observed handle and
+uses native hover retry scrolling when needed, without a trial click. The
+other hooks check state through their observed backend/ref/uid; agent-browser
+reports hit as unknown and skips occlusion-dependent episodes.
+Only an explicit native pre-dispatch refusal can repeat a click command.
+Already-issued input is never replayed after an error.
+
+A `click` that may close its page can declare `allow_context_close: true` and
+must be followed by `switch_tab`. This permits recovery from a close during
+input; it is not a closure assertion. Playwright requires its native
+`performing click action` log marker and a page-closed error while the browser
+and another page survive.
+cdp-use may accept only a target/session-closed error on the final mouse release,
+after native target enumeration proves the owning top-level page disappeared.
+Neither path retries the input; pre-dispatch and iframe errors still fail.
+
+After a deadline, outstanding auto-waiting actions are stopped by closing the
+owned page/session or the per-attempt MCP server. Late observations cannot
+start input, and multi-command actions recheck the remaining budget before
+each command. Reward collection is skipped after a timeout.
+
+A `click` step may include `ack`, an exact role/name target for a visible
+server acknowledgement. After native input, the interpreter polls fresh
+observations for that target within the **same step deadline**. It records
+`ack_observation` and starts no subsequent step until acknowledgement. This
+is an observation of the fixture response, never an HTTP action shortcut.
+
+The pinned MCP has no wheel tool: its scroll mapping uses native arrow keys
+on a focusable observed uid, with read-only position checks, until the pixel
+distance or container boundary is reached. It may overshoot by one increment.
+Wheel-specific and pointer-hit-test scroll tasks need a written driver skip.
+
+`observations.step_results` and `oracle.jsonl` record an observation digest/size/poll count,
+resolved identity, op outcome, skip marker and optional `latency_ms` per step.
+`observations.oracle_break` records the first break, including navigation at
+index `-1`. `in_page_reward` is a read of a validated dotted property path,
+never executable code from the spec. Rewards and operation traces are
+diagnostics for ordinary fixtures, which grade only from fixture-server state.
+Replay adds a deterministic harness gate over the frozen native step goals and
+`observations.final_url`. The URL comes from Playwright's page URL, agent-browser's
+`get url`, MCP's native selected-page metadata, or the cdp-use Runtime read.
+`final_url_error` records an unavailable URL. The fixture-owned replay proxy
+supplies the required document request receipt, including method and body hash;
+pages cannot write replay receipts or declare their own success.
+
+`perf.memory` requests the existing `--resource-profile baseline` / `engine`
+A/B workflow; memory is not sampled by the adapter. All perf fields are
+unscored. A driver's missing observation support must become a written
+episode `driver_skips` reason, never a CSS-based alternative path.
+
+### Subset fixture mount interface
+
+The core fixture server discovers each trusted repository module
+`fixtures/l3/<subset>/server.py` and calls `mount(registry)`. Import or
+registration errors fail closed. The registry is scoped to that subset and
+server instance; modules must keep attempt state in `registry.store`.
+
+- `registry.state(episode_prefix, transition, initial=None)` registers server
+  state validation within the module's subset. IDs need not carry a subset
+  prefix. An empty prefix supplies the subset default; the longest matching
+  prefix wins within that subset. Duplicate registrations fail. `initial(seed)` returns
+  additional JSON state fields and cannot replace `episode_id`, `seed`, or the
+  `events`, `orders`, `submissions` lists. `transition(state, collection, payload)`
+  validates a POST and returns `(http_status, json_receipt)`. It runs under the
+  store lock; keep it synchronous and free of I/O. Only append validated records
+  and use deterministic receipts. Rejected requests must leave state unchanged.
+  Mounted transitions also receive subset-specific paths such as
+  `miniwob/outcome` via `store.request`; only unmounted scopes use generic
+  append behavior. A subset can reject all generic collection writes.
+- `registry.route(method, path, handler, prefix=False)` registers a GET or POST
+  route beneath `/fixtures/l3/<subset>/` or `/__l3__/<subset>/`. Overlapping routes
+  fail. `handler(http, parsed_url)` receives the core HTTP handler, with
+  `http._json(body, status=200, extra_headers=None)` for JSON responses. Handlers
+  own reading bounded bodies and writing responses; the common L3 state API
+  already bounds JSON requests to 64 KiB. `registry.store.request(...)` supplies
+  the same scoped state transitions used by common endpoints. The mount cannot
+  shadow L1/L2 routes. Static assets require no route registration.
+
+The runner alone creates scopes through
+`store.begin(session, episode_id, seed, subset=spec["subset"])`.
+Subsets can register `registry.on_attempt_end(callback)` to release session
+transports after the runner archives the final state, and
+`registry.on_close(callback)` to release listeners at fixture shutdown. These
+callbacks receive the ended session id and no arguments, respectively.
+`store.state(session)` returns a detached receipt. The subset association is
+private server metadata, so it does not change receipt hashes. Direct callers
+may omit the subset only when handler selection is unambiguous. Common POSTs and mounted
+POST handlers are tracked as in-flight writes. GET `/__l3__/state` waits up to
+1.5 seconds for received writes; failure to settle is HTTP 503 (grader infra).
+The runner reads the fixture store directly and polls incomplete receipts for
+at most 1.5 seconds. A receipt read failure produces `infra/l3_state`.
+
+Outcome delivery uses server acknowledgements: the page awaits a successful
+state POST, renders an accessible acknowledgement, and the final DSL step is
+`wait_for` on it. Delivery grace never repeats an action. Each L3 attempt runs
+in a fresh engine process with per-engine storage isolation, so all four
+adapters, popups, tabs, storage
+and service workers share only that attempt's browser context.
+
+Qualification for every subset uses exactly
+`python3 -m runner.run run --layer L3 --subset <id> --engines chrome --k 3`.
+Only its complete `l3_gate.json` is qualification evidence. Standalone probes
+are debugging tools, not substitute gates.
+
+The core frame pilot observes and submits both same-origin and cross-origin
+child forms through every bound path. Playwright uses its frame-aware native
+ARIA snapshot and refs. cdp-use auto-attaches iframe targets recursively, reads
+AX/DOM per frame/target, and carries session, frame and backend-node identities
+through focus and input. Native hit testing accounts for scroll offsets and
+parent-frame occlusion. Agent-browser and MCP use only the child content and
+refs/uids their pinned snapshots expose. A frame-dependent episode whose native
+tool cannot expose the required frame must have an explicit, engine-independent
+`driver_skips` reason; neither an empty iframe nor an invented locator is
+success. The current direct-child/OOPIF pilot is supported on all four paths;
+it does not certify every depth or frame topology.
+
+For L3, MCP 1.6.0 runs with its native `--experimentalStructuredContent`
+option. The oracle reads the structured `take_snapshot` AX tree and acts on
+its exact UIDs; the accompanying text remains in the trace. This preserves
+embedded quotes and backslashes, which the text formatter does not escape.
+The native controls pilot uses actual slotted buttons in composed-tree order,
+with server validation rejecting the wrong same-name control. Agent-browser
+0.31.1 can report slot-assigned *text* as an occluder of a shadow button;
+episodes requiring that particular topology need a written driver skip.
+The pilot does not work around native tools with alternative selectors.
+
+`--l3-order reverse` on the normal runner reverses L3 task positions without
+changing membership, k or gate policy. Non-L3 positions are preserved. Pure L3
+serial runs also use ephemeral ports, allowing independent qualification runs
+to coexist. `run_manifest.json:l3_policy` records isolation and attempt order.
+The storage/popup pilot pair tests cookies, localStorage, IndexedDB, CacheStorage
+and service workers across repeats and driver tasks, then verifies that an
+owned popup shares that attempt's context.
+
+A subset with an existing server state machine can call
+`registry.sessions(backend)` once. The backend implements
+`begin(session, episode_id, seed)`, `state(session)`,
+`request(method, path, session, payload)`, and `discard(session)`.
+The core still owns scope uniqueness, pending-write tracking, route boundaries,
+and the grading endpoint. Backend receipts use the same identity/seed and
+`events`/`orders`/`submissions` lists. No second HTTP mount mechanism is used.
+
+L3 storage policy is recorded under `l3_policy.profiles` and each attempt's
+`engine_provenance.l3_storage`. Pure L1/L2 keeps the pooled launch path.
+Agent-browser records unknown hit state and requires explicit driver skips for
+occlusion-dependent episodes. Optional `env.documents` targets are checked in
+the navigation budget before input; incomplete fixture child bootstrap is infra.
+`env.storage_isolation` requires a verified launch isolation method.
+
+L3 episode bindings are independent of the frozen four-engine L1 binding
+catalog. Every bound L3 path runs its existing native adapter and the same
+HTTP/live endpoint identity gates, including optional active-set engines.
+Legacy catalog availability cannot preempt an L3 engine/driver attempt.
+L1/L2 retain catalog resolution and its existing unsupported-route behavior.
+
+L3 MCP payloads additionally carry `expect_navigator_ua`, observed through
+CDP on the runner-verified endpoint before episode execution. HTTP
+`expect_ua` remains a separate strict check: HTTP metadata and the native
+navigator string can differ. The MCP live evaluation must match the native
+reference. Its reference trace is `binding_reference.jsonl`. If that read is
+unavailable, the existing strict HTTP-UA reference remains in force. Legacy
+MCP payloads and identity comparisons are unchanged.
+
+The cdp-use native select path opens the observed select's popup with Space,
+traverses its observed enabled options with Home/ArrowDown, and commits once
+with Enter. It then observes the selected label within the same step deadline.
+It never repeats the commit while a controlled framework field waits for its
+server update; no DOM value setter or synthetic change event is used.
+
+For L3 agent-browser pointer readiness, two consecutive native box reads use
+the current snapshot ref within one poll. No earlier snapshot geometry is
+reused: the pinned CLI can renumber refs after unrelated DOM mutations.
+The hit observation stays unknown; occlusion-dependent episodes require an
+explicit driver skip. No click is dispatched by readiness checks.
+
+L3 input waits for native document initialization (`readyState=complete`).
+Agent-browser reads current state through its CLI, while the other paths read
+it through their native observed element identity. Keyboard readiness does
+not inspect pointer geometry. This prevents enabled links from being activated
+before deferred navigation handlers are installed; no URL is rewritten and
+no dispatched input is repeated.

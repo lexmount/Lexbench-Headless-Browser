@@ -1,0 +1,1004 @@
+{
+  "actions": 165,
+  "by_episode": [
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_163_news_nav",
+      "lang": "zh-CN",
+      "site": "163_news_domestic",
+      "source_tier": "warc",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 4,
+      "dsl_steps": 6,
+      "episode_id": "rr_3dm_news_nav",
+      "lang": "zh-CN",
+      "site": "3dmgame_news",
+      "source_tier": "warc",
+      "steps_including_entry": 7
+    },
+    {
+      "actions": 0,
+      "dsl_steps": 3,
+      "episode_id": "rr_arxiv_listing_readonly",
+      "lang": "en",
+      "site": "arxiv",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_art",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_childrens",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_classics",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_fantasy",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_fiction",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_historical",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_history",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_music",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_mystery",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_new_adult",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_nonfiction",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_paranormal",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_philosophy",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_poetry",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_religion",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_romance",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_science",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_science_fiction",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_sequential",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_sports_and_games",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_womens",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_books_category_young_adult",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_books_pagination",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_books_product_detail",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_books_travel_category",
+      "lang": "en",
+      "site": "books_toscrape",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 3,
+      "dsl_steps": 5,
+      "episode_id": "rr_cctv_nav",
+      "lang": "zh-CN",
+      "site": "cctv_news",
+      "source_tier": "snapshot",
+      "steps_including_entry": 6
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_gamersky_news_nav",
+      "lang": "zh-CN",
+      "site": "gamersky_news",
+      "source_tier": "snapshot",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 3,
+      "dsl_steps": 5,
+      "episode_id": "rr_hf_dataset_imdb",
+      "lang": "en",
+      "site": "huggingface",
+      "source_tier": "extension",
+      "steps_including_entry": 6
+    },
+    {
+      "actions": 3,
+      "dsl_steps": 5,
+      "episode_id": "rr_hf_dataset_wikipedia",
+      "lang": "en",
+      "site": "huggingface",
+      "source_tier": "extension",
+      "steps_including_entry": 6
+    },
+    {
+      "actions": 3,
+      "dsl_steps": 5,
+      "episode_id": "rr_hf_model_gpt2",
+      "lang": "en",
+      "site": "huggingface",
+      "source_tier": "extension",
+      "steps_including_entry": 6
+    },
+    {
+      "actions": 3,
+      "dsl_steps": 5,
+      "episode_id": "rr_hf_model_mpnet",
+      "lang": "en",
+      "site": "huggingface",
+      "source_tier": "extension",
+      "steps_including_entry": 6
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_hn_ask_comments",
+      "lang": "en",
+      "site": "hacker_news",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_hn_newest_comments",
+      "lang": "en",
+      "site": "hacker_news",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_hn_newest_nav",
+      "lang": "en",
+      "site": "hacker_news",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_hn_past_comments",
+      "lang": "en",
+      "site": "hacker_news",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_hn_show_comments",
+      "lang": "en",
+      "site": "hacker_news",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_hn_top_story_comments",
+      "lang": "en",
+      "site": "hacker_news",
+      "source_tier": "mirror",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_library",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_argparse",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_asyncio",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_collections",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_csv",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_datetime",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_functools",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_itertools",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_json",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_logging",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_pathlib",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_sqlite3",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_pydocs_module_unittest",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_section_c_api",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_section_extending",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_section_faq",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_section_howto",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_section_installing",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_section_reference",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_section_tutorial",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_section_using",
+      "lang": "en",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_zh_faq",
+      "lang": "zh-CN",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_zh_howto",
+      "lang": "zh-CN",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_zh_library",
+      "lang": "zh-CN",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_zh_reference",
+      "lang": "zh-CN",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_zh_tutorial",
+      "lang": "zh-CN",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_pydocs_zh_using",
+      "lang": "zh-CN",
+      "site": "python_docs",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_quotes_author_bio",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 3,
+      "dsl_steps": 5,
+      "episode_id": "rr_quotes_author_filter",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "warc",
+      "steps_including_entry": 6
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_quotes_love_tag",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_quotes_pagination",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_author_books",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_author_friendship",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_author_humor",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_author_inspirational",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_author_life",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_author_reading",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_author_simile",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_author_truth",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_page_humor",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_page_inspirational",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_page_life",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_quotes_tag_page_love",
+      "lang": "en",
+      "site": "quotes_toscrape",
+      "source_tier": "extension",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episode_id": "rr_sina_finance_nav",
+      "lang": "zh-CN",
+      "site": "sina_finance",
+      "source_tier": "snapshot",
+      "steps_including_entry": 5
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wiki_algorithm",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wiki_artificial_intelligence",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wiki_bletchley_park",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wiki_computability_theory",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wiki_guido_van_rossum",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wiki_machine_learning",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wiki_neural_network_machine_learning",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wiki_programming_language",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wiki_turing_machine",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "extension",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 1,
+      "dsl_steps": 3,
+      "episode_id": "rr_wikipedia_article_nav",
+      "lang": "en",
+      "site": "wikipedia_portal",
+      "source_tier": "snapshot",
+      "steps_including_entry": 4
+    },
+    {
+      "actions": 4,
+      "dsl_steps": 6,
+      "episode_id": "rr_xinhua_nav",
+      "lang": "zh-CN",
+      "site": "xinhua_news",
+      "source_tier": "warc",
+      "steps_including_entry": 7
+    }
+  ],
+  "by_site": {
+    "163_news_domestic": {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episodes": 1,
+      "languages": {
+        "zh-CN": 1
+      },
+      "steps_including_entry": 5
+    },
+    "3dmgame_news": {
+      "actions": 4,
+      "dsl_steps": 6,
+      "episodes": 1,
+      "languages": {
+        "zh-CN": 1
+      },
+      "steps_including_entry": 7
+    },
+    "arxiv": {
+      "actions": 0,
+      "dsl_steps": 3,
+      "episodes": 1,
+      "languages": {
+        "en": 1
+      },
+      "steps_including_entry": 4
+    },
+    "books_toscrape": {
+      "actions": 47,
+      "dsl_steps": 97,
+      "episodes": 25,
+      "languages": {
+        "en": 25
+      },
+      "steps_including_entry": 122
+    },
+    "cctv_news": {
+      "actions": 3,
+      "dsl_steps": 5,
+      "episodes": 1,
+      "languages": {
+        "zh-CN": 1
+      },
+      "steps_including_entry": 6
+    },
+    "gamersky_news": {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episodes": 1,
+      "languages": {
+        "zh-CN": 1
+      },
+      "steps_including_entry": 5
+    },
+    "hacker_news": {
+      "actions": 10,
+      "dsl_steps": 22,
+      "episodes": 6,
+      "languages": {
+        "en": 6
+      },
+      "steps_including_entry": 28
+    },
+    "huggingface": {
+      "actions": 12,
+      "dsl_steps": 20,
+      "episodes": 4,
+      "languages": {
+        "en": 4
+      },
+      "steps_including_entry": 24
+    },
+    "python_docs": {
+      "actions": 39,
+      "dsl_steps": 93,
+      "episodes": 27,
+      "languages": {
+        "en": 21,
+        "zh-CN": 6
+      },
+      "steps_including_entry": 120
+    },
+    "quotes_toscrape": {
+      "actions": 30,
+      "dsl_steps": 62,
+      "episodes": 16,
+      "languages": {
+        "en": 16
+      },
+      "steps_including_entry": 78
+    },
+    "sina_finance": {
+      "actions": 2,
+      "dsl_steps": 4,
+      "episodes": 1,
+      "languages": {
+        "zh-CN": 1
+      },
+      "steps_including_entry": 5
+    },
+    "wikipedia_portal": {
+      "actions": 10,
+      "dsl_steps": 30,
+      "episodes": 10,
+      "languages": {
+        "en": 10
+      },
+      "steps_including_entry": 40
+    },
+    "xinhua_news": {
+      "actions": 4,
+      "dsl_steps": 6,
+      "episodes": 1,
+      "languages": {
+        "zh-CN": 1
+      },
+      "steps_including_entry": 7
+    }
+  },
+  "driver_bindings": 380,
+  "dsl_steps": 356,
+  "episodes": 95,
+  "excluded": 24,
+  "interaction_distribution": {
+    "20_to_40_percent": 33,
+    "at_least_40_percent": 61,
+    "zero": 1
+  },
+  "interaction_share": 0.365854,
+  "languages": {
+    "en": 83,
+    "zh-CN": 12
+  },
+  "recipes": 119,
+  "sites": 13,
+  "source_tiers": {
+    "extension": 77,
+    "mirror": 1,
+    "snapshot": 13,
+    "warc": 4
+  },
+  "steps_including_entry": 451,
+  "version": 1
+}

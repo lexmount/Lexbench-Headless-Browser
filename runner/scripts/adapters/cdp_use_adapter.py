@@ -85,8 +85,10 @@ class Adapter:
         self.fixture_host = parts.netloc
         self.artifact_dir = pathlib.Path(payload.get("artifact_dir") or ".")
         self.action_timeout_ms = int(payload.get("action_timeout_ms") or 8000)
-        # Leave a 3s reserve for check evaluation and result emission.
-        self.budget_deadline = time.monotonic() + int(payload.get("task_timeout_ms") or 30000) / 1000 - 3
+        # Keep the historical reserve for scenarios; scale it for short L3 episodes.
+        task_ms = int(payload.get("task_timeout_ms") or 30000)
+        reserve_ms = min(3000, task_ms / 10) if payload.get("oracle") else 3000
+        self.budget_deadline = time.monotonic() + (task_ms - reserve_ms) / 1000
         self.client = None
         self.session_id: str | None = None
         self.created_targets: list[str] = []
@@ -118,9 +120,13 @@ class Adapter:
         text = text.replace("{artifact_dir}", str(self.artifact_dir))
         return text
 
-    async def send(self, method: str, params: dict[str, Any] | None = None, use_session: bool = True) -> dict[str, Any]:
+    async def send(self, method: str, params: dict[str, Any] | None = None, use_session: bool = True,
+                   session_id: str | None = None) -> dict[str, Any]:
         self.op_calls += 1
-        session_id = self.session_id if use_session else None
+        session_id = (session_id or self.session_id) if use_session else None
+        if (self.payload.get("oracle") or {}).get("protocol") == "l3_oracle/1":
+            self.trace({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "direction": "cdp_use_request",
+                        "method": method, "sessionId": session_id})
         try:
             result = await self.client.send_raw(method, params or {}, session_id)
             self.trace({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "direction": "cdp_use", "method": method, "sessionId": session_id, "ok": True})
@@ -234,6 +240,22 @@ class Adapter:
         if nav.get("errorText"):
             raise RuntimeError(f"navigation failed: {nav['errorText']}")
         parts = urllib.parse.urlsplit(url)
+        if (self.payload.get("oracle") or {}).get("protocol") == "l3_oracle/1":
+            # L3 starts in a newly created about:blank target. Observe the
+            # requested document becoming complete; an SPA may normalize its
+            # query with history.replaceState before the first readiness read.
+            # Page.navigate still receives the exact frozen entry URL once.
+            want_document = f"{parts.scheme}://{parts.netloc}{parts.path}"
+            observed = await self.poll_until(
+                'document.readyState === "complete" && '
+                f'(location.origin + location.pathname) === {json.dumps(want_document)} && '
+                '({url: location.href, readyState: document.readyState})',
+                timeout_ms,
+                f"navigation to {url}",
+            )
+            self.trace({"direction": "l3_navigation", "requested_url": url, "observed": observed,
+                        "frame_id": nav.get("frameId"), "loader_id": nav.get("loaderId")})
+            return
         want_path = parts.path + (f"?{parts.query}" if parts.query else "")
         await self.poll_until(
             f'document.readyState === "complete" && (location.pathname + location.search) === {json.dumps(want_path)}',
@@ -607,6 +629,14 @@ async def amain() -> None:
         adapter.trace({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "direction": "cdp_use", "step": "binding_verified", "product": live_product})
 
         try:
+            if payload.get("oracle"):
+                from l3_oracle import run_cdp_oracle
+
+                oracle = await run_cdp_oracle(adapter)
+                emit({"ok": True, "observations": {**oracle, "binding": binding},
+                      "metrics": {"cdp_call_count": adapter.op_calls, "cdp_error_count": adapter.op_errors, "ws_disconnect_count": 0}})
+                return
+
             for idx, step in enumerate(steps):
                 try:
                     value = await adapter.run_op(step)

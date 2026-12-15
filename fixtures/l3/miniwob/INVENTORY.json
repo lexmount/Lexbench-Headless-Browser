@@ -1,0 +1,1747 @@
+{
+  "schema_version": 1,
+  "upstream_tag": "v1.1",
+  "upstream_commit": "a7658beb68e1d3572329e06734c5822bd284ddc8",
+  "environment_count": 134,
+  "included_environment_count": 33,
+  "episode_count": 90,
+  "environments": [
+    {
+      "env": "ascending-numbers",
+      "source": "upstream/miniwob/ascending-numbers.html",
+      "source_sha256": "685383d765b820c59c3b92c4b195d97e3822ea5f5a8219dc1ceb1c2dc6e0443f",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM-solvable number ordering; deferred pending a sequence grader and Chrome gate.",
+      "skip_reason": "DOM-solvable number ordering; deferred pending a sequence grader and Chrome gate.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "bisect-angle",
+      "source": "upstream/miniwob/bisect-angle.html",
+      "source_sha256": "cf7f3a19d0fdb8d90f6b9bdfb7fb5140864afc0c97cd6ede194c4a41d2cdd94f",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "SVG geometry requires a coordinate click at the angle bisector, without an element target there.",
+      "skip_reason": "SVG geometry requires a coordinate click at the angle bisector, without an element target there.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "book-flight-nodelay",
+      "source": "upstream/miniwob/book-flight-nodelay.html",
+      "source_sha256": "2385f31793c9ae4bb63b44ad376b39da49187fe152161bee3a8b5a2701c2ec54",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 4
+    },
+    {
+      "env": "book-flight",
+      "source": "upstream/miniwob/book-flight.html",
+      "source_sha256": "4f1111aa722cb39e064d4628efde66bda872cf0aace1dd7156f0622de3e1a5d6",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 4
+    },
+    {
+      "env": "button-delay",
+      "source": "upstream/miniwob/button-delay.html",
+      "source_sha256": "d9f4d4fa3e5f39e93c74c8be4265d2bfbd47d9e4e9db495ab11b77a2f80c0362",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM-solvable delayed button; deferred pending timer-specific gate and state grader.",
+      "skip_reason": "DOM-solvable delayed button; deferred pending timer-specific gate and state grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "buy-ticket",
+      "source": "upstream/miniwob/buy-ticket.html",
+      "source_sha256": "fbb1bfcc569c6b9c1ce7b2fdbf46f7e4a3abddbc14b7cee1134cf6cfd6601bf3",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM ticket comparison is viable; deferred because book-flight covers a longer booking workflow.",
+      "skip_reason": "DOM ticket comparison is viable; deferred because book-flight covers a longer booking workflow.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "chase-circle",
+      "source": "upstream/miniwob/chase-circle.html",
+      "source_sha256": "79370c9313bf04122b9e020dcb188392dfd228760cb94c99fc8f6dfffd5c6f25",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Moving drawn target requires continuous coordinate tracking.",
+      "skip_reason": "Moving drawn target requires continuous coordinate tracking.",
+      "interaction_events": [
+        "mouseenter",
+        "mouseleave"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "choose-date-easy",
+      "source": "upstream/miniwob/choose-date-easy.html",
+      "source_sha256": "99a65a9b8ec71d5b2c08a9f871e4075fe6f5bee09beebcdbc2ec45b732a49bca",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "choose-date-medium",
+      "source": "upstream/miniwob/choose-date-medium.html",
+      "source_sha256": "3fff3638d39d0daa0597a0fb5fa6b26fa95aaad32c93083964e35a8a2dd29fbc",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "choose-date-nodelay",
+      "source": "upstream/miniwob/choose-date-nodelay.html",
+      "source_sha256": "2b95bcc31ac69ba3cb5e8712b079146317f28806552f4649b8fa07af29b27e0f",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "choose-date",
+      "source": "upstream/miniwob/choose-date.html",
+      "source_sha256": "06688c63a7ee3c1308ffd5f8382614ac42c85b2e31c012ec167b2b089ebf028e",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "choose-list",
+      "source": "upstream/miniwob/choose-list.html",
+      "source_sha256": "ecf216009d4a0dda4d8beab574d03c2919ee6d44f7b9c6e850e26f3d8abe9586",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Selectric list is DOM-solvable; deferred because form-sequence-3 covers this widget with a second action.",
+      "skip_reason": "Selectric list is DOM-solvable; deferred because form-sequence-3 covers this widget with a second action.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "circle-center",
+      "source": "upstream/miniwob/circle-center.html",
+      "source_sha256": "2582b004c5f65cc491f1eafd9e0af91482373aba0205790015c773e1c2426743",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "SVG circle center is a coordinate target without an element identity there.",
+      "skip_reason": "SVG circle center is a coordinate target without an element identity there.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-button-sequence",
+      "source": "upstream/miniwob/click-button-sequence.html",
+      "source_sha256": "6e47da84af1abd96b52866b3547725f9256d89ae5a349230858a59fb70cb2d06",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM-solvable button sequence; deferred in favor of longer flight, inbox and calendar chains.",
+      "skip_reason": "DOM-solvable button sequence; deferred in favor of longer flight, inbox and calendar chains.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-button",
+      "source": "upstream/miniwob/click-button.html",
+      "source_sha256": "54568526a8cfb37c2fc90fc09e41d4186065f955d4ee68ec58bbe39b005ac5b3",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Single DOM button; deferred in favor of multi-step episodes.",
+      "skip_reason": "Single DOM button; deferred in favor of multi-step episodes.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-checkboxes-large",
+      "source": "upstream/miniwob/click-checkboxes-large.html",
+      "source_sha256": "f7a500a6466bfe8650f8090187c9f798857fc9d61cbd3be08c52931cfe756cba",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM-solvable large checkbox set; deferred pending exact-set server grader.",
+      "skip_reason": "DOM-solvable large checkbox set; deferred pending exact-set server grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-checkboxes-soft",
+      "source": "upstream/miniwob/click-checkboxes-soft.html",
+      "source_sha256": "2cf9530da48c9f87dd84318db17a1a617856e20312237f4964d78eef37a81b60",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM-solvable semantic checkbox matching; deferred pending exact-set server grader.",
+      "skip_reason": "DOM-solvable semantic checkbox matching; deferred pending exact-set server grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-checkboxes-transfer",
+      "source": "upstream/miniwob/click-checkboxes-transfer.html",
+      "source_sha256": "1cd4ca8fc36f8080176c183f2a10910034708fcc9d7a56ce88615eaefb0db753",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM-solvable checkbox transfer; deferred pending exact-set server grader.",
+      "skip_reason": "DOM-solvable checkbox transfer; deferred pending exact-set server grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-checkboxes",
+      "source": "upstream/miniwob/click-checkboxes.html",
+      "source_sha256": "b799bd1749dd603029e7479c56efceb38a425af47c04267fe46f6d7a64ac1895",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM-solvable checkbox set; deferred pending exact-set server grader.",
+      "skip_reason": "DOM-solvable checkbox set; deferred pending exact-set server grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-collapsible-2-nodelay",
+      "source": "upstream/miniwob/click-collapsible-2-nodelay.html",
+      "source_sha256": "ca2bc054b140e3570f88d74d0e212cd7bb7543d59727011566f03b1829a937ad",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM accordion and links are viable; deferred pending accordion transition grader.",
+      "skip_reason": "DOM accordion and links are viable; deferred pending accordion transition grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-collapsible-2",
+      "source": "upstream/miniwob/click-collapsible-2.html",
+      "source_sha256": "b3a82fda117ad8f72e534206bb4d87a9df8520e264de6ebb9e557b2aa64fcec7",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM accordion and links are viable; deferred pending accordion transition grader.",
+      "skip_reason": "DOM accordion and links are viable; deferred pending accordion transition grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-collapsible-nodelay",
+      "source": "upstream/miniwob/click-collapsible-nodelay.html",
+      "source_sha256": "f871063cf339527f28df47fc328488481ca4627f426c6580084a30732e4d3efc",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM accordion is viable; deferred in favor of harder tab/link searches.",
+      "skip_reason": "DOM accordion is viable; deferred in favor of harder tab/link searches.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-collapsible",
+      "source": "upstream/miniwob/click-collapsible.html",
+      "source_sha256": "4acc2665fec3c3af1d9b9c55e56b3c4a015e3be6622973be75e70fe246b87afd",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM accordion is viable; deferred in favor of harder tab/link searches.",
+      "skip_reason": "DOM accordion is viable; deferred in favor of harder tab/link searches.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-color",
+      "source": "upstream/miniwob/click-color.html",
+      "source_sha256": "1a272583b674874291320183f9a62137d26caae489cfcb88edd9d7286ab0f066",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Target identity depends on CSS color rather than a visible textual accessible name.",
+      "skip_reason": "Target identity depends on CSS color rather than a visible textual accessible name.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-dialog-2",
+      "source": "upstream/miniwob/click-dialog-2.html",
+      "source_sha256": "dc469c5e7085af357f3ebea68b9b5338556c9bd98890bff43ce9086484c176c1",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM dialog dismissal is viable; deferred in favor of the login popup sequence.",
+      "skip_reason": "DOM dialog dismissal is viable; deferred in favor of the login popup sequence.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-dialog",
+      "source": "upstream/miniwob/click-dialog.html",
+      "source_sha256": "a6ba34b2e359f898f56cf69fb8c7b0c7c5ae94f7eaa0dfd36d9adb94121720f3",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM dialog dismissal is viable; deferred in favor of the login popup sequence.",
+      "skip_reason": "DOM dialog dismissal is viable; deferred in favor of the login popup sequence.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-link",
+      "source": "upstream/miniwob/click-link.html",
+      "source_sha256": "dc73e507c54a4be03b0c3b64fc6c02ea58ec845b17b000532f2f4782e7c7d729",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Single DOM link; deferred in favor of tabbed link search.",
+      "skip_reason": "Single DOM link; deferred in favor of tabbed link search.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-menu-2",
+      "source": "upstream/miniwob/click-menu-2.html",
+      "source_sha256": "c6002c55f68d649395e05a94187de23d73ec62eeec981cc3a1b6cf851735f845",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM submenu workflow is viable; deferred pending menu navigation grader.",
+      "skip_reason": "DOM submenu workflow is viable; deferred pending menu navigation grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-menu",
+      "source": "upstream/miniwob/click-menu.html",
+      "source_sha256": "43ff374bed038fb35691805694f0f09f50bdc9b954b2c3fd7135f5f91224fd2b",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM submenu workflow is viable; deferred pending menu navigation grader.",
+      "skip_reason": "DOM submenu workflow is viable; deferred pending menu navigation grader.",
+      "interaction_events": [],
+      "episode_count": 0
+    },
+    {
+      "env": "click-option",
+      "source": "upstream/miniwob/click-option.html",
+      "source_sha256": "b918237b51a1b364d990714deffbec9942dc8c1fac0920dce06adb2c07c5da6e",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM radio selection is viable; covered by the longer form-sequence-2 workflow.",
+      "skip_reason": "DOM radio selection is viable; covered by the longer form-sequence-2 workflow.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-pie-nodelay",
+      "source": "upstream/miniwob/click-pie-nodelay.html",
+      "source_sha256": "e275a3c2a548d8a1edc6248c4cd28ec27e6329c1024ba9f26c59e527c03080f9",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "SVG radial menu has text and geometric paths but lacks stable accessible control semantics; deferred pending a dedicated overlay and grader.",
+      "skip_reason": "SVG radial menu has text and geometric paths but lacks stable accessible control semantics; deferred pending a dedicated overlay and grader.",
+      "interaction_events": [],
+      "episode_count": 0
+    },
+    {
+      "env": "click-pie",
+      "source": "upstream/miniwob/click-pie.html",
+      "source_sha256": "4bed38697d9256da42cf166e3d584083a3f1d206d0504e6f62ea03ce3bbd0fcf",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "SVG radial menu has text and geometric paths but lacks stable accessible control semantics; deferred pending a dedicated overlay and grader.",
+      "skip_reason": "SVG radial menu has text and geometric paths but lacks stable accessible control semantics; deferred pending a dedicated overlay and grader.",
+      "interaction_events": [],
+      "episode_count": 0
+    },
+    {
+      "env": "click-scroll-list",
+      "source": "upstream/miniwob/click-scroll-list.html",
+      "source_sha256": "f935c0aff5bd95887a690510eadeea18cf8857d8708475bfbf17f57d8bec9baf",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM multi-select is viable; deferred pending modifier-key selection coverage.",
+      "skip_reason": "DOM multi-select is viable; deferred pending modifier-key selection coverage.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-shades",
+      "source": "upstream/miniwob/click-shades.html",
+      "source_sha256": "3ac288fafe383ac0bd418ba5dc41fb0c20885c6dd62246a9b3017941212657bf",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Correct target is a visual shade comparison, without a textual element identity.",
+      "skip_reason": "Correct target is a visual shade comparison, without a textual element identity.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-shape",
+      "source": "upstream/miniwob/click-shape.html",
+      "source_sha256": "4ccabc5803e4d06600e9d24a32027d18785c5c81881b47af9b8981e7cdf4f058",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Correct target is a drawn geometric shape, without a textual element identity.",
+      "skip_reason": "Correct target is a drawn geometric shape, without a textual element identity.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-tab-2-easy",
+      "source": "upstream/miniwob/click-tab-2-easy.html",
+      "source_sha256": "080806551b413870f1f2c17295b5bf5b0dda84b2d0ca67bba8a9d8bbd147e20a",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "One-tab variant has no tab search; deferred in favor of medium and hard variants.",
+      "skip_reason": "One-tab variant has no tab search; deferred in favor of medium and hard variants.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-tab-2-hard",
+      "source": "upstream/miniwob/click-tab-2-hard.html",
+      "source_sha256": "d24fccfc4f856b9cc57d1ae216645d70f0df0bb18d2f4495cbc85d33e40766ba",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 6
+    },
+    {
+      "env": "click-tab-2-medium",
+      "source": "upstream/miniwob/click-tab-2-medium.html",
+      "source_sha256": "da48717ecd9ba9bb89973378169625381df3a6eaaa0661300a88d8fcc396572a",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 3
+    },
+    {
+      "env": "click-tab-2",
+      "source": "upstream/miniwob/click-tab-2.html",
+      "source_sha256": "ef8e2e6c354889fb5269f4d25517331c696b15bc798a42d11f7678301d4f4399",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 3
+    },
+    {
+      "env": "click-tab",
+      "source": "upstream/miniwob/click-tab.html",
+      "source_sha256": "d47a0e3ebb7804d4a3f3712424493dd3b61782f2e5e244e0569cc2b00409e5b3",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Single tab selection; deferred in favor of tab-and-link sequences.",
+      "skip_reason": "Single tab selection; deferred in favor of tab-and-link sequences.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-test-2",
+      "source": "upstream/miniwob/click-test-2.html",
+      "source_sha256": "8f48bfe4d45a5ec736e38651bd501438d3252f639cd0fdd6547eafa141708d47",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Single DOM button diagnostic; deferred in favor of multi-step tasks.",
+      "skip_reason": "Single DOM button diagnostic; deferred in favor of multi-step tasks.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-test-transfer",
+      "source": "upstream/miniwob/click-test-transfer.html",
+      "source_sha256": "d898157feacd5c08497f7a0c4c7b1dc8e0360b7efea62122d6076ad623f302d2",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Single DOM button diagnostic; deferred in favor of multi-step tasks.",
+      "skip_reason": "Single DOM button diagnostic; deferred in favor of multi-step tasks.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-test",
+      "source": "upstream/miniwob/click-test.html",
+      "source_sha256": "daa326de996985f6dc7d0a9d4d071d69685e809f05576d328f0764f1c66a8aa4",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Single DOM button diagnostic; deferred in favor of multi-step tasks.",
+      "skip_reason": "Single DOM button diagnostic; deferred in favor of multi-step tasks.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "click-widget",
+      "source": "upstream/miniwob/click-widget.html",
+      "source_sha256": "8113cc805d4465581ced1d3acc3d6315e3ea0249b3c6b9d7674b8d1b692a4a44",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Mixed controls lack consistent accessible target semantics; requires a dedicated widget audit and grader.",
+      "skip_reason": "Mixed controls lack consistent accessible target semantics; requires a dedicated widget audit and grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "copy-paste-2",
+      "source": "upstream/miniwob/copy-paste-2.html",
+      "source_sha256": "e33b4236820bfc6b165efd523a8102c848bb399a65cb90e97cdb8c6834c555cc",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires text-range selection and clipboard transfer outside the current role/name DSL.",
+      "skip_reason": "Requires text-range selection and clipboard transfer outside the current role/name DSL.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "copy-paste",
+      "source": "upstream/miniwob/copy-paste.html",
+      "source_sha256": "2a9596734936dfa3bd55dba3abab9a379f876c4c6ca54ae6805e7e181b658c12",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires text-range selection and clipboard transfer outside the current role/name DSL.",
+      "skip_reason": "Requires text-range selection and clipboard transfer outside the current role/name DSL.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "count-shape",
+      "source": "upstream/miniwob/count-shape.html",
+      "source_sha256": "49781534a3f1cdb34090c607987add8053f556934362cd3855da37cc8c3f0bf2",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Answer requires counting drawn geometric shapes rather than element-name interaction.",
+      "skip_reason": "Answer requires counting drawn geometric shapes rather than element-name interaction.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "count-sides",
+      "source": "upstream/miniwob/count-sides.html",
+      "source_sha256": "507646195382fb14bbdc7c18137bc6d16af4b58ee479cbdb5c0aaf371015503e",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Answer requires reading drawn polygon geometry.",
+      "skip_reason": "Answer requires reading drawn polygon geometry.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "daily-calendar",
+      "source": "upstream/miniwob/daily-calendar.html",
+      "source_sha256": "312a0f44ede576652c9db6e6e7d9b4f4d1d836a429faaf963abf6ac35cc865cb",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Calendar event placement requires dragging in time-grid geometry.",
+      "skip_reason": "Calendar event placement requires dragging in time-grid geometry.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "drag-box",
+      "source": "upstream/miniwob/drag-box.html",
+      "source_sha256": "f53a8ee7981b1510fae060428bddedc140de915906f2b8830b64eeaa010a200b",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "skip_reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "drag-circle",
+      "source": "upstream/miniwob/drag-circle.html",
+      "source_sha256": "d850df933ee6acbb1b64fa7c1dc75470822e9a1e784882f6e1fddd0e68f5f5ef",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "skip_reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "drag-cube",
+      "source": "upstream/miniwob/drag-cube.html",
+      "source_sha256": "d47bf550826029079166e8701e2842aa6504fb37ec157af17613d7e24acdb0a6",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "skip_reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "drag-items-grid",
+      "source": "upstream/miniwob/drag-items-grid.html",
+      "source_sha256": "062ebaad2a0a6954f1d77b8e04b64f16c8ec5deda3b704e83af0263ef8965894",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "skip_reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "interaction_events": [],
+      "episode_count": 0
+    },
+    {
+      "env": "drag-items",
+      "source": "upstream/miniwob/drag-items.html",
+      "source_sha256": "8e8245c6ac63eb1bd96d4dce67e62c3d37acd6ddac7219ba4ebb11dc4eab5d95",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "skip_reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "interaction_events": [],
+      "episode_count": 0
+    },
+    {
+      "env": "drag-shapes-2",
+      "source": "upstream/miniwob/drag-shapes-2.html",
+      "source_sha256": "8d0c105e74af92b99e51324a3cc3f441dd1d7f4e1d97e8d5e862b76438269f90",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "skip_reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "drag-shapes",
+      "source": "upstream/miniwob/drag-shapes.html",
+      "source_sha256": "9e31db775760e0df0ffc0a933a0566ae6c2bf3cb0acb365c4524cbb6492e3116",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "skip_reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "drag-single-shape",
+      "source": "upstream/miniwob/drag-single-shape.html",
+      "source_sha256": "c542495a5153b00d8f3a0f619be9e10e121f0a2350944e0e1d5fecc068b1f4b3",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "skip_reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "drag-sort-numbers",
+      "source": "upstream/miniwob/drag-sort-numbers.html",
+      "source_sha256": "3dc76a6cd1bbc76c4ce54f2da50bdb5cada4b233aaa85381c755d5977d08f11d",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "skip_reason": "Requires dragging a shape, item or resize handle using geometric positions; excluded from the element-level oracle.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "draw-circle",
+      "source": "upstream/miniwob/draw-circle.html",
+      "source_sha256": "2cafe6664ee744cc5e833ab1b3b84d520c4cd21d2850b1a2672a2bbcb1013893",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires drawing a freehand SVG path with pointer coordinates.",
+      "skip_reason": "Requires drawing a freehand SVG path with pointer coordinates.",
+      "interaction_events": [
+        "click",
+        "drag",
+        "start"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "draw-line",
+      "source": "upstream/miniwob/draw-line.html",
+      "source_sha256": "be3dc88886be23e1848d65ffb646b26e02adeb2224760dee1136ee0c7e70f0c8",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires drawing an SVG stroke through a point using coordinates.",
+      "skip_reason": "Requires drawing an SVG stroke through a point using coordinates.",
+      "interaction_events": [
+        "click",
+        "drag",
+        "start"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "email-inbox-delete",
+      "source": "upstream/miniwob/email-inbox-delete.html",
+      "source_sha256": "1b025017f9660b370534487e0284d5eb3646a0c0a28b242c7a1b53bc7b468ee4",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "email-inbox-forward-nl-turk",
+      "source": "upstream/miniwob/email-inbox-forward-nl-turk.html",
+      "source_sha256": "8421aa0a0bf67cbff225276db7426caf61b54b316a033287f4864d53850f856f",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "email-inbox-forward-nl",
+      "source": "upstream/miniwob/email-inbox-forward-nl.html",
+      "source_sha256": "8cb335cb0ecd4f09d2a871c1a6854f96c21f14b69b70c66e2e674f3f56debe2a",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "email-inbox-forward",
+      "source": "upstream/miniwob/email-inbox-forward.html",
+      "source_sha256": "6dc1a9ae04f523ac0ab58d111be6917fdd3d9bcad782eec998d9c08f2dcf1952",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "email-inbox-important",
+      "source": "upstream/miniwob/email-inbox-important.html",
+      "source_sha256": "a83cfb9dd26d2e050f4ebae79c1f74dbd9221bf6f17fb15c735b1bb3a336beff",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "email-inbox-nl-turk",
+      "source": "upstream/miniwob/email-inbox-nl-turk.html",
+      "source_sha256": "7716b92d4aa5e6aef8eefd4601d0a5c9c4933173e366eda5cf0afb928680b463",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "email-inbox-noscroll",
+      "source": "upstream/miniwob/email-inbox-noscroll.html",
+      "source_sha256": "b9618f2fc9e7123ba39937a24ce8fbe90efb68b3f0eed4dc39ab1effb2afd3bd",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "email-inbox-reply",
+      "source": "upstream/miniwob/email-inbox-reply.html",
+      "source_sha256": "7e10647e3301522ad35bbb92500089e58f45ad6a8db22f7b86887c25dbedbf4f",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "email-inbox-star-reply",
+      "source": "upstream/miniwob/email-inbox-star-reply.html",
+      "source_sha256": "a0b1c657ba8c180157ef46127fea323057b8cbbe2db64fc44e62ace6f66d4c67",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "email-inbox",
+      "source": "upstream/miniwob/email-inbox.html",
+      "source_sha256": "36f541a8e31a4f1203d3cb4eb49c1a0e5b2e490d9168189afab9641c0bc758f7",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keyup"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "enter-date",
+      "source": "upstream/miniwob/enter-date.html",
+      "source_sha256": "30d9ed7f57bb33df2331b23307d1a10adc44f605da188061046e18900091eea9",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "enter-password",
+      "source": "upstream/miniwob/enter-password.html",
+      "source_sha256": "fb9dc861a5bacbeaf60da75736b83ba98f4681f06d1bb6fc09b05f4bd7092f6e",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM form is viable; deferred in favor of login credential and popup sequences.",
+      "skip_reason": "DOM form is viable; deferred in favor of login credential and popup sequences.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "enter-text-2",
+      "source": "upstream/miniwob/enter-text-2.html",
+      "source_sha256": "eb1ba64e22267689c82f10561e4a8e839c0ad134266f2f95efcc939f4e01e4fc",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM input is viable; deferred in favor of forms with multiple controls.",
+      "skip_reason": "DOM input is viable; deferred in favor of forms with multiple controls.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "enter-text-dynamic",
+      "source": "upstream/miniwob/enter-text-dynamic.html",
+      "source_sha256": "eed2d8aa9da773f4c20342a80ec9f3b022c11bdd2d48b74721b31ae80f2e013f",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM input is viable; deferred pending dynamic mutation-specific server grader.",
+      "skip_reason": "DOM input is viable; deferred pending dynamic mutation-specific server grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "enter-text",
+      "source": "upstream/miniwob/enter-text.html",
+      "source_sha256": "cea0bd69c5070d069552879007c935fe6d715a05642127fa465b87f7e4bcaf05",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM input is viable; deferred in favor of forms with multiple controls.",
+      "skip_reason": "DOM input is viable; deferred in favor of forms with multiple controls.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "enter-time",
+      "source": "upstream/miniwob/enter-time.html",
+      "source_sha256": "4d4b7eb8fdd1f928d744015daaaf77fec2893225e1bfcb568c16e86e446f611b",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Native time input is viable with labeling; deferred pending time-field oracle across driver surfaces.",
+      "skip_reason": "Native time input is viable with labeling; deferred pending time-field oracle across driver surfaces.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "find-greatest",
+      "source": "upstream/miniwob/find-greatest.html",
+      "source_sha256": "087142af9245e4f9e641351e24da2e8e42ff7791a151354a434a9b573fc17686",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM numeric comparison is viable; deferred pending independent comparison grader.",
+      "skip_reason": "DOM numeric comparison is viable; deferred pending independent comparison grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "find-midpoint",
+      "source": "upstream/miniwob/find-midpoint.html",
+      "source_sha256": "893e546c15df25e42914acce31624cdf4b4655f635d2e0f266fd5c1b2a8b2cb3",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Correct answer is a geometric midpoint coordinate.",
+      "skip_reason": "Correct answer is a geometric midpoint coordinate.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "find-word",
+      "source": "upstream/miniwob/find-word.html",
+      "source_sha256": "1e8b18d2efec5dc71f3da9e46f73bea83000f85664e818f707d562d8defccad7",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM text lookup is viable; deferred in favor of tabbed link search.",
+      "skip_reason": "DOM text lookup is viable; deferred in favor of tabbed link search.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "focus-text-2",
+      "source": "upstream/miniwob/focus-text-2.html",
+      "source_sha256": "8e06d4608afbbad3e1ac2ca2b05e6dfcba1368cdbb1de7dfdf44ccaf1f6eab47",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM focus is viable; deferred pending focus-state server observation.",
+      "skip_reason": "DOM focus is viable; deferred pending focus-state server observation.",
+      "interaction_events": [
+        "focus"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "focus-text",
+      "source": "upstream/miniwob/focus-text.html",
+      "source_sha256": "90aa824a79798f11297821997045254d72bcb661b814b139e730e0776efd517e",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM focus is viable; deferred pending focus-state server observation.",
+      "skip_reason": "DOM focus is viable; deferred pending focus-state server observation.",
+      "interaction_events": [
+        "focus"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "form-sequence-2",
+      "source": "upstream/miniwob/form-sequence-2.html",
+      "source_sha256": "b2b062935c33930fc702eb7500c8f41eceb8e4d1fcdca7aefb9ad4a70c9d68ea",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "form-sequence-3",
+      "source": "upstream/miniwob/form-sequence-3.html",
+      "source_sha256": "a608dd832610cd8ebef6ba361000c56bb2bb42ea01e0d1da7e64cd2f5eb44a40",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "form-sequence",
+      "source": "upstream/miniwob/form-sequence.html",
+      "source_sha256": "27b9ae3726812211a0c55a8f26ebc5599d05d654df91fdebcde41b8143cfb585",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "generate-number",
+      "source": "upstream/miniwob/generate-number.html",
+      "source_sha256": "9e911715129bdfbc579bd20e4938d80667de8fc1a76d04181a85f032dcb7551f",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM numeric input is viable; deferred pending constraint-based server grader.",
+      "skip_reason": "DOM numeric input is viable; deferred pending constraint-based server grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "grid-coordinate",
+      "source": "upstream/miniwob/grid-coordinate.html",
+      "source_sha256": "a2233d74dbefa8667256989c8344b82cb4fc971baf1e7d965e0259f9d2e35020",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Task requires translating a grid coordinate into a spatial target.",
+      "skip_reason": "Task requires translating a grid coordinate into a spatial target.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "guess-number",
+      "source": "upstream/miniwob/guess-number.html",
+      "source_sha256": "feb3c36729b8971af52a2bb541521951b62f91cf67c326ac58131d13ab4b6f25",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM feedback loop is viable; deferred pending server-owned number and feedback state.",
+      "skip_reason": "DOM feedback loop is viable; deferred pending server-owned number and feedback state.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "highlight-text-2",
+      "source": "upstream/miniwob/highlight-text-2.html",
+      "source_sha256": "a8c3ff19f24649f7b0eb42d36b4a69e12336510fbceb1761d3815160e2e8b1d8",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires a text-range selection operation outside the role/name DSL.",
+      "skip_reason": "Requires a text-range selection operation outside the role/name DSL.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "highlight-text",
+      "source": "upstream/miniwob/highlight-text.html",
+      "source_sha256": "b689f7e4f328856d4da0950d5ec7f8fb61e1bd35da11cf192d9608b2f6a0041a",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires a text-range selection operation outside the role/name DSL.",
+      "skip_reason": "Requires a text-range selection operation outside the role/name DSL.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "hot-cold",
+      "source": "upstream/miniwob/hot-cold.html",
+      "source_sha256": "80c3f1bce92c1a6e188409648e7557842ec3321a26610c6dc36ada10290c36bc",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Feedback is determined by pointer coordinates, without element-level targets.",
+      "skip_reason": "Feedback is determined by pointer coordinates, without element-level targets.",
+      "interaction_events": [
+        "click",
+        "mousemove"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "hover-shape",
+      "source": "upstream/miniwob/hover-shape.html",
+      "source_sha256": "dfafe269b75a799f226b5a7dcde5a46f64d7d4112d46a076f9643a0d6916f1ea",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Requires identifying and hovering a drawn shape.",
+      "skip_reason": "Requires identifying and hovering a drawn shape.",
+      "interaction_events": [
+        "mouseenter",
+        "mouseleave"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "identify-shape",
+      "source": "upstream/miniwob/identify-shape.html",
+      "source_sha256": "70f38bf958a0c5a8628212d3c4d8ad0dedc29b94be0fb694e213e2fcaa47862f",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Answer requires interpreting drawn geometric shapes.",
+      "skip_reason": "Answer requires interpreting drawn geometric shapes.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "login-user-popup",
+      "source": "upstream/miniwob/login-user-popup.html",
+      "source_sha256": "fee60f75e96b5bc7e697ad04418fe9e3ea3ef57e224250fbbd20d024323c4900",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "focus"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "login-user",
+      "source": "upstream/miniwob/login-user.html",
+      "source_sha256": "378df4b6bf6f9100319eff052fdcd25d718916f4812b28a4d5581370ff08b692",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "moving-items",
+      "source": "upstream/miniwob/moving-items.html",
+      "source_sha256": "243e984550de93b7c733ff18a517f82d20302d9a822be7b443cdddf2010c85f6",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Targets move and require timing/coordinate interception.",
+      "skip_reason": "Targets move and require timing/coordinate interception.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "multi-layouts",
+      "source": "upstream/miniwob/multi-layouts.html",
+      "source_sha256": "e3037895be59fc09cc9b24d9db59150e2f555911176a1ea588b645da5c612f67",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM form layouts are viable; deferred pending layout-specific state grader and verified oracle.",
+      "skip_reason": "DOM form layouts are viable; deferred pending layout-specific state grader and verified oracle.",
+      "interaction_events": [],
+      "episode_count": 0
+    },
+    {
+      "env": "multi-orderings",
+      "source": "upstream/miniwob/multi-orderings.html",
+      "source_sha256": "f139ef6ad9c53d1448a4e90d9b30f896a0864d4659512728048426688e19cf42",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM form orderings are viable; deferred pending ordering-specific state grader and verified oracle.",
+      "skip_reason": "DOM form orderings are viable; deferred pending ordering-specific state grader and verified oracle.",
+      "interaction_events": [],
+      "episode_count": 0
+    },
+    {
+      "env": "navigate-tree",
+      "source": "upstream/miniwob/navigate-tree.html",
+      "source_sha256": "80a9d4869a08981396fd6f8cde7d313df86e4f29d206b606e0dd6e910a95ce0f",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM tree is viable; deferred pending expansion-state grader and verified oracle.",
+      "skip_reason": "DOM tree is viable; deferred pending expansion-state grader and verified oracle.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "number-checkboxes",
+      "source": "upstream/miniwob/number-checkboxes.html",
+      "source_sha256": "141c283ffd63514deba3cd1bd288931c8afdd301af0e3699942ede82a978fc88",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Task asks for drawing a digit in a checkbox grid from a visual reference; no textual role/name identities for cells.",
+      "skip_reason": "Task asks for drawing a digit in a checkbox grid from a visual reference; no textual role/name identities for cells.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "odd-or-even",
+      "source": "upstream/miniwob/odd-or-even.html",
+      "source_sha256": "5a7c911fd323e6c890077df7652963fedce008e95fa08c4e62b4987da18dcbd4",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM arithmetic choice is viable; deferred in favor of longer interaction chains.",
+      "skip_reason": "DOM arithmetic choice is viable; deferred in favor of longer interaction chains.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "order-food",
+      "source": "upstream/miniwob/order-food.html",
+      "source_sha256": "7bb53c663b13fad34c154d31032baba300bd2d51337e77f2936ee9c845aa6703",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 4
+    },
+    {
+      "env": "phone-book",
+      "source": "upstream/miniwob/phone-book.html",
+      "source_sha256": "2b77ae66bba7f0db4b69f6c668a752f42ef45b166e18ab6f2c149476535c5974",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM directory search is viable; deferred pending detail-page state grader.",
+      "skip_reason": "DOM directory search is viable; deferred pending detail-page state grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "read-table-2",
+      "source": "upstream/miniwob/read-table-2.html",
+      "source_sha256": "a0fdd070c5fda16e644b7962d5c3fe9553bd6ac1421edc8fd9e2b74f237430f3",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM table lookup is viable; deferred pending independent table-answer grader.",
+      "skip_reason": "DOM table lookup is viable; deferred pending independent table-answer grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "read-table",
+      "source": "upstream/miniwob/read-table.html",
+      "source_sha256": "f6367d296342c7302f2fe303f0111b1b10104cea6a201f2fe545462f2ee4dd84",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM table lookup is viable; deferred pending independent table-answer grader.",
+      "skip_reason": "DOM table lookup is viable; deferred pending independent table-answer grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "resize-textarea",
+      "source": "upstream/miniwob/resize-textarea.html",
+      "source_sha256": "6f57d27eb771f05332b2ff33b5355d2c1d0931d6a91506cacdc2ee33bf66ee17",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Task requires dragging the textarea resize handle to a geometric size.",
+      "skip_reason": "Task requires dragging the textarea resize handle to a geometric size.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "right-angle",
+      "source": "upstream/miniwob/right-angle.html",
+      "source_sha256": "19c8f30dad37352afaf0e857c89a8fa53331eafbfc912feab3acb4fa35b0b789",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Correct target requires interpreting drawn angle geometry.",
+      "skip_reason": "Correct target requires interpreting drawn angle geometry.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "scroll-text-2",
+      "source": "upstream/miniwob/scroll-text-2.html",
+      "source_sha256": "d33eb413e9c9070ea84bd4ae1206dd2a13fedccdc4ee188c2f1d1e752ba55515",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM scrolling and text lookup are viable; deferred pending scroll-position state grader.",
+      "skip_reason": "DOM scrolling and text lookup are viable; deferred pending scroll-position state grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "scroll-text",
+      "source": "upstream/miniwob/scroll-text.html",
+      "source_sha256": "1eb033b54a45951ad038b20fdc9486dd672e5160f110c51fac5f310b42ac4b32",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM scrolling is viable; deferred pending scroll-position state grader.",
+      "skip_reason": "DOM scrolling is viable; deferred pending scroll-position state grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "search-engine",
+      "source": "upstream/miniwob/search-engine.html",
+      "source_sha256": "6bc2c629001797b047d540ceac33d967445830cc2e0c4426c40364c726350020",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 6
+    },
+    {
+      "env": "sign-agreement",
+      "source": "upstream/miniwob/sign-agreement.html",
+      "source_sha256": "8524ee1fafeb6f4a76dd3cf0304da0ae2748d17b912eddf675f9b2d599764958",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM scrolling and name entry are viable; deferred pending a scroll-position and agreement-state grader.",
+      "skip_reason": "DOM scrolling and name entry are viable; deferred pending a scroll-position and agreement-state grader.",
+      "interaction_events": [
+        "click",
+        "scroll"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "simon-says",
+      "source": "upstream/miniwob/simon-says.html",
+      "source_sha256": "5ca577420b5bd9f6ef066a932478a3c066ed05ff145f8cbdd94ef3bfefb6f4fa",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Time-ordered flashing visual cues need an observation/timing oracle beyond frozen name targets.",
+      "skip_reason": "Time-ordered flashing visual cues need an observation/timing oracle beyond frozen name targets.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "simple-algebra",
+      "source": "upstream/miniwob/simple-algebra.html",
+      "source_sha256": "5d0f0ab01c7a187da03531f54908d5ed5e51dedaf95fcd88ea37efab9878ee1b",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM arithmetic form is viable; deferred in favor of longer interaction chains.",
+      "skip_reason": "DOM arithmetic form is viable; deferred in favor of longer interaction chains.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "simple-arithmetic",
+      "source": "upstream/miniwob/simple-arithmetic.html",
+      "source_sha256": "aaec2577df9838ea8301820dfbecf257e87f7a9cdf88cfc9e5787200d8294561",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM arithmetic form is viable; deferred in favor of longer interaction chains.",
+      "skip_reason": "DOM arithmetic form is viable; deferred in favor of longer interaction chains.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "social-media-all",
+      "source": "upstream/miniwob/social-media-all.html",
+      "source_sha256": "5ba403cf66abd1a1d78122d134de9ce22b4d9ed22d071699291bf1f3195126fc",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 4
+    },
+    {
+      "env": "social-media-some",
+      "source": "upstream/miniwob/social-media-some.html",
+      "source_sha256": "da734f669863dc2684ca6cabe049a8ebb673d68970ac19cf7acc7769b9890234",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 4
+    },
+    {
+      "env": "social-media",
+      "source": "upstream/miniwob/social-media.html",
+      "source_sha256": "b954f8e8fd1db62a404feb80e29808e1a6bcd55192ae652c2f520e4ec6705647",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 4
+    },
+    {
+      "env": "stock-market",
+      "source": "upstream/miniwob/stock-market.html",
+      "source_sha256": "c4ab52236a8bc890f14af19dfac8264334d9583b8eb3c12d77aec67570fc6ae2",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM buy button is viable but correctness depends on a changing price and threshold; deferred pending server-owned time/price state.",
+      "skip_reason": "DOM buy button is viable but correctness depends on a changing price and threshold; deferred pending server-owned time/price state.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "terminal",
+      "source": "upstream/miniwob/terminal.html",
+      "source_sha256": "693d6df21b79ce13bb8480deded301893862acb26f642e09181cbea77fe42d29",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click",
+        "keydown",
+        "keyup"
+      ],
+      "episode_count": 4
+    },
+    {
+      "env": "text-editor",
+      "source": "upstream/miniwob/text-editor.html",
+      "source_sha256": "d376e4a8e0eafae58937222fd97e1c608d5abacb9f8fe19ab5408dec26e85811",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Rich text formatting requires selection-range operations outside the current DSL.",
+      "skip_reason": "Rich text formatting requires selection-range operations outside the current DSL.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "text-transform",
+      "source": "upstream/miniwob/text-transform.html",
+      "source_sha256": "1f13ffbf1aebdce6e99bee1e06e368c4c7382b712fe47ce8ab80febc7562f44f",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM text transformation is viable; deferred pending independent transformation grader.",
+      "skip_reason": "DOM text transformation is viable; deferred pending independent transformation grader.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "tic-tac-toe",
+      "source": "upstream/miniwob/tic-tac-toe.html",
+      "source_sha256": "7937e190ba7d827f906075417c1d8560d45135075d3666ecc5a40d49232af923",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Board positions lack textual role/name identities and require a game-state oracle.",
+      "skip_reason": "Board positions lack textual role/name identities and require a game-state oracle.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "unicode-test",
+      "source": "upstream/miniwob/unicode-test.html",
+      "source_sha256": "60c5cd8675f9263a114d9ce71146465a0d9af21640d68e0c688d88699e4e347e",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Single DOM diagnostic; deferred in favor of multi-step tasks.",
+      "skip_reason": "Single DOM diagnostic; deferred in favor of multi-step tasks.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "use-autocomplete-nodelay",
+      "source": "upstream/miniwob/use-autocomplete-nodelay.html",
+      "source_sha256": "3cdd46751c981fd3a3612d903752fcb2c33df2d378426658ebbcdce12979a99b",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "use-autocomplete",
+      "source": "upstream/miniwob/use-autocomplete.html",
+      "source_sha256": "adae9f156209bde36c9ab134d7c06efecb2567921ce4d3a7cb6d203d11b6195f",
+      "vendored": true,
+      "status": "included",
+      "reason": "Seed-derived role/name oracle and independent domain grader; accessibility labels supplied by the harness overlay.",
+      "skip_reason": null,
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 2
+    },
+    {
+      "env": "use-colorwheel-2",
+      "source": "upstream/miniwob/use-colorwheel-2.html",
+      "source_sha256": "da37ad0b27f24556115df0a09da02ca74f97b7bd227a5d0bd53a095f5e1ef245",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Color wheel target requires visual coordinate selection; its GPL/commercial JSColor dependency is omitted from the MIT vendor subset.",
+      "skip_reason": "Color wheel target requires visual coordinate selection; its GPL/commercial JSColor dependency is omitted from the MIT vendor subset.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "use-colorwheel",
+      "source": "upstream/miniwob/use-colorwheel.html",
+      "source_sha256": "c8c9c698211f9fa0164c2f6dfe78cd9483efb8e81c400a3dee8f8e640570154c",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Color wheel target requires visual coordinate selection; its GPL/commercial JSColor dependency is omitted from the MIT vendor subset.",
+      "skip_reason": "Color wheel target requires visual coordinate selection; its GPL/commercial JSColor dependency is omitted from the MIT vendor subset.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "use-slider-2",
+      "source": "upstream/miniwob/use-slider-2.html",
+      "source_sha256": "85537824f72f1b347f85bb520c524d622c2d9de54626fd8faebf5311087c67f4",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Keyboard slider controls may be viable; deferred because form-sequence exercises a slider plus another control.",
+      "skip_reason": "Keyboard slider controls may be viable; deferred because form-sequence exercises a slider plus another control.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "use-slider",
+      "source": "upstream/miniwob/use-slider.html",
+      "source_sha256": "f963ae65bdfe4e05684f2baef71215f154e93e642afadd3cd83c62e5a4dfbb8f",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Keyboard slider control is viable; covered by the longer form-sequence workflow.",
+      "skip_reason": "Keyboard slider control is viable; covered by the longer form-sequence workflow.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "use-spinner",
+      "source": "upstream/miniwob/use-spinner.html",
+      "source_sha256": "7a8f15f34c67d13b108050985af04be16ffb09755736c15a4571564432c1f485",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "DOM spinner is viable; deferred pending keyboard increment grader and Chrome gate.",
+      "skip_reason": "DOM spinner is viable; deferred pending keyboard increment grader and Chrome gate.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "visual-addition",
+      "source": "upstream/miniwob/visual-addition.html",
+      "source_sha256": "42fa2a627721582d2dae15716e59691ac1e87ade875dc2be21db167ccd935b4d",
+      "vendored": true,
+      "status": "excluded",
+      "reason": "Answer requires counting visual objects without textual identities.",
+      "skip_reason": "Answer requires counting visual objects without textual identities.",
+      "interaction_events": [
+        "click"
+      ],
+      "episode_count": 0
+    },
+    {
+      "env": "flight.AA",
+      "source": "miniwob/html/flight/AA/wrapper.html",
+      "source_sha256": "c883d5c54b60c713dad2ca1611714b1058523f7d0edab2a5867c027942b50503",
+      "status": "excluded",
+      "vendored": false,
+      "reason": "FlightWoB airline mirror and font content is outside this MIT standalone MiniWoB subset; iframe workflow has no authored server grader or Chrome gate here.",
+      "episode_count": 0,
+      "skip_reason": "FlightWoB airline mirror and font content is outside this MIT standalone MiniWoB subset; iframe workflow has no authored server grader or Chrome gate here."
+    },
+    {
+      "env": "flight.Alaska",
+      "source": "miniwob/html/flight/Alaska/wrapper.html",
+      "source_sha256": "60f732d9bbd4a1faf3b580c6da37fd41704124a35c6e5bedcf0705c49ec00211",
+      "status": "excluded",
+      "vendored": false,
+      "reason": "FlightWoB airline mirror and font content is outside this MIT standalone MiniWoB subset; iframe workflow has no authored server grader or Chrome gate here.",
+      "episode_count": 0,
+      "skip_reason": "FlightWoB airline mirror and font content is outside this MIT standalone MiniWoB subset; iframe workflow has no authored server grader or Chrome gate here."
+    },
+    {
+      "env": "flight.Alaska-auto",
+      "source": "miniwob/html/flight/Alaska-auto/wrapper.html",
+      "source_sha256": "8f3a29783c473e8316ecdd83520a67bee9784a52844a6b3a0358bd417887fd7c",
+      "status": "excluded",
+      "vendored": false,
+      "reason": "FlightWoB airline mirror and font content is outside this MIT standalone MiniWoB subset; iframe workflow has no authored server grader or Chrome gate here.",
+      "episode_count": 0,
+      "skip_reason": "FlightWoB airline mirror and font content is outside this MIT standalone MiniWoB subset; iframe workflow has no authored server grader or Chrome gate here."
+    },
+    {
+      "env": "flight.Alaska-auto-medium",
+      "source": "miniwob/html/flight/Alaska-auto-medium/wrapper.html",
+      "source_sha256": "62a78768438a4e0744e9cf105cdcf3fad117a450096c878d50b5c3d72ef3bc71",
+      "status": "excluded",
+      "vendored": false,
+      "reason": "FlightWoB airline mirror and font content is outside this MIT standalone MiniWoB subset; iframe workflow has no authored server grader or Chrome gate here.",
+      "episode_count": 0,
+      "skip_reason": "FlightWoB airline mirror and font content is outside this MIT standalone MiniWoB subset; iframe workflow has no authored server grader or Chrome gate here."
+    }
+  ]
+}

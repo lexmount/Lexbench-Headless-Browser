@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Virtual ticket queue</title>
+<h1>Virtual ticket queue</h1>
+<p>Process ticket 16, then ticket 5. Only the visible ticket rows exist in the document.</p>
+<div id="queue" role="region" aria-label="Queued tickets" tabindex="0"
+ style="height:240px;width:420px;overflow:auto;position:relative;border:1px solid;overflow-anchor:none">
+ <div style="height:1440px;position:relative" id="rows"></div>
+</div>
+<h2 id="ack" aria-live="polite">Queue ready</h2><p role="alert" id="error"></p>
+<script src="core_virtual_list.js"></script></html>

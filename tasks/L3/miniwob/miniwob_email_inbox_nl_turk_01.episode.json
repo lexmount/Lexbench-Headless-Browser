@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "episode_id": "miniwob_email_inbox_nl_turk_01",
+  "subset": "l3.miniwob",
+  "title": "MiniWoB++ email-inbox-nl-turk, frozen case 01",
+  "description": "Solve the upstream email-inbox-nl-turk environment through accessible controls; the server independently checks the seed-derived goal and submitted application state.",
+  "env": {
+    "kind": "fixture",
+    "url": "/fixtures/l3/miniwob/envs/email-inbox-nl-turk.html",
+    "seed": "3906389767"
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Start episode"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Search inbox"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Search inbox"
+      },
+      "value": "Jackelyn"
+    },
+    {
+      "op": "press",
+      "target": {
+        "role": "textbox",
+        "name": "Search inbox"
+      },
+      "key": "End"
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Open email 1 from Jackelyn"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "Star email from Jackelyn"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "status",
+        "name": "Outcome recorded"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "miniwob_server_goal",
+      "collection": "submissions",
+      "where": {
+        "kind": "miniwob_outcome",
+        "server_success": true
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": "WOB_RAW_REWARD_GLOBAL",
+    "success_value": 1
+  },
+  "timeouts": {
+    "step_ms": 8000,
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

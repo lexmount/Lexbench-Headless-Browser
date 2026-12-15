@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "archive_id": "rr_quotes_tag_author_life",
+  "source_chain": "cur_quotes_love_tag:author-life",
+  "site": "quotes_toscrape",
+  "lang": "en",
+  "entry_url": "https://quotes.toscrape.com/",
+  "steps": [
+    {
+      "op": "click",
+      "selector": "a.tag[href=\"/tag/life/\"]"
+    },
+    {
+      "op": "click",
+      "selector": ".quote a[href^=\"/author/\"]"
+    }
+  ],
+  "final": {
+    "op": "wait_for",
+    "selector": ".author-title"
+  },
+  "recorder_sha256": "a5a178b31c501f6116e25e7619932d549b0e0670c16bbaac3f1ee616885a47a6",
+  "chrome_sha256": "e357836ae85a62af3f1c6fcbfaed34d3542b337119ed9d98f8ea060ae14c8636",
+  "chrome_version": "159.0.8154.59",
+  "notes": "Additional distinct goal along the prior frozen navigation family; native interactions only."
+}

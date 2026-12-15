@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "source_chain": "cur_163_news_nav",
+      "prior_sha256": "d924a13465dd2898992d7c1fbca7f96da0aa1b99fc2afe0451b4779206da61bb",
+      "prior_tier": "warc",
+      "recipe": "rr_163_news_nav",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_3dm_news_nav",
+      "prior_sha256": "cc4c2736584ad5ff629ec1b6e92d36bf932a78231deed04dfd5cd30fbff18e9e",
+      "prior_tier": "warc",
+      "recipe": "rr_3dm_news_nav",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_arxiv_listing_readonly",
+      "prior_sha256": "e6fa6af51caeaf714f71db2ac776fe4008adabf6ac55fd5bccee1214866acbf7",
+      "prior_tier": "snapshot",
+      "recipe": "rr_arxiv_listing_readonly",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_books_history_nav",
+      "status": "excluded",
+      "reason": "The prior back/forward control needs history ops outside the core DSL; its click/read prefix duplicates cur_books_product_detail.",
+      "prior_tier": "snapshot"
+    },
+    {
+      "source_chain": "cur_books_pagination",
+      "prior_sha256": "eb3199449d8ad65bad0594b51f02c87dc50a57e79bbfd32de9f13e08fa5d0a84",
+      "prior_tier": "snapshot",
+      "recipe": "rr_books_pagination",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_books_product_detail",
+      "prior_sha256": "a486a72a5e37f8fa0f16c1c78d158627ccb7e90a68309ee051020474321ff789",
+      "prior_tier": "snapshot",
+      "recipe": "rr_books_product_detail",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_books_travel_category",
+      "prior_sha256": "5179ad782a5a0f95905060aede5d3457877220a4c9f61fc5b5ae4e4c5c395de1",
+      "prior_tier": "snapshot",
+      "recipe": "rr_books_travel_category",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_cctv_nav",
+      "prior_sha256": "3bae14c6f515964407b2e5b0e8ca13f95fa3af7907ba9665af24d9f7da5e75a6",
+      "prior_tier": "snapshot",
+      "recipe": "rr_cctv_nav",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_chinanews_nav",
+      "prior_sha256": "097010cec365c7f9fba83c43848c75ae313ff61be65cc2d3bdc4c5411d985569",
+      "prior_tier": "warc",
+      "recipe": "rr_chinanews_nav",
+      "status": "excluded",
+      "reason": "An essential list JSONP request includes the current minute in its exact URL. Replays at another minute abort that uncaptured request. No query fallback or clock shim is used."
+    },
+    {
+      "source_chain": "cur_cnr_nav",
+      "prior_sha256": "0a9c2d1128b928afd305426e1e97bb59b67fbcfd240f24f04588592c8f81b8ea",
+      "prior_tier": "warc",
+      "recipe": "rr_cnr_nav",
+      "status": "excluded",
+      "reason": "The rolling list uses signed query URLs disallowed by the article host robots policy; no query-free article target was available."
+    },
+    {
+      "source_chain": "cur_douban_book_nav",
+      "prior_sha256": "1267537aadd5757dfa72ba5347fbc7b760556b2ea39891e7d32068b874fb6f61",
+      "prior_tier": "warc",
+      "recipe": "rr_douban_book_nav",
+      "status": "excluded",
+      "reason": "The author link now reaches a personage page, but the required other-work list did not appear within the 20-second native capture budget. A normal Chrome diagnostic reached that page and exposed no book-subject links. The original other-work goal is excluded rather than replaced by a biography-only goal."
+    },
+    {
+      "source_chain": "cur_gamersky_news_nav",
+      "prior_sha256": "59e59b273e29b1fd594f98ccc90619f46738ff9e5005542cf64ea5549c0d0672",
+      "prior_tier": "snapshot",
+      "recipe": "rr_gamersky_news_nav",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_github_repo_file",
+      "prior_sha256": "1c021db21aa4b157ec9bfdb82b7b9a8c71c9e2f841932cb0d3f3603c4aacc0e6",
+      "prior_tier": "warc",
+      "recipe": "rr_github_repo_file",
+      "status": "excluded",
+      "reason": "Recorded React navigation did not reach its frozen native goal consistently; MCP observed identities become noninteractive during hydration. Complete Chrome triples failed; no dispatched input is retried."
+    },
+    {
+      "source_chain": "cur_guancha_news_nav",
+      "prior_sha256": "a16a2ee478beed19a3933ba52de0480940499ce0fca3053b4a791f78ca0842ac",
+      "prior_tier": "snapshot",
+      "recipe": "rr_guancha_news_nav",
+      "status": "excluded",
+      "reason": "The recorded article path did not give consistent pointer, tab-selection and unique-heading goals across all four Chrome drivers. The whole episode is excluded."
+    },
+    {
+      "source_chain": "cur_hn_newest_nav",
+      "prior_sha256": "3299abf8362645b227bf7072515048cc132e0db21faeb69ca895597190de1612",
+      "prior_tier": "snapshot",
+      "recipe": "rr_hn_newest_nav",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_pydocs_library_nav",
+      "prior_sha256": "594e8adc68abc7fee697b13cd592fc6cc42a021056850594362bb137abc22623",
+      "prior_tier": "snapshot",
+      "recipe": "rr_pydocs_library",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_pypi_search_requests",
+      "prior_sha256": "ad3f6ccf0da2336205680b1a3447bfc5f7f1affca54889122543375ebff855d2",
+      "prior_tier": "warc",
+      "recipe": "rr_pypi_search_requests",
+      "status": "excluded",
+      "reason": "Live project captures encountered a client challenge; further site captures were stopped without a bypass."
+    },
+    {
+      "source_chain": "cur_quotes_author_bio",
+      "prior_sha256": "7fa749835460c940365043a2712a7566d393a0cf967505ba62bd611361473015",
+      "prior_tier": "snapshot",
+      "recipe": "rr_quotes_author_bio",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_quotes_author_filter",
+      "prior_sha256": "8755652fa71ffec9a941eb1de95cc90b5c2f3a0a258f1cd26257f88024f9c2d0",
+      "prior_tier": "warc",
+      "recipe": "rr_quotes_author_filter",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_quotes_love_tag",
+      "prior_sha256": "a85c83b02b3e957b7e2d2e4317a68e8cae9e5c3170d9b4a021759c835d9aabe4",
+      "prior_tier": "snapshot",
+      "recipe": "rr_quotes_love_tag",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_quotes_pagination",
+      "prior_sha256": "50d1df7bd8e253c7943f6b446adad802984bdee31f8bd6283939d001a21ad24a",
+      "prior_tier": "snapshot",
+      "recipe": "rr_quotes_pagination",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_sina_finance_nav",
+      "prior_sha256": "2f4aab47af0192f03f33666af04b987deb21063b89dac6a8ec49414db6eb8071",
+      "prior_tier": "snapshot",
+      "recipe": "rr_sina_finance_nav",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_wikipedia_article_nav",
+      "prior_sha256": "9c0321e661f24e4001f94d85a125b43fc85890febfe471e66066c2fe87aefd26",
+      "prior_tier": "snapshot",
+      "recipe": "rr_wikipedia_article_nav",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_xinhua_nav",
+      "prior_sha256": "e853cc51b325bbac2a0329ec1eedeb557c21d9298836190cd7c0868a6d19ded9",
+      "prior_tier": "warc",
+      "recipe": "rr_xinhua_nav",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "cur_zhwiki_search_turing",
+      "prior_sha256": "00d8825875f58557038a02481f8975c7277e76fda8623d7b4eacf461c56baf4f",
+      "prior_tier": "warc",
+      "recipe": "rr_zhwiki_search_turing",
+      "status": "excluded",
+      "reason": "Live robots retrieval returned HTTP 429. The site was skipped without bypassing the rate limit."
+    },
+    {
+      "source_chain": "mir_caps_dialog_confirm",
+      "prior_sha256": "45d326dd1c5c74292bd09f61919e901c52c8d17e7c873ba1ba7c616eb4b2ef48",
+      "prior_tier": "mirror",
+      "status": "outside_subset",
+      "reason": "Synthetic capability fixture belongs to l3.apps rather than frozen real sites."
+    },
+    {
+      "source_chain": "mir_caps_dialog_prompt",
+      "prior_sha256": "0a72b54a9b2748cd00d352771dd8935bed691b3a589fcf437e876e68abbe51cf",
+      "prior_tier": "mirror",
+      "status": "outside_subset",
+      "reason": "Synthetic capability fixture belongs to l3.apps rather than frozen real sites."
+    },
+    {
+      "source_chain": "mir_caps_has_limited",
+      "prior_sha256": "363f6389f053306b091f7b17e207e0f8b33182d6e85a5ba5b9587e0f5f7fe394",
+      "prior_tier": "mirror",
+      "status": "outside_subset",
+      "reason": "Synthetic capability fixture belongs to l3.apps rather than frozen real sites."
+    },
+    {
+      "source_chain": "mir_caps_has_sale",
+      "prior_sha256": "6ca003fbe6c584619458e84966d3f9792a2aac4ef00a834a7d6b5bf05d0c1d44",
+      "prior_tier": "mirror",
+      "status": "outside_subset",
+      "reason": "Synthetic capability fixture belongs to l3.apps rather than frozen real sites."
+    },
+    {
+      "source_chain": "mir_caps_iframe_counter",
+      "prior_sha256": "154f23d33c033459a6d5d80a062922cb3588272b05f19cbabf1da0cc421227c6",
+      "prior_tier": "mirror",
+      "status": "outside_subset",
+      "reason": "Synthetic capability fixture belongs to l3.apps rather than frozen real sites."
+    },
+    {
+      "source_chain": "mir_caps_iframe_read",
+      "prior_sha256": "26d59ed3244fce9f88c49faaca08331332e379b6837b157f91c9d821303efb12",
+      "prior_tier": "mirror",
+      "status": "outside_subset",
+      "reason": "Synthetic capability fixture belongs to l3.apps rather than frozen real sites."
+    },
+    {
+      "source_chain": "mir_caps_storage_note_persist",
+      "prior_sha256": "310188308795d9672ac0facbfb6e01fe9b636b04efaf14926c9385c18a371faa",
+      "prior_tier": "mirror",
+      "status": "outside_subset",
+      "reason": "Synthetic capability fixture belongs to l3.apps rather than frozen real sites."
+    },
+    {
+      "source_chain": "mir_caps_storage_task_persist",
+      "prior_sha256": "173885e4e2623b98d2650e82e3cce58dacaefd4c1ffdd2840cce133e669fa51c",
+      "prior_tier": "mirror",
+      "status": "outside_subset",
+      "reason": "Synthetic capability fixture belongs to l3.apps rather than frozen real sites."
+    },
+    {
+      "source_chain": "mir_hn_top_story_comments",
+      "recipe": "rr_hn_top_story_comments",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    },
+    {
+      "source_chain": "wv_arxiv_search_judged",
+      "status": "excluded",
+      "reason": "Identical interactions to wv_arxiv_search_quantum after removing the prohibited LLM judge; deduplicated.",
+      "prior_tier": "warc"
+    },
+    {
+      "source_chain": "wv_arxiv_search_quantum",
+      "prior_sha256": "2fa11262ddf242221c28f510d557993e617057a2cd1ce3d3ba9248d0154ffb39",
+      "prior_tier": "warc",
+      "recipe": "rr_arxiv_search_quantum",
+      "status": "excluded",
+      "reason": "The current robots policy disallows the search endpoint; no search submission is included."
+    },
+    {
+      "source_chain": "wv_hf_model_minilm",
+      "prior_sha256": "a1bf138513c0589027da9966f4816a51d21ccc308e4c9b8d03b8ef91e9a3cf08",
+      "prior_tier": "warc",
+      "recipe": "rr_hf_model_minilm",
+      "status": "qualified_chrome_k3_all_four_drivers"
+    }
+  ]
+}

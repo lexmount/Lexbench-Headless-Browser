@@ -150,6 +150,14 @@ class McpClient {
       this.server.kill();
     } catch { /* best effort */ }
   }
+
+  abort() {
+    // L3 cannot leave an auto-waiting remote action alive after its deadline.
+    this.exited = true;
+    for (const [, rec] of this.pending) rec.reject(new Error("L3 MCP request aborted"));
+    this.pending.clear();
+    this.kill();
+  }
 }
 
 async function main() {
@@ -165,13 +173,17 @@ async function main() {
   const fixtureUrl = payload.task_url;
   const expectProduct = payload.expect_product || "";
   const expectUA = payload.expect_ua || "";
+  const expectNavigatorUA = payload.oracle ? (payload.expect_navigator_ua || expectUA) : expectUA;
   const steps = payload.steps || [];
   const checks = payload.checks || [];
   const artifactDir = payload.artifact_dir || ".";
   const connectTimeoutMs = Number(payload.connect_timeout_ms || 15000);
   const actionTimeoutMs = Number(payload.action_timeout_ms || 8000);
-  // Leave a 3s reserve for check evaluation and result emission.
-  const budgetDeadline = Date.now() + Number(payload.task_timeout_ms || 30000) - 3000;
+  // Keep the historical reserve for scenarios; scale it for short L3 episodes.
+  const budgetNow = () => payload.oracle ? performance.now() : Date.now();
+  const budgetDeadline = payload.oracle
+    ? require("../lib/l3_oracle").oracleDeadline(Number(payload.task_timeout_ms || 30000))
+    : Date.now() + Number(payload.task_timeout_ms || 30000) - 3000;
   if (!browserWs || !fixtureUrl) {
     emit({ ok: false, error: { class: "script_error", message: "payload requires browser_ws and task_url" }, observations: {}, metrics: {} });
     return;
@@ -236,7 +248,8 @@ async function main() {
   let opCalls = 0;
   let opErrors = 0;
 
-  const client = new McpClient([MCP_SERVER_BIN, "--wsEndpoint", browserWs], trace);
+  const client = new McpClient([MCP_SERVER_BIN, "--wsEndpoint", browserWs,
+    ...(payload.oracle ? ["--experimentalStructuredContent"] : [])], trace);
   let connectError = null;
   try {
     await client.rpc(
@@ -250,13 +263,14 @@ async function main() {
   }
   trace({ ts: new Date().toISOString(), direction: "mcp", step: "initialize", ok: !connectError, error: connectError || undefined });
 
-  const callTool = async (name, args, timeoutMs) => {
+  const callTool = async (name, args, timeoutMs, structured = false) => {
     opCalls += 1;
     let result;
     try {
       result = await client.rpc("tools/call", { name, arguments: args || {} }, timeoutMs || actionTimeoutMs + 25000);
     } catch (err) {
       opErrors += 1;
+      if (payload.oracle && /timeout after/i.test(String(err.message))) client.abort();
       trace({ ts: new Date().toISOString(), direction: "mcp", tool: name, ok: false, error: String(err.message).slice(0, 300) });
       throw err;
     }
@@ -266,7 +280,13 @@ async function main() {
       opErrors += 1;
       throw new Error(`${name}: ${text.slice(0, 500)}`);
     }
-    return text;
+    if (payload.oracle && name === "take_snapshot") {
+      if (!result.structuredContent || !result.structuredContent.snapshot) {
+        throw new Error("MCP take_snapshot omitted its native structured snapshot");
+      }
+      return { text, snapshot: result.structuredContent.snapshot };
+    }
+    return structured ? result.structuredContent : text;
   };
 
   // evaluate_script responses embed the value as a ```json fence.
@@ -280,8 +300,8 @@ async function main() {
     }
   };
 
-  const evalFn = async (fnSource, args) => {
-    const text = await callTool("evaluate_script", args && args.length ? { function: fnSource, args } : { function: fnSource });
+  const evalFn = async (fnSource, args, timeoutMs) => {
+    const text = await callTool("evaluate_script", args && args.length ? { function: fnSource, args } : { function: fnSource }, timeoutMs);
     return parseEvalResult(text);
   };
 
@@ -293,7 +313,8 @@ async function main() {
 
   // ---- Binding gate 2/2: the MCP server exposes no raw-CDP tool, so the
   // live-transport identity is the page's navigator.userAgent, which must
-  // equal the /json/version User-Agent captured at engine launch.
+  // equal the verified native navigator reference for L3. Legacy paths keep
+  // the /json/version User-Agent reference.
   if (!connectError) {
     let liveUA = null;
     try {
@@ -315,14 +336,15 @@ async function main() {
     if (!connectError) {
       binding.expect_ua = expectUA;
       binding.live_user_agent = liveUA;
+      if (payload.oracle) binding.expect_navigator_ua = expectNavigatorUA;
       binding.live_check = "mcp_evaluate_navigator_user_agent";
-      if (expectUA && liveUA !== expectUA) {
+      if (expectNavigatorUA && liveUA !== expectNavigatorUA) {
         client.kill();
         emit({
           ok: false,
           error: {
             class: "script_error",
-            message: `binding gate: live MCP session reports userAgent=${JSON.stringify(liveUA)}; expected ${JSON.stringify(expectUA)} — the server is not bound to the engine under test`,
+            message: `binding gate: live MCP session reports userAgent=${JSON.stringify(liveUA)}; expected ${JSON.stringify(expectNavigatorUA)} — the server is not bound to the engine under test`,
           },
           observations: { binding },
           metrics: { cdp_call_count: opCalls, cdp_error_count: opErrors, ws_disconnect_count: 0 },
@@ -404,7 +426,7 @@ async function main() {
   async function runOp(step) {
     const op = step.op;
     const sel = step.selector ? substitute(step.selector) : undefined;
-    const budgetRemaining = budgetDeadline - Date.now();
+    const budgetRemaining = budgetDeadline - budgetNow();
     if (budgetRemaining <= 0) throw new Error("task budget exhausted before op could run");
     const timeout = Math.min(step.timeout_ms ? Number(step.timeout_ms) : actionTimeoutMs, budgetRemaining);
 
@@ -570,6 +592,17 @@ async function main() {
         observations: { checks: checkRows, saved: {}, binding, connect_error: connectError, failure_class: "cdp_semantic" },
         metrics: { cdp_call_count: opCalls || 1, cdp_error_count: opErrors || 1, ws_disconnect_count: 0 },
       });
+      return;
+    }
+
+    if (payload.oracle) {
+      const { runOracle } = require("../lib/l3_oracle");
+      const { mcpHooks } = require("../lib/l3_drivers");
+      const oracle = await runOracle(payload.oracle, steps,
+        mcpHooks(callTool, evalFn, fixtureUrl, () => client.abort()), artifactDir, budgetDeadline);
+      const { emitL3Result } = require("../lib/l3_output");
+      await emitL3Result({ ok: true, observations: { ...oracle, binding },
+        metrics: { cdp_call_count: opCalls, cdp_error_count: opErrors, ws_disconnect_count: 0 } });
       return;
     }
 

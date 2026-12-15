@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Child</title><h1 id="title"></h1><form><label id="label" for="value"></label><input id="value"><button id="submit"></button></form><h2 id="ack" aria-live="polite">Ready</h2><p id="error" role="alert"></p>
+<script>
+const params=new URLSearchParams(location.search),kind=params.get('kind'),name=kind==='same'?'Same-origin':'Cross-origin';
+document.getElementById('title').textContent=name+' frame';document.getElementById('label').textContent=name+' value';document.getElementById('submit').textContent='Submit '+name.toLowerCase();
+document.querySelector('form').addEventListener('submit',async event=>{event.preventDefault();const response=await fetch('/__l3__/submissions?session='+encodeURIComponent(params.get('session')),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:kind,value:document.getElementById('value').value})});const body=await response.json();if(response.ok)document.getElementById('ack').textContent=name+' accepted';else document.getElementById('error').textContent=body.error;});
+</script></html>

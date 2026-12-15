@@ -1,0 +1,301 @@
+{
+  "description": "Reply in Postbox, case 5. Save and commit these business fields: {\"attachment\": \"map-5.pdf\", \"body\": \"The zone 5 survey is ready.\", \"delivery\": \"scheduled\", \"encrypted\": true, \"id\": \"r57\", \"label\": \"operations\", \"starred\": true, \"subject\": \"Zone 5 dispatch\", \"to\": \"route5@example.test\"}. [difficulty.long_horizon] [difficulty.dom_complexity] [difficulty.network_async] [difficulty.multi_context] [difficulty.layout_dependence]",
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "driver_skips": {
+    "agent_browser": "Chrome 159 / agent-browser 0.31.1: native click @ref on a synchronous window.close can hang without an acknowledgement; apps_forum_moderate_01 step 26 timed out in the integrated gate and subsequent native CLI close also hung. This workflow closes the same reference/sign-in context and needs native CLI lifecycle recovery before binding. See docs/l3/apps-driver-probes.json.",
+    "chrome_devtools_mcp": "Chrome 159 / chrome-devtools-mcp 1.6.0: Mail results keyboard scrolling in apps_mail_reply_01 (step 13) exceeds the step budget; all three pilot attempts time out. The pinned native UID/readiness/keyboard-scroll path needs support for this workflow. See docs/l3/apps-driver-probes.json."
+  },
+  "drivers": [
+    "cdp_use",
+    "playwright"
+  ],
+  "env": {
+    "kind": "fixture",
+    "seed": "apps-frozen-1729",
+    "url": "/fixtures/l3/apps/mail/production/index.html"
+  },
+  "episode_id": "apps_mail_reply_05",
+  "perf": {
+    "memory": false,
+    "step_latency": true,
+    "wall_time": true
+  },
+  "schema_version": 1,
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "name": "Dismiss onboarding",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Collapse workspace banner",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Live sync ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Connect work account",
+        "role": "button"
+      }
+    },
+    {
+      "op": "switch_tab",
+      "title": "Work account sign-in"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Sign in as field operator",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Account authorized",
+        "role": "status"
+      }
+    },
+    {
+      "allow_context_close": true,
+      "op": "click",
+      "target": {
+        "name": "Close sign-in window",
+        "role": "button"
+      }
+    },
+    {
+      "op": "switch_tab",
+      "title": "Postbox"
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Account connected",
+        "role": "status"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Search mail",
+        "role": "searchbox"
+      },
+      "value": "Dispatch"
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results ready for Dispatch",
+        "role": "status"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results stable for Dispatch: 80 records",
+        "role": "status"
+      }
+    },
+    {
+      "amount": 3080,
+      "direction": "down",
+      "op": "scroll",
+      "target": {
+        "name": "Mail results",
+        "role": "region"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Reply to Dispatch 057",
+        "role": "button"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Recipient",
+        "role": "textbox"
+      },
+      "value": "route5@example.test"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Subject",
+        "role": "textbox"
+      },
+      "value": "Zone 5 dispatch"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Message body",
+        "role": "textbox"
+      },
+      "value": "The zone 5 survey is ready."
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Attachment",
+        "role": "combobox"
+      },
+      "value": "Map 5"
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Mail label",
+        "role": "combobox"
+      },
+      "value": "Operations"
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Send time",
+        "role": "combobox"
+      },
+      "value": "Tomorrow at 09:00"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Encrypt message",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Star message",
+        "role": "checkbox"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Save draft",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Draft saved",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Refresh workspace",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Workspace ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Review message",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Send message",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Send message",
+        "role": "dialog"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Confirm and commit",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Record committed",
+        "role": "status"
+      }
+    }
+  ],
+  "subset": "l3.apps",
+  "success": [
+    {
+      "collection": "events",
+      "kind": "record_exists",
+      "name": "server_commit_acknowledged",
+      "where": {
+        "action": "commit"
+      }
+    },
+    {
+      "collection": "submissions",
+      "kind": "record_exists",
+      "name": "server_validated_business_record",
+      "where": {
+        "app": "mail",
+        "episode_id": "apps_mail_reply_05",
+        "record": {
+          "attachment": "map-5.pdf",
+          "body": "The zone 5 survey is ready.",
+          "delivery": "scheduled",
+          "encrypted": true,
+          "id": "r57",
+          "label": "operations",
+          "starred": true,
+          "subject": "Zone 5 dispatch",
+          "to": "route5@example.test"
+        },
+        "validated": true
+      }
+    },
+    {
+      "collection": "submissions",
+      "equals": 1,
+      "kind": "record_count",
+      "name": "exactly_one_commit",
+      "where": {}
+    }
+  ],
+  "timeouts": {
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000,
+    "step_ms": 10000
+  },
+  "title": "Postbox: reply 05"
+}

@@ -1,0 +1,22 @@
+import {boot} from '../../shared/react.jsx';
+
+boot('calendar', (h, m, c) => h('div', {},
+  c.nav([['Calendar', 'browse'], ['Event details', 'editor'], ['Invitations', 'review']]),
+  m.page === 'browse' && h('section', {}, h('h2', {}, 'December 2026'),
+    h('div', {class: 'week-strip'}, ...['Mon 14', 'Tue 15', 'Wed 16', 'Thu 17', 'Fri 18'].map(day => h('div', {}, day))),
+    c.button('New meeting', () => m.navigate('editor')),
+    c.search('Search events', 'Event results', row => h('div', {class: 'table-row'}, h('strong', {}, row.name),
+      c.button(`Reschedule ${row.name}`, () => m.select(row))))),
+  m.page === 'editor' && h('section', {}, h('h2', {}, 'Meeting details'),
+    c.text('Meeting title', 'title'), c.date('Choose meeting date', 'date'),
+    c.slider('Meeting hour', 'hour', 8, 18),
+    c.select('Meeting duration', 'duration', [[30, '30 minutes'], [60, '60 minutes']], true),
+    c.text('Attendee email', 'attendee'),
+    c.select('Meeting room', 'room', [['oak', 'Oak'], ['cedar', 'Cedar']]),
+    c.select('Reminder', 'reminder', [['0', 'At start'], ['15', '15 minutes before']]),
+    c.check('Include video link', 'video'), c.seal('Confirm attendee availability', 'confirmed'),
+    c.save(), c.footer(c.button('Review invitation', () => m.navigate('review')))),
+  m.page === 'review' && h('section', {}, h('h2', {}, 'Invitation review'),
+    h('h3', {}, m.form.title), h('p', {}, `${m.form.date} at ${m.form.hour}:00 · ${m.form.room}`),
+    h('p', {}, m.form.attendee), c.button('Edit meeting', () => m.navigate('editor')),
+    c.footer(c.review('Send invitation')))));

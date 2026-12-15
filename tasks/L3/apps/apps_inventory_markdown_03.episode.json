@@ -1,0 +1,277 @@
+{
+  "description": "Markdown in Stockroom, case 3. Save and commit these business fields: {\"category\": \"expedition\", \"id\": \"r47\", \"price\": 2270, \"published\": true, \"reason\": \"Cycle count 3\", \"stock\": 67}. [difficulty.long_horizon] [difficulty.dom_complexity] [difficulty.network_async] [difficulty.multi_context] [difficulty.layout_dependence]",
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "driver_skips": {
+    "agent_browser": "Chrome 159 / agent-browser 0.31.1: native click @ref on a synchronous window.close can hang without an acknowledgement; apps_forum_moderate_01 step 26 timed out in the integrated gate and subsequent native CLI close also hung. This workflow closes the same reference/sign-in context and needs native CLI lifecycle recovery before binding. See docs/l3/apps-driver-probes.json.",
+    "chrome_devtools_mcp": "Chrome 159 / chrome-devtools-mcp 1.6.0: Inventory results keyboard scrolling in apps_inventory_restock_01 (step 6) exceeds the step budget; all three pilot attempts time out. The pinned native UID/readiness/keyboard-scroll path needs support for this workflow. See docs/l3/apps-driver-probes.json."
+  },
+  "drivers": [
+    "cdp_use",
+    "playwright"
+  ],
+  "env": {
+    "kind": "fixture",
+    "seed": "apps-frozen-1729",
+    "url": "/fixtures/l3/apps/inventory/production/index.html"
+  },
+  "episode_id": "apps_inventory_markdown_03",
+  "perf": {
+    "memory": false,
+    "step_latency": true,
+    "wall_time": true
+  },
+  "schema_version": 1,
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "name": "Dismiss onboarding",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Collapse workspace banner",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Live sync ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Search inventory",
+        "role": "searchbox"
+      },
+      "value": "Field"
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results ready for Field",
+        "role": "status"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results stable for Field: 80 records",
+        "role": "status"
+      }
+    },
+    {
+      "amount": 2520,
+      "direction": "down",
+      "op": "scroll",
+      "target": {
+        "name": "Inventory results",
+        "role": "region"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Edit Field kit 047",
+        "role": "button"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Stock on hand",
+        "role": "spinbutton"
+      },
+      "value": "67"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Unit price cents",
+        "role": "spinbutton"
+      },
+      "value": "2270"
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Product category",
+        "role": "combobox"
+      },
+      "value": "Expedition"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Change reason",
+        "role": "textbox"
+      },
+      "value": "Cycle count 3"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Publish inventory changes",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Save draft",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Draft saved",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Refresh workspace",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Workspace ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Open Supplier policy",
+        "role": "link"
+      }
+    },
+    {
+      "op": "switch_tab",
+      "title": "Supplier policy"
+    },
+    {
+      "amount": 1400,
+      "direction": "down",
+      "op": "scroll",
+      "target": {
+        "name": "Reference document",
+        "role": "region"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Acknowledge reference",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Reference acknowledged",
+        "role": "status"
+      }
+    },
+    {
+      "allow_context_close": true,
+      "op": "click",
+      "target": {
+        "name": "Close reference tab",
+        "role": "button"
+      }
+    },
+    {
+      "op": "switch_tab",
+      "title": "Stockroom"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Review inventory update",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Apply inventory update",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Apply inventory update",
+        "role": "dialog"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Confirm and commit",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Record committed",
+        "role": "status"
+      }
+    }
+  ],
+  "subset": "l3.apps",
+  "success": [
+    {
+      "collection": "events",
+      "kind": "record_exists",
+      "name": "server_commit_acknowledged",
+      "where": {
+        "action": "commit"
+      }
+    },
+    {
+      "collection": "submissions",
+      "kind": "record_exists",
+      "name": "server_validated_business_record",
+      "where": {
+        "app": "inventory",
+        "episode_id": "apps_inventory_markdown_03",
+        "record": {
+          "category": "expedition",
+          "id": "r47",
+          "price": 2270,
+          "published": true,
+          "reason": "Cycle count 3",
+          "stock": 67
+        },
+        "validated": true
+      }
+    },
+    {
+      "collection": "submissions",
+      "equals": 1,
+      "kind": "record_count",
+      "name": "exactly_one_commit",
+      "where": {}
+    }
+  ],
+  "timeouts": {
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000,
+    "step_ms": 10000
+  },
+  "title": "Stockroom: markdown 03"
+}

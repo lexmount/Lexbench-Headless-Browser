@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "episode_id": "rr_hf_model_mpnet",
+  "subset": "l3.real_replay",
+  "title": "Frozen huggingface workflow: rr_hf_model_mpnet",
+  "description": "Replay the native interactions derived from wv_hf_model_minilm:model-mpnet; verify the archived terminal document and recorded accessible answer.",
+  "env": {
+    "kind": "replay_archive",
+    "url": "/fixtures/l3/real_replay/rr_hf_model_mpnet",
+    "seed": "replay-1",
+    "archive": {
+      "archive_id": "rr_hf_model_mpnet",
+      "ref": "build_artifacts/l3_archives/rr_hf_model_mpnet/archive.json.gz",
+      "sha256": "584b4c9850569b6e8ff6f899a667e173e4e5f28dc801531be93c78092f6d57f0",
+      "recipe": "config/l3_replay/recipes/rr_hf_model_mpnet.json"
+    }
+  },
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "driver_skips": {},
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "role": "button",
+        "name": "{{gold:name_0}}"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "role": "combobox",
+        "name": "{{gold:name_1}}"
+      },
+      "value": "sentence-transformers/all-mpnet-base-v2"
+    },
+    {
+      "op": "click",
+      "target": {
+        "role": "option",
+        "name": "{{gold:name_2}}"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "role": "button",
+        "name": "{{gold:name_3}}"
+      }
+    },
+    {
+      "op": "assert_observed",
+      "target": {
+        "role": "button",
+        "name": "{{gold:name_3}}"
+      }
+    }
+  ],
+  "success": [
+    {
+      "kind": "record_exists",
+      "name": "archived_terminal_document",
+      "collection": "events",
+      "where": {
+        "action": "replay_document",
+        "url": "{{gold:receipt_url}}",
+        "method": "{{gold:receipt_method}}",
+        "body_sha256": "{{gold:receipt_body_sha256}}"
+      }
+    }
+  ],
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "timeouts": {
+    "step_ms": 15000,
+    "episode_ms": 90000,
+    "hard_kill_ms": 110000
+  },
+  "perf": {
+    "step_latency": true,
+    "wall_time": true,
+    "memory": false
+  }
+}

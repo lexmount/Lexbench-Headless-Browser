@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Core controls</title>
+<style>body{font:16px sans-serif;line-height:2;margin:24px}button,input,select{font:inherit;margin:4px}#cover{position:fixed;background:#555;z-index:10}h2{min-height:40px}</style>
+<h1>Native controls conformance</h1><h2 id="ack" aria-live="polite">Ready</h2><p id="error" role="alert"></p>
+<button data-action="colon">Buy: tea</button><button data-action="hash">Buy #1</button><button data-action="escape">Buy &quot;tea&quot;</button>
+<div aria-owns="owned-last owned-first"></div><button id="owned-first" aria-label="Owned" data-action="owns-first">FIRST</button><button id="owned-last" aria-label="Owned" data-action="owns-last">LAST</button>
+<div id="slots"><button slot="left" aria-label="Slot" data-action="slot-left">LEFT</button><button slot="right" aria-label="Slot" data-action="slot-right">RIGHT</button></div>
+<label>Tea kind<select id="kind"><optgroup label="Unavailable" disabled><option>Disabled</option></optgroup><option value="red">Red</option><option value="green">Green</option></select></label><button id="submit-kind">Submit kind</button>
+<button data-action="arm-enabled">Arm delayed enable</button><button data-action="enabled" id="enabled" disabled>Delayed enable</button>
+<button data-action="arm-hidden">Arm hidden target</button><button data-action="hidden" id="hidden" hidden>Hidden target</button>
+<button data-action="arm-covered">Arm occlusion</button><button data-action="covered" id="covered">Covered target</button><div id="cover" hidden></div>
+<script src="core_controls.js"></script></html>

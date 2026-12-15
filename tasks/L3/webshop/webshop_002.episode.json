@@ -1,0 +1,394 @@
+{
+  "description": "Use the fixture's frozen shopping instruction. Filter by category and price, compare the three candidates' detail features and selected configurations, then order an eligible item.",
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "driver_skips": {},
+  "drivers": [
+    "cdp_use",
+    "agent_browser",
+    "chrome_devtools_mcp",
+    "playwright"
+  ],
+  "env": {
+    "data": {
+      "recipe": "tools/l3_webshop/fetch_catalog.py",
+      "ref": "build_artifacts/l3_data/webshop/products.json",
+      "sha256": "f5ccad0bb5ca5b94ea61329d525dcd13ef67cbdfe478151a670cd99aaa5eaf7e"
+    },
+    "kind": "fixture",
+    "seed": "webshop-002-v2",
+    "url": "/fixtures/l3/webshop/index.html"
+  },
+  "episode_id": "webshop_002",
+  "perf": {
+    "memory": true,
+    "step_latency": true,
+    "wall_time": true
+  },
+  "schema_version": 1,
+  "steps": [
+    {
+      "op": "fill",
+      "target": {
+        "name": "Search",
+        "role": "textbox"
+      },
+      "value": "makeup"
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 1",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Search",
+        "role": "button"
+      }
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Category",
+        "role": "combobox"
+      },
+      "value": "beauty"
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 2",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Apply category",
+        "role": "button"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Maximum price in cents",
+        "role": "textbox"
+      },
+      "value": "2000"
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 3",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Apply price ceiling",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 4",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Product B08RCVFMQ7",
+        "role": "link"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 5",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Features",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 6",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Record matching features",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 7",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Option 1 choice 1",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 8",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Check availability",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 9",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Add to comparison",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 10",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Product B08N16XC83",
+        "role": "link"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 11",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Features",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 12",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Record missing features",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 13",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Check availability",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 14",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Add to comparison",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 15",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Next >",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 16",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Next >",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 17",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Next >",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 18",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Product B07C8NSB75",
+        "role": "link"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 19",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Features",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 20",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Record matching features",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 21",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Option 1 choice 2",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 22",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Option 2 choice 2",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 23",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Check availability",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 24",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Add to comparison",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 25",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Review comparison",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 26",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Choose B07C8NSB75",
+        "role": "button"
+      }
+    },
+    {
+      "ack": {
+        "name": "Server acknowledged action 27",
+        "role": "status"
+      },
+      "op": "click",
+      "target": {
+        "name": "Place order",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Order confirmed",
+        "role": "heading"
+      }
+    }
+  ],
+  "subset": "l3.webshop",
+  "success": [
+    {
+      "collection": "submissions",
+      "equals": 3,
+      "kind": "record_count",
+      "name": "three_server_comparisons",
+      "where": {}
+    },
+    {
+      "collection": "orders",
+      "equals": 1,
+      "kind": "record_count",
+      "name": "one_server_order",
+      "where": {}
+    },
+    {
+      "collection": "orders",
+      "kind": "record_exists",
+      "name": "eligible_order",
+      "where": {
+        "comparison_complete": true,
+        "in_stock": true,
+        "reward": 1.0,
+        "success": true
+      }
+    }
+  ],
+  "timeouts": {
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000,
+    "step_ms": 8000
+  },
+  "title": "Compare three beauty candidates (webshop_002)"
+}

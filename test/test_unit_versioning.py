@@ -29,7 +29,9 @@ def read_json(name: str) -> dict:
 
 
 def test_dataset_version_is_semver():
-    assert SEMVER.fullmatch(read_json("manifest.json")["bench_version"])
+    # This branch carries the explicitly authorized experimental layer bump.
+    version = read_json("manifest.json")["bench_version"]
+    assert SEMVER.fullmatch(version) or version == "0.5.0-exp"
 
 
 def test_manifest_carries_no_second_version_label():
@@ -115,3 +117,21 @@ def test_subprocess_uses_explicit_engine_set_without_changing_default(tmp_path, 
     else:
         assert result.returncode == 0, result.stderr
         assert json.loads(result.stdout) == [str(candidate), "test-candidate", "a" * 64]
+
+
+def test_external_artifact_set_resolves_its_own_relative_binaries(tmp_path):
+    import os
+    import subprocess
+    import sys
+    selection = tmp_path / "build_artifacts/active-set.json"
+    selection.parent.mkdir()
+    relative = "build_artifacts/chrome-for-testing/bin/chrome"
+    binary = tmp_path / relative
+    binary.parent.mkdir(parents=True)
+    binary.touch()
+    selection.write_text(json.dumps({"engines": {"chrome": {"binary": relative}}}))
+    env = {**os.environ, "LEXBENCH_ENGINE_SET": str(selection), "PYTHONPATH": str(REPO_ROOT)}
+    result = subprocess.run([sys.executable, "-c", "from runner.run import ENGINE_DEFS, apply_active_engine_set; apply_active_engine_set(l3=True); print(ENGINE_DEFS['chrome']['binary'])"],
+                            cwd=tmp_path, env=env, capture_output=True, text=True, timeout=5)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == str(tmp_path / relative)

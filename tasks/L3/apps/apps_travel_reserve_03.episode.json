@@ -1,0 +1,349 @@
+{
+  "description": "Reserve in Wayfinder, case 3. Save and commit these business fields: {\"bags\": 0, \"date\": \"2026-12-17\", \"destination\": \"Boston\", \"fare\": \"saver\", \"hotel\": \"harbor\", \"insurance\": true, \"note\": \"Survey visit 3\", \"seat\": \"12A\", \"traveler\": \"Alex Field 3\"}. [difficulty.long_horizon] [difficulty.dom_complexity] [difficulty.network_async] [difficulty.multi_context] [difficulty.layout_dependence]",
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "driver_skips": {
+    "agent_browser": "Chrome 159 / agent-browser 0.31.1: native click @ref on a synchronous window.close can hang without an acknowledgement; apps_forum_moderate_01 step 26 timed out in the integrated gate and subsequent native CLI close also hung. This workflow closes the same reference/sign-in context and needs native CLI lifecycle recovery before binding. See docs/l3/apps-driver-probes.json.",
+    "chrome_devtools_mcp": "Chrome 159 / chrome-devtools-mcp 1.6.0: Traveler name fill in apps_travel_reserve_01 (step 7) stays unready; all three pilot attempts time out. The pinned native UID/readiness/keyboard-scroll path needs support for this workflow. See docs/l3/apps-driver-probes.json."
+  },
+  "drivers": [
+    "cdp_use",
+    "playwright"
+  ],
+  "env": {
+    "kind": "fixture",
+    "seed": "apps-frozen-1729",
+    "url": "/fixtures/l3/apps/travel/production/index.html"
+  },
+  "episode_id": "apps_travel_reserve_03",
+  "perf": {
+    "memory": false,
+    "step_latency": true,
+    "wall_time": true
+  },
+  "schema_version": 1,
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "name": "Dismiss onboarding",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Collapse workspace banner",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Live sync ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Search destinations",
+        "role": "searchbox"
+      },
+      "value": "Boston"
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results ready for Boston",
+        "role": "status"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results stable for Boston: 1 records",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Choose Boston",
+        "role": "button"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Traveler name",
+        "role": "textbox"
+      },
+      "value": "Alex Field 3"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Choose departure date",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "December 17, 2026",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Seat 12A",
+        "role": "radio"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Checked bags",
+        "role": "slider"
+      }
+    },
+    {
+      "key": "Home",
+      "op": "press",
+      "target": {
+        "name": "Checked bags",
+        "role": "slider"
+      }
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Hotel",
+        "role": "combobox"
+      },
+      "value": "Harbor House"
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Fare type",
+        "role": "combobox"
+      },
+      "value": "Saver"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Include trip insurance",
+        "role": "checkbox"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Trip note",
+        "role": "textbox"
+      },
+      "value": "Survey visit 3"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Save draft",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Draft saved",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Refresh workspace",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Workspace ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Open Itinerary details",
+        "role": "link"
+      }
+    },
+    {
+      "op": "switch_tab",
+      "title": "Itinerary details"
+    },
+    {
+      "amount": 1400,
+      "direction": "down",
+      "op": "scroll",
+      "target": {
+        "name": "Reference document",
+        "role": "region"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Acknowledge reference",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Reference acknowledged",
+        "role": "status"
+      }
+    },
+    {
+      "allow_context_close": true,
+      "op": "click",
+      "target": {
+        "name": "Close reference tab",
+        "role": "button"
+      }
+    },
+    {
+      "op": "switch_tab",
+      "title": "Wayfinder"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Review booking",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Payment widget ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Use test card 4242",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Accept payment terms",
+        "role": "checkbox"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Authorize payment",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Payment authorized",
+        "role": "status"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Payment confirmed",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Confirm reservation",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Confirm reservation",
+        "role": "dialog"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Confirm and commit",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Record committed",
+        "role": "status"
+      }
+    }
+  ],
+  "subset": "l3.apps",
+  "success": [
+    {
+      "collection": "events",
+      "kind": "record_exists",
+      "name": "server_commit_acknowledged",
+      "where": {
+        "action": "commit"
+      }
+    },
+    {
+      "collection": "submissions",
+      "kind": "record_exists",
+      "name": "server_validated_business_record",
+      "where": {
+        "app": "travel",
+        "episode_id": "apps_travel_reserve_03",
+        "record": {
+          "bags": 0,
+          "date": "2026-12-17",
+          "destination": "Boston",
+          "fare": "saver",
+          "hotel": "harbor",
+          "insurance": true,
+          "note": "Survey visit 3",
+          "seat": "12A",
+          "traveler": "Alex Field 3"
+        },
+        "validated": true
+      }
+    },
+    {
+      "collection": "submissions",
+      "equals": 1,
+      "kind": "record_count",
+      "name": "exactly_one_commit",
+      "where": {}
+    }
+  ],
+  "timeouts": {
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000,
+    "step_ms": 10000
+  },
+  "title": "Wayfinder: reserve 03"
+}

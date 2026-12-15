@@ -23,6 +23,7 @@ from tools._repository import require_local_runner
 require_local_runner(pathlib.Path(__file__).resolve().parents[1])
 
 from runner.layout import require_fixed
+from runner import l3_report
 
 ENGINE_ORDER = ("chrome", "moli", "lightpanda", "obscura")
 
@@ -98,6 +99,12 @@ def fmt_duration(manifest: dict) -> str | None:
 
 
 def build_report(manifest: dict, rows: list[dict], scores: dict) -> str:
+    l3_rows = [row for row in rows if row.get("layer") == "L3"]
+    rows = [row for row in rows if row.get("layer") != "L3"]
+    if not rows and (l3_rows or any(t.get("layer") == "L3" for t in manifest.get("resolved_tasks", []))):
+        lines = [f"# L3 episode report: {manifest.get('run_id')}", ""]
+        l3_report.append_scorecard(lines, l3_report.summarize(manifest, l3_rows))
+        return "\n".join(lines) + "\n"
     engines = [e for e in ENGINE_ORDER if e in (manifest.get("selected_engines") or [])]
     groups = group_rows(rows)
     task_pass = task_level_pass(groups)
@@ -292,7 +299,7 @@ def build_report(manifest: dict, rows: list[dict], scores: dict) -> str:
             "the run products and the resource card."
         )
     out("")
-    out("- **L3 is out of scope.** Real-site chain results are not part of this report.")
+    out("- **L3 is reported separately below.** Its episodes do not enter the L1/L2 totals." if l3_rows else "- **L3 is out of scope.** Real-site chain results are not part of this report.")
     out("")
     if score_mode == "independent":
         out(
@@ -300,6 +307,8 @@ def build_report(manifest: dict, rows: list[dict], scores: dict) -> str:
             "each engine is scored independently."
         )
         out("")
+    if l3_rows:
+        l3_report.append_scorecard(lines, l3_report.summarize(manifest, l3_rows))
     return "\n".join(lines) + "\n"
 
 

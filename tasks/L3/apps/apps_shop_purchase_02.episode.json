@@ -1,0 +1,345 @@
+{
+  "description": "Purchase in Trail Supply, case 2. Build the cart {\"p2\": {\"color\": \"slate\", \"quantity\": 2}, \"p6\": {\"color\": \"moss\", \"quantity\": 1}}. Save and commit these business fields: {\"address\": \"12 Cedar Way\", \"city\": \"Portland\", \"coupon\": \"FIELD10\", \"customer\": \"Alex Field 2\", \"delivery\": \"standard\", \"gift_note\": \"Survey kit 2\"}. [difficulty.long_horizon] [difficulty.dom_complexity] [difficulty.network_async] [difficulty.multi_context] [difficulty.layout_dependence]",
+  "diagnostics": {
+    "in_page_reward": null
+  },
+  "driver_skips": {
+    "agent_browser": "Chrome 159 / agent-browser 0.31.1: the native snapshot after the payment iframe is removed can hang, followed by native CLI close also hanging. The complete integrated v6 run reproduces four terminal snapshot timeouts despite native main-frame reselection; successful server receipts remain pass, but the full native observation sequence cannot qualify reliably. All ten shop workflows share this iframe-removal lifecycle. See docs/l3/apps-driver-probes.json.",
+    "chrome_devtools_mcp": "Chrome 159 / chrome-devtools-mcp 1.6.0: City fill in apps_shop_purchase_01 (step 19) stays unready with hit=false under the fixed status bar; all three pilot attempts time out. The pinned native UID/readiness/keyboard-scroll path needs support for this workflow. See docs/l3/apps-driver-probes.json."
+  },
+  "drivers": [
+    "cdp_use",
+    "playwright"
+  ],
+  "env": {
+    "kind": "fixture",
+    "seed": "apps-frozen-1729",
+    "url": "/fixtures/l3/apps/shop/production/index.html"
+  },
+  "episode_id": "apps_shop_purchase_02",
+  "perf": {
+    "memory": false,
+    "step_latency": true,
+    "wall_time": true
+  },
+  "schema_version": 1,
+  "steps": [
+    {
+      "op": "click",
+      "target": {
+        "name": "Dismiss onboarding",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Collapse workspace banner",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Live sync ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Search products",
+        "role": "searchbox"
+      },
+      "value": "Camp lantern"
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results ready for Camp lantern",
+        "role": "status"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results stable for Camp lantern: 1 records",
+        "role": "status"
+      }
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Color for Camp lantern",
+        "role": "combobox"
+      },
+      "value": "Slate"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Add Camp lantern",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Cart synchronized",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Add Camp lantern",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Cart synchronized",
+        "role": "status"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Search products",
+        "role": "searchbox"
+      },
+      "value": "Repair kit"
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Results ready for Repair kit",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Add Repair kit",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Cart synchronized",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Cart",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Continue to delivery",
+        "role": "button"
+      }
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Customer name",
+        "role": "textbox"
+      },
+      "value": "Alex Field 2"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Street address",
+        "role": "textbox"
+      },
+      "value": "12 Cedar Way"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "City",
+        "role": "textbox"
+      },
+      "value": "Portland"
+    },
+    {
+      "op": "select",
+      "target": {
+        "name": "Delivery method",
+        "role": "combobox"
+      },
+      "value": "Standard"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Coupon code",
+        "role": "textbox"
+      },
+      "value": "FIELD10"
+    },
+    {
+      "op": "fill",
+      "target": {
+        "name": "Gift note",
+        "role": "textbox"
+      },
+      "value": "Survey kit 2"
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Save draft",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Draft saved",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Refresh workspace",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Workspace ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Continue to payment",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Payment widget ready",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Use test card 4242",
+        "role": "button"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Accept payment terms",
+        "role": "checkbox"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Authorize payment",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Payment authorized",
+        "role": "status"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Payment confirmed",
+        "role": "status"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Place order",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Place order",
+        "role": "dialog"
+      }
+    },
+    {
+      "op": "click",
+      "target": {
+        "name": "Confirm and commit",
+        "role": "button"
+      }
+    },
+    {
+      "op": "wait_for",
+      "target": {
+        "name": "Record committed",
+        "role": "status"
+      }
+    }
+  ],
+  "subset": "l3.apps",
+  "success": [
+    {
+      "collection": "events",
+      "kind": "record_exists",
+      "name": "server_commit_acknowledged",
+      "where": {
+        "action": "commit"
+      }
+    },
+    {
+      "collection": "submissions",
+      "kind": "record_exists",
+      "name": "server_validated_business_record",
+      "where": {
+        "app": "shop",
+        "episode_id": "apps_shop_purchase_02",
+        "record": {
+          "address": "12 Cedar Way",
+          "city": "Portland",
+          "coupon": "FIELD10",
+          "customer": "Alex Field 2",
+          "delivery": "standard",
+          "gift_note": "Survey kit 2"
+        },
+        "validated": true
+      }
+    },
+    {
+      "collection": "submissions",
+      "equals": 1,
+      "kind": "record_count",
+      "name": "exactly_one_commit",
+      "where": {}
+    }
+  ],
+  "timeouts": {
+    "episode_ms": 120000,
+    "hard_kill_ms": 135000,
+    "step_ms": 10000
+  },
+  "title": "Trail Supply: purchase 02"
+}
