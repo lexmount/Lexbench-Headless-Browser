@@ -250,14 +250,14 @@ ENGINE_DEFS = {
     },
     "diting": {
         "binary": REPO_ROOT / "build_artifacts/diting/bin/diting",
-        "version": "diting 0.12.1",
-        "sha256": "a415f00670717aebf8099a46c6fb0a3f1159ec8edcaa6fa09bfa35113b147584",
-        "sha256_12": "a415f0067071",
+        "version": "diting 0.15.0",
+        "sha256": "a44b9434abcfacb8a649daee67f54e6fd6d849e95647420c039c9fa7b949360b",
+        "sha256_12": "a44b9434abcf",
         "cdp_port": 9226,
         "role": "native_candidate",
-        "upstream_tag": "v0.12.1",
-        "upstream_commit": "e369109d2f5e2c301e7c2bae232d48ea61ba373c",
-        "release_archive_sha256": "93c64f1f5047acca5b8ecd6ed1ea379b289694b776bbf96b9688d361c6112730",
+        "upstream_tag": "v0.15.0",
+        "upstream_commit": "c9fd7b729e5855fee929312513413ab2d5cf085d",
+        "release_archive_sha256": "d4fb777afb78848d628fc73b8486b1b059043e301c4de716b8fa3ae43aface91",
         "version_argv": ["{binary}", "--version"],
         # The fixture is runner-owned and loopback-only. Diting blocks private
         # ranges unless explicitly permitted.
