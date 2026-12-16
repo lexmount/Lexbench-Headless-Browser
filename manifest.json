@@ -8,6 +8,9 @@
       "headless": "new",
       "role": "gold_baseline"
     },
+    "diting": {
+      "role": "native_candidate"
+    },
     "lightpanda": {
       "role": "native_candidate"
     },

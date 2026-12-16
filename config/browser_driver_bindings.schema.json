@@ -21,7 +21,8 @@
         "chrome",
         "moli",
         "lightpanda",
-        "obscura"
+        "obscura",
+        "diting"
       ]
     },
     "driver_ids": {
@@ -55,8 +56,8 @@
     },
     "bindings": {
       "type": "array",
-      "minItems": 52,
-      "maxItems": 52,
+      "minItems": 65,
+      "maxItems": 65,
       "items": {
         "$ref": "#/$defs/binding"
       }
@@ -437,14 +438,15 @@
       "properties": {
         "binding_id": {
           "type": "string",
-          "pattern": "^(chrome|moli|lightpanda|obscura)__(playwright|puppeteer|chrome_remote_interface|cdp_use|pydoll|stagehand|chrome_devtools_mcp|chromedp|rod|agent_browser|ferrum|selenium|chromiumoxide)$"
+          "pattern": "^(chrome|moli|lightpanda|obscura|diting)__(playwright|puppeteer|chrome_remote_interface|cdp_use|pydoll|stagehand|chrome_devtools_mcp|chromedp|rod|agent_browser|ferrum|selenium|chromiumoxide)$"
         },
         "browser_id": {
           "enum": [
             "chrome",
             "moli",
             "lightpanda",
-            "obscura"
+            "obscura",
+            "diting"
           ]
         },
         "driver_id": {

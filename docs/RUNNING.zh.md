@@ -12,6 +12,7 @@
 | [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/) | 参照列 | 官方版本页下载（chromedriver 同页配套） |
 | [Lightpanda](https://github.com/lightpanda-io/browser) | 候选 | 仓库 Releases，或按其构建文档自行编译 |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | 候选 | 仓库 Releases，或按其构建文档自行编译 |
+| [Diting](https://github.com/yinnho/diting) | 候选 | 仓库 Releases，或从源码编译（`cargo build --release -p diting-browser --features screenshot`） |
 
 角色列的含义：**候选** = 被测对象（这套题要检验的引擎）；**参照列** = 标准答案（Chrome，不参与"替代"比较，只当"题能不能过"的底线和资源消耗的尺子）。
 
@@ -55,6 +56,7 @@ build_artifacts/chrome-for-testing/bin/chrome
 build_artifacts/moli/bin/moli
 build_artifacts/lightpanda/zig-out/bin/lightpanda
 build_artifacts/obscura/bin/obscura          # 标准构建，非 stealth
+build_artifacts/diting/bin/diting
 build_artifacts/chromedriver/bin/chromedriver
 ```
 
