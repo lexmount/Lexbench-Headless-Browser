@@ -66,7 +66,7 @@ def test_candidate_commit_is_binary_identity_not_a_run_condition():
 
 @pytest.fixture
 def complete_run(tmp_path, monkeypatch):
-    profile = {"attempts_per_task": 3, "bench_manifest_sha256": "tasks"}
+    profile = {"attempts_per_task": 3, "bench_manifest_sha256": "tasks", "current_manifest_sha256": "current"}
     monkeypatch.setattr(comparator, "frozen_tasks", lambda: (profile, ["one"]))
     run = manifest()
     run.update(completion_status="completed", completed_result_rows=3,
@@ -79,9 +79,24 @@ def complete_run(tmp_path, monkeypatch):
     return tmp_path, rows
 
 
-def test_complete_run_accepts_matching_physical_results(complete_run):
+@pytest.mark.parametrize("digest", ["tasks", "current"])
+def test_complete_run_accepts_matching_physical_results(complete_run, digest):
     path, rows = complete_run
+    run = path / "run_manifest.json"
+    manifest = json.loads(run.read_text())
+    manifest["bench_manifest"]["sha256"] = digest
+    run.write_text(json.dumps(manifest))
     assert comparator.load_run(path)[1] == rows
+
+
+def test_compare_rejects_receipt_for_a_different_manifest(complete_run):
+    path, _ = complete_run
+    path.with_suffix(".conditions.json").write_text(json.dumps({
+        "run_id": "a", "moli_sha256": "aaa", "bench_manifest_sha256": "current",
+        "profile_sha256": comparator.file_sha256(comparator.PROFILE),
+    }))
+    with pytest.raises(ValueError, match="benchmark manifest differs from receipt"):
+        comparator.compare(path, path)
 
 
 @pytest.mark.parametrize("field,value", [

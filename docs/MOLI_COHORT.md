@@ -2,7 +2,9 @@
 
 `benchmarks/moli-0.1.1-failure-cohort.json` defines all 372 tasks that did not pass all three Moli 0.1.1 attempts in the four-engine `four_engine_full_20260812` run. Chrome outcomes do not filter this Moli follow-up cohort, and the follow-up runner disables Chrome baseline checks. The profile binds the original results, task list, and benchmark manifest by SHA-256. This is a historical failure subset, not a fresh random sample or the full 1,928-task benchmark. Both `Browser.getBrowserCommandLine` and `Schema.getDomains` remain included; the latter uses the corrected page-target routing in the current harness.
 
-The profile JSON records selection provenance and run settings. `benchmarks/moli-0.1.1-failure-task-ids.txt` is the exact, sorted case list; the profile binds its SHA-256. Both files are inputs to the rerun and comparison tools, not measured outputs.
+The profile JSON records selection provenance and run settings. It pins the sorted case list in `benchmarks/moli-0.1.1-failure-task-ids.txt` and the original manifest in `benchmarks/moli-0.1.1-manifest.json` by SHA-256. The runner compares the current manifest with that snapshot, ignoring JSON formatting and entries for unselected engines. Adding a browser leaves the cohort intact. Changing the Moli entry or any other benchmark setting requires a new baseline profile.
+
+Each receipt records the full SHA-256 of the manifest used for that run. The comparison and fixed-layout tools accept the original manifest or the verified checkout manifest. All runs in one comparison or summary must use the same full manifest hash.
 
 Run on the **same prepared host** for both Moli versions. The runner records host identity, fixture and runner source hashes, adapter hashes, dependency pins, task contracts, seed, repetitions, concurrency, ChromeDriver, and resource settings. The comparator rejects a changed non-Moli condition. It cannot prove that external operating-system load or network conditions were identical; keep those stable and inspect infrastructure failures before interpreting a success-rate difference.
 

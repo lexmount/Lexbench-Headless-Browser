@@ -13,7 +13,7 @@ from tools._repository import require_local_runner
 require_local_runner(Path(__file__).resolve().parents[1])
 
 from runner.layout import require_fixed
-from tools.run_moli_cohort import PROFILE, file_sha256, frozen_tasks
+from tools.run_moli_cohort import PROFILE, file_sha256, frozen_tasks, matches_benchmark
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -50,18 +50,20 @@ def summarize_fixed_sources(sources: list[Path], contract: dict, layout: str) ->
             raise ValueError("source run is incomplete")
         if manifest.get("selected_engines") != ["moli"] or manifest.get("k_runs") != contract["attempts_per_task"]:
             raise ValueError("source engine or repetition count mismatch")
-        if (manifest.get("bench_manifest") or {}).get("sha256") != contract["bench_manifest_sha256"]:
+        manifest_sha256 = (manifest.get("bench_manifest") or {}).get("sha256")
+        if not matches_benchmark(contract, manifest_sha256):
             raise ValueError("source benchmark manifest mismatch")
         if manifest.get("seed") != contract["seed"] or manifest.get("score_mode") != contract["score_mode"]:
             raise ValueError("source seed or scoring mismatch")
         binary = manifest["engines"]["moli"]
         current_controls = {
+            "bench_manifest_sha256": manifest_sha256,
             "moli_sha256": binary["sha256"], "moli_version": binary["version"],
             "fixtures": manifest["runner"].get("fixtures"),
             "harness_pins": manifest["runner"].get("harness_pins"),
         }
         if controls is not None and current_controls != controls:
-            raise ValueError("source binaries, fixtures or harness pins differ")
+            raise ValueError("source manifests, binaries, fixtures or harness pins differ")
         controls = current_controls
         require_fixed(manifest)
         relative = "results.jsonl"

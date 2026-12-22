@@ -22,6 +22,7 @@ from runner.layout import DEFAULT_MODE, SERVE_ARGS
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "benchmarks/moli-0.1.1-failure-cohort.json"
+BASELINE_MANIFEST = ROOT / "benchmarks/moli-0.1.1-manifest.json"
 
 
 def file_sha256(path: Path) -> str:
@@ -32,6 +33,21 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def cohort_manifest(data: bytes, selected_engines: list[str]) -> str:
+    """Keep all benchmark settings and only the engines used by this cohort."""
+    manifest = json.loads(data)
+    engines = manifest.get("engines") if isinstance(manifest, dict) else None
+    if not isinstance(engines, dict) or not all(name in engines for name in selected_engines):
+        raise ValueError("benchmark manifest is missing a selected engine")
+    manifest["engines"] = {name: engines[name] for name in selected_engines}
+    return json.dumps(manifest, sort_keys=True)
+
+
+def matches_benchmark(profile: dict, digest: str | None) -> bool:
+    """Accept historical runs and runs using the verified checkout manifest."""
+    return bool(digest) and digest in (profile["bench_manifest_sha256"], profile.get("current_manifest_sha256"))
+
+
 def frozen_tasks() -> tuple[dict, list[str]]:
     profile = json.loads(PROFILE.read_text(encoding="utf-8"))
     task_file = ROOT / profile["task_ids_file"]
@@ -40,8 +56,14 @@ def frozen_tasks() -> tuple[dict, list[str]]:
     task_ids = task_file.read_text(encoding="utf-8").splitlines()
     if len(task_ids) != profile["task_count"] or task_ids != sorted(set(task_ids)):
         raise ValueError("frozen task list has missing, duplicate or unordered IDs")
-    if file_sha256(ROOT / "manifest.json") != profile["bench_manifest_sha256"]:
+    baseline = BASELINE_MANIFEST.read_bytes()
+    if hashlib.sha256(baseline).hexdigest() != profile["bench_manifest_sha256"]:
+        raise ValueError("frozen benchmark manifest hash changed")
+    current = (ROOT / "manifest.json").read_bytes()
+    selected = profile["selected_engines"]
+    if cohort_manifest(current, selected) != cohort_manifest(baseline, selected):
         raise ValueError("benchmark dataset changed; make a new baseline profile")
+    profile["current_manifest_sha256"] = hashlib.sha256(current).hexdigest()
     source = ROOT / "runs" / profile["source_run_id"] / "results.jsonl"
     if source.is_file():
         if file_sha256(source) != profile["source_results_sha256"]:
@@ -115,7 +137,7 @@ def main() -> None:
             "run_id": args.run_id,
             "profile_sha256": file_sha256(PROFILE),
             "task_ids_sha256": profile["task_ids_sha256"],
-            "bench_manifest_sha256": profile["bench_manifest_sha256"],
+            "bench_manifest_sha256": profile["current_manifest_sha256"],
             "chromedriver_sha256": driver_sha,
             "chromedriver_version": driver_version,
             "moli_sha256": binary_sha,
@@ -148,6 +170,8 @@ def main() -> None:
         if file_sha256(binary) != binary_sha or file_sha256(driver) != driver_sha:
             raise ValueError("Moli or ChromeDriver binary changed during the run")
     manifest = json.loads((run_dir / "run_manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("bench_manifest", {}).get("sha256") != conditions["bench_manifest_sha256"]:
+        raise ValueError("benchmark manifest changed during the run")
     if (manifest.get("completion_status") != "completed"
             or manifest.get("completed_result_rows") != len(task_ids) * profile["attempts_per_task"]
             or manifest["engines"]["moli"]["sha256"] != binary_sha):

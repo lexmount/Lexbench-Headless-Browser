@@ -13,7 +13,7 @@ from tools._repository import require_local_runner
 
 require_local_runner(Path(__file__).resolve().parents[1])
 
-from tools.run_moli_cohort import PROFILE, ROOT, file_sha256, frozen_tasks
+from tools.run_moli_cohort import PROFILE, ROOT, file_sha256, frozen_tasks, matches_benchmark
 
 
 def normalized_manifest(manifest: dict) -> dict:
@@ -45,7 +45,7 @@ def load_run(path: Path) -> tuple[dict, list[dict]]:
     count = len(task_ids) * profile["attempts_per_task"]
     if manifest.get("completion_status") != "completed" or manifest.get("completed_result_rows") != count or len(rows) != count:
         raise ValueError(f"{path}: incomplete run; expected {count} rows")
-    if manifest.get("bench_manifest", {}).get("sha256") != profile["bench_manifest_sha256"]:
+    if not matches_benchmark(profile, manifest.get("bench_manifest", {}).get("sha256")):
         raise ValueError(f"{path}: benchmark manifest changed")
     if manifest.get("selected_engines") != ["moli"] or manifest.get("k_runs") != profile["attempts_per_task"]:
         raise ValueError(f"{path}: wrong engine set or repetition count")
@@ -109,6 +109,8 @@ def compare(reference: Path, candidate: Path) -> tuple[dict, dict]:
             raise ValueError(f"{path}: conditions receipt does not match run")
         if receipt.get("profile_sha256") != file_sha256(PROFILE):
             raise ValueError(f"{path}: frozen run profile differs from receipt")
+        if receipt.get("bench_manifest_sha256") != manifest["bench_manifest"]["sha256"]:
+            raise ValueError(f"{path}: benchmark manifest differs from receipt")
         return normalized_conditions(receipt)
     difference = first_difference(conditions(reference, base), conditions(candidate, other), "conditions")
     if difference:
