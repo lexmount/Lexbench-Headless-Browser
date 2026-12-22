@@ -45,6 +45,23 @@ def test_supplement_combines_disjoint_tasks_and_keeps_failed_execution(tmp_path)
     assert result['cases'][1]['attempts'][1]['failure']['detail'] == 'assertion failed'
 
 
+def test_sources_must_share_one_verified_manifest(tmp_path):
+    a = run(tmp_path, 'retained', 'one', ['pass'] * 3)
+    b = run(tmp_path, 'supplement', 'two', ['pass'] * 3)
+    contract = {**CONTRACT, 'current_manifest_sha256': 'd' * 64}
+    for source in (a, b):
+        path = source / 'run_manifest.json'
+        manifest = json.loads(path.read_text())
+        manifest['bench_manifest']['sha256'] = contract['current_manifest_sha256']
+        path.write_text(json.dumps(manifest))
+        if source == a:
+            with pytest.raises(ValueError, match='source manifests'):
+                summarize_fixed_sources([a, b], contract, 'on')
+    assert summarize_fixed_sources([a, b], contract, 'on')['population']['calls'] == 6
+    with pytest.raises(ValueError, match='source benchmark manifest mismatch'):
+        summarize_fixed_sources([a, b], CONTRACT, 'on')
+
+
 @pytest.mark.parametrize('problem', ['missing_task', 'duplicate_task', 'wrong_layout', 'wrong_binary', 'incomplete'])
 def test_rejects_incomplete_or_mixed_execution_evidence(tmp_path, problem):
     a = run(tmp_path, 'first', 'one', ['pass'] * 3)
